@@ -114,6 +114,14 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .who{display:inline-flex;gap:6px;font-size:13px}
 .who span{padding:3px 10px;border-radius:99px;background:var(--wine)}
 .who .me{background:var(--orange);color:var(--plum)}
+.kit{margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:2px solid var(--plum)}
+.kit h3{font:900 clamp(32px,4vw,52px)/1 var(--display);text-transform:uppercase;margin-bottom:24px}
+.kit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.kit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kit-grid h4{margin:0 0 10px;font:700 14px var(--sans);color:var(--wine)}
+.kit-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kit-grid li{padding:6px 14px;border-radius:99px;background:var(--plum);color:var(--ink);font-size:15px;transition:transform .25s,background .25s}
+.kit-grid li:hover{transform:translateY(-3px) rotate(-2deg);background:var(--coral);color:var(--plum)}
 .ai .note{color:var(--wine)}
 
 /* ---------- Story timeline ---------- */
@@ -223,7 +231,11 @@ footer .btn.ghost{border-color:var(--plum)}
       <p>AI is my fastest collaborator, not my replacement. Here's who does what.</p>
     </div>
     <div class="steps" id="steps"></div>
-    <p class="note" style="margin-top:20px">Placeholder copy. Replace with your real tools and one concrete example per step.</p>
+    <div class="kit rv">
+      <h3>Tool kit</h3>
+      <div class="kit-grid" id="kit"></div>
+    </div>
+    <p class="note" style="margin-top:20px">Placeholder copy and a guessed tool list. Replace with your real stack and one concrete example per step.</p>
   </div>
 </section>
 
@@ -281,6 +293,12 @@ const story=[
   {w:"~2023–2026",t:"Lennar",d:"Enterprise tools and the in-person homebuying experience.",c:"var(--orange)"},
   {w:"Next",t:"You?",d:"Somewhere that wants an AI-first designer with taste.",c:"var(--coral)"}
 ];
+const kit=[
+  {g:"AI",t:["Claude","Claude Code","ChatGPT","Midjourney"]},
+  {g:"Design",t:["Figma","Figma Make","FigJam","After Effects"]},
+  {g:"Build",t:["Cursor","GitHub","v0","Framer"]},
+  {g:"Research",t:["Dovetail","Maze","Notion"]}
+];
 const quirks=["Will redesign your menu at dinner","Talks to Claude more than my plants","Collects fonts like trading cards","Motion design is my love language","Has opinions about border-radius"];
 
 const $=s=>document.querySelector(s);
@@ -293,6 +311,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg></a>`).join("");
 $("#steps").innerHTML=steps.map(s=>`<div class="step rv"><div class="who">${s.who.map(x=>`<span class="${x=="me"?"me":""}">${x=="me"?"Jai":"AI"}</span>`).join("")}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" style="--c:${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
+$("#kit").innerHTML=kit.map(k=>`<div><h4>${k.g}</h4><ul>${k.t.map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("");
 $("#quirks").innerHTML=quirks.map((q,i)=>`<li style="--r:${i%2?3:-3}deg">${q}</li>`).join("");
 $("#name").innerHTML=["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join("");
 
