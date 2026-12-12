@@ -121,6 +121,11 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .ai .note{color:var(--wine)}
 
 /* ---------- Story timeline ---------- */
+#story{background:#fff;color:var(--plum)}
+#story h2,#story .stop h3{color:var(--plum)}
+#story .head p,#story .stop .when,#story .stop p{color:var(--wine)}
+#story .note{color:var(--wine);opacity:1}
+#story .stop::before{box-shadow:0 0 0 2px var(--plum)}
 .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px;position:relative}
 @media(max-width:860px){.timeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .stop{padding:28px 20px 0 0;border-top:3px dashed var(--mauve);position:relative}
