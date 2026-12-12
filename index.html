@@ -51,14 +51,11 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 
 /* ---------- Hero: one loud thing (name), one voice line, quiet details ---------- */
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,22vw,300px);gap:clamp(16px,3vw,40px);align-items:end}
+.top{display:block}
 .name{font:900 clamp(88px,19vw,270px)/.8 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block;white-space:nowrap}
 .name span{display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .3s;transform-origin:bottom}
 .name span:hover{transform:scaleY(1.15) rotate(-4deg);color:var(--lav)}
-.portrait{aspect-ratio:4/5;border-radius:48% 52% 44% 56%/55% 45% 55% 45%;overflow:hidden;background:var(--mauve);animation:morph 12s ease-in-out infinite}
-@keyframes morph{50%{border-radius:58% 42% 56% 44%/44% 58% 42% 56%}}
-.portrait svg{width:100%;height:100%}
 .sub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid var(--wine);align-items:start}
 .statement{font:italic 400 clamp(28px,3.4vw,46px)/1.1 var(--serif);margin:0;max-width:20ch}
 .statement em{font-style:normal;color:var(--pink)}
@@ -72,7 +69,7 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .btn.primary{background:var(--pink);color:var(--plum)}
 .btn.ghost{border:1.5px solid var(--pink)}
 .btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr) 30vw}.sub{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.sub{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Work ---------- */
 #work{background:#fff;color:var(--plum)}
@@ -210,17 +207,6 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
     <span class="avail hero-avail"><i></i>Available for work · Los Angeles or Remote</span>
     <div class="top">
       <h1 class="name" id="name" aria-label="Jai Jones"></h1>
-      <div class="portrait" aria-hidden="true">
-        <!-- Placeholder: swap for Jai's cut-out photo (the pink-background portrait from Figma) -->
-        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="500" fill="#b5679a"/>
-          <circle cx="200" cy="520" r="280" fill="#eaa6c9"/>
-          <circle cx="200" cy="210" r="72" fill="#2a1029"/>
-          <path d="M60 500c10-120 60-190 140-190s130 70 140 190z" fill="#2a1029"/>
-          <rect x="148" y="198" width="104" height="22" rx="11" fill="#e8456e"/>
-          <text x="200" y="470" text-anchor="middle" font-family="Space Grotesk" font-size="18" fill="#f8ecf3">your photo here</text>
-        </svg>
-      </div>
     </div>
     <div class="sub">
       <div>
