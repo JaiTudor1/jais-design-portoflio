@@ -95,6 +95,11 @@ nav .wrap{display:flex;align-items:center;gap:clamp(12px,2.5vw,32px);min-height:
 .tags span{font-size:13px;border:1.5px solid currentColor;border-radius:99px;padding:3px 10px}
 .card .go{position:absolute;right:24px;top:24px;width:56px;height:56px;border-radius:50%;background:var(--plum);color:var(--ink);display:grid;place-items:center;font-size:24px;transition:transform .4s}
 .card:hover .go{transform:rotate(-45deg) scale(1.1)}
+.impact{display:flex;flex-wrap:wrap;align-items:end;gap:12px 28px;margin-top:20px;padding-top:16px;border-top:1.5px solid color-mix(in srgb,var(--plum) 35%,transparent)}
+.impact .lbl{width:100%;font:700 13px var(--sans);opacity:.7}
+.impact b{display:block;font:900 clamp(34px,3.4vw,48px)/.9 var(--display)}
+.impact div span{font-size:14px}
+.impact .todo{opacity:.55}
 .card .shape{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;opacity:.35;transition:transform .8s}
 .card:hover .shape{transform:rotate(90deg) scale(1.15)}
 
@@ -207,7 +212,7 @@ footer .btn.ghost{border-color:var(--plum)}
       <p>Real products, real constraints, real people buying homes. Each case study shows the problem, the mess in the middle, and what changed.</p>
     </div>
     <div class="cards" id="cards"></div>
-    <p class="note" style="margin-top:20px">Project names and one-liners come from jaitudor.com. Swap in hero images and one impact metric per card.</p>
+    <p class="note" style="margin-top:20px">Project names and one-liners come from jaitudor.com. Swap in hero images and fill each Impact row with real results (the faded __ values are placeholders).</p>
   </div>
 </section>
 
@@ -259,11 +264,11 @@ footer .btn.ghost{border-color:var(--plum)}
 {
 /* ---------- Content (edit here) ---------- */
 const work=[
-  {yr:"2026",t:"Adaptive community discovery",d:"A landing page for new-construction communities that grows with the information available, from a pin on a map to move-in ready.",tags:["Lennar","Strategy","Responsive"],bg:"var(--pink)"},
-  {yr:"2026",t:"Interactive home sales platform",d:"Reimagining how people buy a home in person, part of Lennar's Welcome Home Centers transformation.",tags:["Lennar","Service design"],bg:"var(--orange)"},
-  {yr:"2025",t:"Workflow automation & alerts",d:"Turning gnarly conditional logic into visual workflows anyone can set up.",tags:["Enterprise","Systems"],bg:"var(--lav)"},
-  {yr:"2024–25",t:"Enterprise dashboard redesign",d:"Helping real estate managers find the insight and act on it fast.",tags:["Enterprise","IA"],bg:"var(--sand)"},
-  {yr:"2022",t:"Home financing discovery",d:"Guiding homebuyers through Zillow's product ecosystem.",tags:["Zillow","Consumer"],bg:"var(--mauve)"}
+  {yr:"2026",t:"Adaptive community discovery",d:"A landing page for new-construction communities that grows with the information available, from a pin on a map to move-in ready.",tags:["Lennar","Strategy","Responsive"],impact:[],bg:"var(--pink)"},
+  {yr:"2026",t:"Interactive home sales platform",d:"Reimagining how people buy a home in person, part of Lennar's Welcome Home Centers transformation.",tags:["Lennar","Service design"],impact:[],bg:"var(--orange)"},
+  {yr:"2025",t:"Workflow automation & alerts",d:"Turning gnarly conditional logic into visual workflows anyone can set up.",tags:["Enterprise","Systems"],impact:[],bg:"var(--lav)"},
+  {yr:"2024–25",t:"Enterprise dashboard redesign",d:"Helping real estate managers find the insight and act on it fast.",tags:["Enterprise","IA"],impact:[],bg:"var(--sand)"},
+  {yr:"2022",t:"Home financing discovery",d:"Guiding homebuyers through Zillow's product ecosystem.",tags:["Zillow","Consumer"],impact:[],bg:"var(--mauve)"}
 ];
 const steps=[
   {who:["AI","me"],t:"Explore wide",d:"I use AI to map the problem space fast: research synthesis, competitive scans, twenty rough directions before lunch."},
@@ -283,7 +288,8 @@ const shapes=['<circle cx="130" cy="130" r="120" fill="#2a1029"/>','<rect x="20"
 
 $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="background:${w.bg}">
   <div><span class="yr">${w.yr}</span><h3>${w.t}</h3></div>
-  <div><p>${w.d}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div></div>
+  <div><p>${w.d}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+    <div class="impact"><span class="lbl">Impact</span>${(w.impact.length?w.impact:[{n:"__%",l:"headline metric"},{n:"__",l:"second result"}]).map(m=>`<div class="${w.impact.length?"":"todo"}"><b>${m.n}</b><span>${m.l}</span></div>`).join("")}</div></div>
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg></a>`).join("");
 $("#steps").innerHTML=steps.map(s=>`<div class="step rv"><div class="who">${s.who.map(x=>`<span class="${x=="me"?"me":""}">${x=="me"?"Jai":"AI"}</span>`).join("")}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" style="--c:${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
