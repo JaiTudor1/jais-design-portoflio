@@ -156,7 +156,17 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 .fart .d{fill:none;stroke:var(--plum);stroke-width:1.5;stroke-dasharray:2 6;opacity:.6}
 .fart g{animation:bob 6s ease-in-out infinite}.fart g:nth-of-type(2){animation-delay:-2s}.fart g:nth-of-type(3){animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-10px)}}
-.fine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:clamp(48px,7vw,96px);font:500 17px var(--sans)}
+.sitemap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1.6fr) minmax(0,.6fr);gap:32px;margin-top:clamp(64px,9vw,120px);padding-top:clamp(40px,5vw,64px);border-top:2px solid var(--plum)}
+@media(max-width:960px){.sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-brand{grid-column:1/-1}}
+@media(max-width:520px){.sitemap{grid-template-columns:minmax(0,1fr)}}
+.mark{width:52px;height:52px}
+.sig{font:italic 400 clamp(36px,3.6vw,52px)/1 var(--serif);margin:14px 0 10px}
+.role{margin:0;font:500 14px var(--sans);opacity:.85}
+.sitemap h3{font:700 14px var(--sans);opacity:.75;margin:0 0 14px}
+.sitemap ul{list-style:none;margin:0;padding:0}
+.sitemap li a{display:inline-flex;align-items:center;min-height:40px;font:500 18px/1.3 var(--sans);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.sitemap li a:hover{background-size:100% 2px}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid color-mix(in srgb,var(--plum) 40%,transparent);font:500 15px var(--sans)}
 .fine a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--plum);border-radius:99px;text-decoration:none}
 
 /* ---------- Reveal + cursor ---------- */
@@ -286,7 +296,21 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
       <a class="ulink" href="mailto:jai_tudor@yahoo.com">jai_tudor@yahoo.com</a>
       <a class="ulink" href="#">Résumé</a>
     </div>
-    <div class="fine"><span>© 2026 Jai Jones</span><span>Los Angeles or Remote</span><a href="#top">Back to top ↑</a></div>
+    <div class="sitemap">
+      <div class="sm-brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="12" fill="var(--plum)"/><path d="M16 14v14a6 6 0 0 1-6 6M30 14v20M30 24h8" stroke="var(--coral)" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+        <p class="sig">Jai Jones</p>
+        <p class="role">AI-fluent senior product designer · Los Angeles or Remote</p>
+      </div>
+      <div><h3>Navigation</h3><ul id="smNav"></ul></div>
+      <div><h3>Case studies</h3><ul id="smWork"></ul></div>
+      <div><h3>Connect</h3><ul>
+        <li><a href="https://www.linkedin.com/in/jaitudor">LinkedIn</a></li>
+        <li><a href="mailto:jai_tudor@yahoo.com">Email</a></li>
+        <li><a href="#">Résumé</a></li>
+      </ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Jai Jones</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
@@ -332,6 +356,8 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
 $("#steps").innerHTML=steps.map(s=>`<div class="step rv"><div class="who">${s.who.map(x=>`<span class="${x=="me"?"me":""}">${x=="me"?"Jai":"AI"}</span>`).join("")}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" style="--c:${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#kit").innerHTML=kit.map(k=>`<div><h4>${k.g}</h4><ul>${k.t.map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("");
+$("#smNav").innerHTML=[["Work","#work"],["Process","#ai"],["Story","#story"],["About","#about"],["Contact","#contact"]].map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("");
+$("#smWork").innerHTML=work.map(w=>`<li><a href="#work">${w.tags[0]}: ${w.t}</a></li>`).join("");
 $("#quirks").innerHTML=quirks.map((q,i)=>`<li style="--r:${i%2?3:-3}deg">${q}</li>`).join("");
 $("#name").innerHTML=["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join("");
 
