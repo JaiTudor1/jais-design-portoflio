@@ -23,7 +23,7 @@
   --max:1240px; --pad:clamp(16px,4vw,48px);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:var(--plum);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit}
 img,svg{display:block}
@@ -38,20 +38,15 @@ section{padding:clamp(72px,10vw,140px) 0}
 
 /* ---------- Nav: full-bleed segmented bar, equal cells split by rules ---------- */
 nav{position:sticky;top:0;z-index:20;background:var(--plum);border-bottom:2px solid var(--pink)}
-nav .bar{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));min-height:72px}
-.brand{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px clamp(16px,2vw,28px) 10px var(--pad);border-right:2px solid var(--pink)}
-.logo{font:900 24px/1 var(--display);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
-.brand .avail{font-size:12px;white-space:nowrap}
-.links{display:contents}
-nav .cell{display:flex;align-items:center;gap:8px;padding:0 clamp(14px,1.6vw,28px);min-height:72px;border-left:2px solid var(--pink);text-decoration:none;font:600 clamp(16px,1.35vw,21px)/1 var(--sans);letter-spacing:-.02em;color:var(--ink);white-space:nowrap;transition:background .18s,color .18s}
+nav .bar{display:block}
+.links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav .cell{display:flex;align-items:center;gap:8px;padding:0 clamp(20px,2.4vw,40px);min-height:88px;border-left:2px solid var(--pink);text-decoration:none;font:600 clamp(16px,1.35vw,21px)/1 var(--sans);letter-spacing:-.02em;color:var(--ink);white-space:nowrap;transition:background .18s,color .18s}
 .links .cell:first-child{border-left:0}
 nav .cell:hover,nav .cell:focus-visible,nav .cell.on{background:var(--pink);color:var(--plum)}
 nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 @media(max-width:900px){
-  nav .bar{display:block}
-  .brand{border-right:0;border-bottom:2px solid var(--pink);flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:56px;padding-inline:var(--pad)}
   .links{display:flex;overflow-x:auto;scrollbar-width:none}
-  nav .cell{flex:1 0 auto;min-height:52px}
+  nav .cell{flex:1 0 auto;min-height:60px;padding-inline:20px}
 }
 
 /* ---------- Hero: one loud thing (name), one voice line, quiet details ---------- */
@@ -67,7 +62,8 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .sub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid var(--wine);align-items:start}
 .statement{font:italic 400 clamp(28px,3.4vw,46px)/1.1 var(--serif);margin:0;max-width:20ch}
 .statement em{font-style:normal;color:var(--pink)}
-.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--dim)}
+.hero-avail{margin-bottom:clamp(16px,2.5vw,32px)}
 .avail i{width:8px;height:8px;border-radius:50%;background:#7be3a5;box-shadow:0 0 0 0 #7be3a5;animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
 .lede{color:var(--dim);font-size:16px;margin:0;max-width:46ch}
@@ -169,10 +165,6 @@ footer .btn.ghost{border-color:var(--plum)}
 
 <nav>
   <div class="bar" id="bar">
-    <div class="brand">
-      <a class="logo" href="#top">JAI JONES</a>
-      <span class="avail"><i></i>Available · Los Angeles or Remote</span>
-    </div>
     <div class="links" id="links">
       <a class="cell" href="#work">Work</a>
       <a class="cell" href="#ai">Process</a>
@@ -186,6 +178,7 @@ footer .btn.ghost{border-color:var(--plum)}
 
 <header class="hero" id="top">
   <div class="wrap">
+    <span class="avail hero-avail"><i></i>Available for work · Los Angeles or Remote</span>
     <div class="top">
       <h1 class="name" id="name" aria-label="Jai Jones"></h1>
       <div class="portrait" aria-hidden="true">
