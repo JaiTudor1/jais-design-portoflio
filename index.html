@@ -142,16 +142,24 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 #story h2,#story .stop h3{color:var(--plum)}
 #story .head p,#story .stop .when,#story .stop p{color:var(--wine)}
 #story .note{color:var(--wine);opacity:1}
-#story .stop::before{box-shadow:0 0 0 2px var(--plum)}
-.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px;position:relative}
+#story .head{flex-direction:column;align-items:flex-start}
+.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:12px}
+.photo{position:sticky;top:120px;aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,var(--lav),var(--pink) 55%,var(--mauve));display:grid;place-items:center;overflow:hidden}
+.photo span{font:600 15px var(--sans);color:var(--plum);border:2px dashed var(--plum);border-radius:99px;padding:10px 18px}
+/* Vertical timeline: one node rides a sticky track as you scroll */
+.timeline{position:relative;padding-left:52px}
+.track{position:absolute;left:0;top:0;bottom:0;width:22px}
+.track::before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:3px dashed var(--mauve)}
+.track i{position:absolute;left:9px;top:0;width:3px;height:var(--p,0px);background:var(--plum)}
+.track b{position:sticky;top:50vh;display:block;width:22px;height:22px;border-radius:50%;background:var(--c,var(--lav));box-shadow:0 0 0 3px #fff,0 0 0 5px var(--plum);transition:background .35s}
+.stop{position:relative;padding-bottom:clamp(64px,16vh,160px);transition:transform .4s}
+.stop:last-child{padding-bottom:0}
+.timeline .stop.on{transform:translateX(8px)}
 @media(max-width:860px){
-  .timeline{grid-template-columns:minmax(0,1fr);margin-left:9px}
-  .timeline .stop{border-top:0;border-left:3px dashed var(--mauve);padding:0 0 36px 28px}
-  .timeline .stop:last-child{padding-bottom:0;border-left-color:transparent}
-  .timeline .stop::before{top:2px;left:-12px}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .photo{position:relative;top:auto;max-width:420px;width:100%;order:-1}
+  .timeline{padding-left:44px}
 }
-.stop{padding:28px 20px 0 0;border-top:3px dashed var(--mauve);position:relative}
-.stop::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--c,var(--pink))}
 .stop .when{font:500 14px var(--sans);color:var(--dim)}
 .stop h3{font:900 clamp(32px,3.4vw,46px) var(--display);text-transform:uppercase;margin:6px 0;color:var(--c,var(--pink))}
 .stop p{margin:0;font-size:16px;color:var(--dim)}
@@ -248,8 +256,13 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 <section id="story">
   <div class="wrap">
     <div class="head rv"><h2>About</h2><p>From scrappy startups to platforms millions of people use, always on the side of the person on the other end of the screen.</p></div>
-    <div class="timeline" id="timeline"></div>
-    <p class="note" style="margin-top:28px">Dates and one-liners are guesses. Confirm against your resume.</p>
+    <div class="about">
+      <div>
+        <div class="timeline"><div class="track" aria-hidden="true"><i></i><b></b></div><div id="timeline"></div></div>
+        <p class="note" style="margin-top:28px">Dates and one-liners are guesses. Confirm against your resume.</p>
+      </div>
+      <div class="photo" role="img" aria-label="Photo of Jai (placeholder)"><span>Your photo here</span></div>
+    </div>
   </div>
 </section>
 
@@ -319,7 +332,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
     <div class="impact"><span class="lbl">Impact</span>${(w.impact.length?w.impact:[{n:"__%",l:"headline metric"},{n:"__",l:"second result"}]).map(m=>`<div class="${w.impact.length?"":"todo"}"><b>${m.n}</b><span>${m.l}</span></div>`).join("")}</div></div>
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg></a>`).join("");
 $("#steps").innerHTML=steps.map(s=>`<div class="step rv"><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
-$("#timeline").innerHTML=story.map(s=>`<div class="stop rv" style="--c:${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
+$("#timeline").innerHTML=story.map(s=>`<div class="stop rv" data-c="${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#kit").innerHTML=kit.map(k=>`<div><h4>${k.g}</h4><ul>${k.t.map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("");
 $("#name").innerHTML='<span class="in">'+["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join('<span class="sp" aria-hidden="true"> </span>')+'</span>';
 /* Fit the name to one line that fills the content width */
@@ -350,6 +363,12 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{
   navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16});
 }),{rootMargin:"-45% 0px -50% 0px"});
 ["top","work","ai","story","about","contact"].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+/* About timeline: progress line + traveling node */
+const tl=$(".timeline"),track=$(".track"),stops=[...document.querySelectorAll(".stop")];
+const tick=()=>{const r=track.getBoundingClientRect(),y=innerHeight/2-r.top;track.style.setProperty("--p",Math.max(0,Math.min(r.height,y))+"px");
+  let cur=stops[0];stops.forEach(st=>{if(st.getBoundingClientRect().top<=innerHeight/2+11)cur=st});
+  stops.forEach(st=>st.classList.toggle("on",st===cur));track.style.setProperty("--c",cur.dataset.c)};
+addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
 /* Mobile menu */
 const burger=$("#burger"),menu=$("#links");
 const setMenu=o=>{burger.setAttribute("aria-expanded",o);menu.classList.toggle("open",o)};
