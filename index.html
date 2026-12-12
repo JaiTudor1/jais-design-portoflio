@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jai Jones portfolio draft</title>
-<meta name="claude:search" content="A rough first draft of a product designer's portfolio landing page. Visitors scroll through a bold hero, selected case studies, an AI workflow section, a career timeline and a contact footer. It uses a deep plum palette with pink, coral and orange accents, oversized condensed type and playful motion, plus a Human/Robot mode toggle. A personal UX portfolio website.">
+<meta name="claude:search" content="A rough first draft of a product designer's portfolio landing page. Visitors scroll through a bold hero, selected case studies, an AI workflow section, a career timeline and a contact footer. It uses a deep plum palette with pink, coral and orange accents, oversized condensed type and playful motion,. A personal UX portfolio website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -44,10 +44,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .links a{text-decoration:none;font-weight:500;position:relative}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .35s}
 .links a:hover::after{transform:scaleX(1);transform-origin:left}
-.toggle{display:flex;align-items:center;gap:8px;background:var(--plum2);border:1px solid var(--wine);border-radius:99px;padding:4px;cursor:pointer;color:var(--ink);font:500 14px var(--sans);min-height:44px}
-.toggle span{padding:6px 12px;border-radius:99px;transition:background .3s,color .3s}
-.toggle[aria-pressed=false] .h,.toggle[aria-pressed=true] .r{background:var(--pink);color:var(--plum)}
-@media(max-width:760px){.links{display:none}.toggle{margin-inline-start:auto}}
+@media(max-width:760px){.links{display:none}}
 
 /* ---------- Hero ---------- */
 .hero{padding:clamp(32px,6vw,72px) 0 0;position:relative}
@@ -152,14 +149,6 @@ footer .btn.ghost{border-color:var(--plum)}
 .blob.big{width:84px;height:84px}
 @media(hover:none){.blob{display:none}}
 
-/* ---------- Robot mode (the joke: what generic AI design looks like) ---------- */
-html.robot{--display:var(--mono);--serif:var(--mono);--sans:var(--mono);--pink:#9aa0a6;--coral:#9aa0a6;--orange:#9aa0a6;--mauve:#5f6368;--lav:#dadce0;--sand:#bdc1c6;--plum:#f1f3f4;--plum2:#e8eaed;--wine:#bdc1c6;--ink:#202124;--dim:#5f6368}
-html.robot body{background-image:linear-gradient(#0001 1px,transparent 1px),linear-gradient(90deg,#0001 1px,transparent 1px);background-size:24px 24px}
-html.robot .card,html.robot .step,html.robot .quirks li{border-radius:4px}
-html.robot .portrait{animation:none;border-radius:4px}
-html.robot *{transition-duration:0s!important}
-html.robot .track,html.robot .avail i{animation:none}
-
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
@@ -173,7 +162,6 @@ html.robot .track,html.robot .avail i{animation:none}
   <div class="wrap">
     <a class="logo" href="#top">JAI JONES</a>
     <div class="links"><a href="#work">Work</a><a href="#ai">Process</a><a href="#story">Story</a><a href="#contact">Contact</a></div>
-    <button class="toggle" id="mode" aria-pressed="false" title="See what happens when a robot designs this page"><span class="h">Human</span><span class="r">Robot</span></button>
   </div>
 </nav>
 
@@ -181,9 +169,9 @@ html.robot .track,html.robot .avail i{animation:none}
   <div class="wrap grid">
     <div>
       <span class="avail"><i></i>Available for work · Los Angeles</span>
-      <h1 data-human="AI-fluent senior product designer" data-robot="Results-driven designer leveraging AI synergies">
+      <h1>
         <span class="t">AI-fluent senior product designer</span>
-        <span class="serif" data-human="who refuses to design like a robot." data-robot="Passionate about user-centric solutions.">who refuses to design like a robot.</span>
+        <span class="serif">who refuses to design like a robot.</span>
       </h1>
       <p class="lede">8 years turning messy business and user problems into simple, intuitive products at Zillow, Lennar and a handful of startups. I use AI to move faster and explore wider, and taste to decide what ships.</p>
       <div class="ctas">
@@ -324,16 +312,6 @@ document.querySelectorAll("a,button,.card").forEach(el=>{
   el.addEventListener("pointerleave",()=>blob.classList.remove("big"));
 });
 
-/* Human / Robot toggle */
-const btn=$("#mode");
-btn.addEventListener("click",()=>{
-  const robot=btn.getAttribute("aria-pressed")!=="true";
-  btn.setAttribute("aria-pressed",robot);
-  document.documentElement.classList.toggle("robot",robot);
-  const h1=$(".hero h1"),sub=h1.querySelector(".serif");
-  h1.querySelector(".t").textContent=robot?h1.dataset.robot:h1.dataset.human;
-  sub.textContent=robot?sub.dataset.robot:sub.dataset.human;
-});
 }
 </script>
 </body>
