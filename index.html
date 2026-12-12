@@ -75,13 +75,6 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .name span{display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .3s;transform-origin:bottom}
 .name span:hover{transform:scaleY(1.18) rotate(-4deg);color:var(--coral)}
 
-/* ---------- Marquee ---------- */
-.marquee{background:var(--pink);color:var(--plum);overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:24px -20px 0}
-.track{display:flex;gap:40px;width:max-content;animation:slide 32s linear infinite;font:700 clamp(22px,3vw,34px) var(--display);text-transform:uppercase}
-.track b{color:var(--coral)}
-@keyframes slide{to{transform:translateX(-50%)}}
-.marquee:hover .track{animation-play-state:paused}
-
 /* ---------- Work ---------- */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
 .head p{max-width:42ch;color:var(--dim);margin:0}
@@ -198,7 +191,6 @@ footer .btn.ghost{border-color:var(--plum)}
     </div>
   </div>
   <div class="name" id="name" aria-hidden="true"></div>
-  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 </header>
 
 <section id="work">
@@ -278,7 +270,6 @@ const story=[
   {w:"Next",t:"You?",d:"Somewhere that wants an AI-first designer with taste.",c:"var(--coral)"}
 ];
 const quirks=["Will redesign your menu at dinner","Talks to Claude more than my plants","Collects fonts like trading cards","Motion design is my love language","Has opinions about border-radius"];
-const skills=["Product strategy","User research","AI-assisted design","Prototyping in code","Design systems","Enterprise UX","Consumer UX","Motion"];
 
 const $=s=>document.querySelector(s);
 const shapes=['<circle cx="130" cy="130" r="120" fill="#2a1029"/>','<rect x="20" y="20" width="220" height="220" rx="40" fill="#2a1029"/>','<path d="M130 10l35 85 90 5-70 58 25 87-80-50-80 50 25-87-70-58 90-5z" fill="#2a1029"/>'];
@@ -290,8 +281,6 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
 $("#steps").innerHTML=steps.map(s=>`<div class="step rv"><div class="who">${s.who.map(x=>`<span class="${x=="me"?"me":""}">${x=="me"?"Jai":"AI"}</span>`).join("")}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" style="--c:${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#quirks").innerHTML=quirks.map((q,i)=>`<li style="--r:${i%2?3:-3}deg">${q}</li>`).join("");
-const row=skills.map(s=>`<span>${s}</span><b>✦</b>`).join("");
-$("#track").innerHTML=row+row;
 $("#name").innerHTML=[..."JAIJONES"].map(c=>`<span>${c}</span>`).join("");
 
 /* Scroll reveal */
