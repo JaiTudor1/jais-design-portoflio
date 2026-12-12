@@ -128,8 +128,12 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 #story .note{color:var(--wine);opacity:1}
 #story .stop::before{box-shadow:0 0 0 2px var(--plum)}
 .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px;position:relative}
-@media(max-width:860px){.timeline{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}}
-@media(max-width:560px){.timeline{grid-template-columns:minmax(0,1fr);row-gap:28px}}
+@media(max-width:860px){
+  .timeline{grid-template-columns:minmax(0,1fr);margin-left:9px}
+  .timeline .stop{border-top:0;border-left:3px dashed var(--mauve);padding:0 0 36px 28px}
+  .timeline .stop:last-child{padding-bottom:0;border-left-color:transparent}
+  .timeline .stop::before{top:2px;left:-12px}
+}
 .stop{padding:28px 20px 0 0;border-top:3px dashed var(--mauve);position:relative}
 .stop::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--c,var(--pink))}
 .stop .when{font:500 14px var(--sans);color:var(--dim)}
