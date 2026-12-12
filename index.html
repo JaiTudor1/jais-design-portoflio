@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jai Jones portfolio draft</title>
-<meta name="claude:search" content="A rough first draft of a product designer's portfolio landing page. Visitors scroll through a bold hero, selected case studies, an AI workflow section, a career timeline and a contact footer. It uses a deep plum palette with pink, coral and orange accents, oversized condensed type and playful motion,. A personal UX portfolio website.">
+<meta name="claude:search" content="A rough first draft of a product designer's portfolio landing page. Visitors scroll through a bold hero, selected case studies, an AI workflow section, a career timeline and a contact footer. It uses a deep plum palette with pink, coral and orange accents, oversized condensed type and playful motion. A personal UX portfolio website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -46,34 +46,29 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .links a:hover::after{transform:scaleX(1);transform-origin:left}
 @media(max-width:760px){.links{display:none}}
 
-/* ---------- Hero ---------- */
-.hero{padding:clamp(32px,6vw,72px) 0 0;position:relative}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
-.avail{display:inline-flex;align-items:center;gap:10px;background:var(--plum2);border-radius:99px;padding:8px 16px;font-size:14px}
-.avail i{width:10px;height:10px;border-radius:50%;background:#7be3a5;box-shadow:0 0 0 0 #7be3a5;animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
-.hero h1{font:900 clamp(44px,6.4vw,88px)/.95 var(--display);text-transform:uppercase;margin:22px 0}
-.hero h1 .serif{display:block;font-size:.72em;line-height:1.05;color:var(--pink);margin-top:10px}
-.lede{max-width:52ch;color:var(--dim);font-size:clamp(17px,1.4vw,19px)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* ---------- Hero: one loud thing (name), one voice line, quiet details ---------- */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,22vw,300px);gap:clamp(16px,3vw,40px);align-items:end}
+.name{font:900 clamp(88px,19vw,270px)/.8 var(--display);text-transform:uppercase;margin:0;user-select:none}
+.name .w{display:block;white-space:nowrap}
+.name span{display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .3s;transform-origin:bottom}
+.name span:hover{transform:scaleY(1.15) rotate(-4deg);color:var(--coral)}
+.portrait{aspect-ratio:4/5;border-radius:48% 52% 44% 56%/55% 45% 55% 45%;overflow:hidden;background:var(--mauve);animation:morph 12s ease-in-out infinite}
+@keyframes morph{50%{border-radius:58% 42% 56% 44%/44% 58% 42% 56%}}
+.portrait svg{width:100%;height:100%}
+.sub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid var(--wine);align-items:start}
+.statement{font:italic 400 clamp(28px,3.4vw,46px)/1.1 var(--serif);margin:0;max-width:20ch}
+.statement em{font-style:normal;color:var(--pink)}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#7be3a5;box-shadow:0 0 0 0 #7be3a5;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
+.lede{color:var(--dim);font-size:16px;margin:12px 0 0;max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .25s,background .25s}
 .btn.primary{background:var(--pink);color:var(--plum)}
 .btn.ghost{border:1.5px solid var(--pink)}
 .btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
-
-/* Hero picture: portrait slot with orbiting stickers */
-.stage{position:relative;aspect-ratio:1/1.05;max-height:620px}
-.portrait{position:absolute;inset:6% 10%;border-radius:48% 52% 44% 56%/55% 45% 55% 45%;overflow:hidden;background:var(--mauve);animation:morph 12s ease-in-out infinite}
-@keyframes morph{50%{border-radius:58% 42% 56% 44%/44% 58% 42% 56%}}
-.portrait svg{width:100%;height:100%}
-.sticker{position:absolute;padding:10px 16px;border-radius:14px;font:700 15px var(--sans);color:var(--plum);box-shadow:0 10px 30px #0006;transition:transform .2s ease-out;will-change:transform;white-space:nowrap}
-.sticker small{display:block;font:400 12px var(--sans);opacity:.75}
-
-/* Giant name band */
-.name{font:900 clamp(80px,22vw,330px)/.8 var(--display);text-transform:uppercase;display:flex;justify-content:space-between;margin-top:clamp(24px,4vw,48px);user-select:none;overflow:hidden;padding:0 var(--pad)}
-.name span{display:inline-block;transition:transform .5s cubic-bezier(.3,1.6,.5,1),color .3s;transform-origin:bottom}
-.name span:hover{transform:scaleY(1.18) rotate(-4deg);color:var(--coral)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr) 30vw}.sub{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Work ---------- */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
@@ -159,38 +154,33 @@ footer .btn.ghost{border-color:var(--plum)}
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap grid">
-    <div>
-      <span class="avail"><i></i>Available for work · Los Angeles or Remote</span>
-      <h1>
-        <span class="t">AI-fluent senior product designer</span>
-        <span class="serif">who refuses to design like a robot.</span>
-      </h1>
-      <p class="lede">8 years turning messy business and user problems into simple, intuitive products at Zillow, Lennar and a handful of startups. I use AI to move faster and explore wider, and taste to decide what ships.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#work">See the work ↓</a>
-        <a class="btn ghost" href="#contact">Say hi</a>
-      </div>
-    </div>
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="portrait">
+  <div class="wrap">
+    <div class="top">
+      <h1 class="name" id="name" aria-label="Jai Jones"></h1>
+      <div class="portrait" aria-hidden="true">
         <!-- Placeholder: swap for Jai's cut-out photo (the pink-background portrait from Figma) -->
-        <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
-          <rect width="400" height="420" fill="#b5679a"/>
-          <circle cx="200" cy="420" r="260" fill="#eaa6c9"/>
-          <circle cx="200" cy="170" r="70" fill="#2a1029"/>
-          <path d="M70 420c10-110 60-170 130-170s120 60 130 170z" fill="#2a1029"/>
-          <rect x="150" y="160" width="100" height="22" rx="11" fill="#e8456e"/>
-          <text x="200" y="395" text-anchor="middle" font-family="Space Grotesk" font-size="15" fill="#f8ecf3">your photo goes here</text>
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="#b5679a"/>
+          <circle cx="200" cy="520" r="280" fill="#eaa6c9"/>
+          <circle cx="200" cy="210" r="72" fill="#2a1029"/>
+          <path d="M60 500c10-120 60-190 140-190s130 70 140 190z" fill="#2a1029"/>
+          <rect x="148" y="198" width="104" height="22" rx="11" fill="#e8456e"/>
+          <text x="200" y="470" text-anchor="middle" font-family="Space Grotesk" font-size="18" fill="#f8ecf3">your photo here</text>
         </svg>
       </div>
-      <div class="sticker" style="background:var(--orange);left:0;top:12%" data-d="18">8 yrs<small>designing products</small></div>
-      <div class="sticker" style="background:var(--pink);right:0;top:4%" data-d="-26">Zillow → Lennar<small>consumer + enterprise</small></div>
-      <div class="sticker" style="background:var(--lav);left:4%;bottom:14%" data-d="-14">AI-first workflow<small>prompt, prototype, edit</small></div>
-      <div class="sticker" style="background:var(--sand);right:2%;bottom:6%" data-d="22">✦ taste included</div>
+    </div>
+    <div class="sub">
+      <p class="statement">AI-fluent senior product designer who refuses to design <em>like a robot.</em></p>
+      <div>
+        <span class="avail"><i></i>Available for work · Los Angeles or Remote</span>
+        <p class="lede">8 years turning messy business and user problems into simple, intuitive products at Zillow, Lennar and a handful of startups. AI helps me move faster; taste decides what ships.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#work">See the work ↓</a>
+          <a class="btn ghost" href="#contact">Say hi</a>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="name" id="name" aria-hidden="true"></div>
 </header>
 
 <section id="work">
@@ -281,20 +271,16 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
 $("#steps").innerHTML=steps.map(s=>`<div class="step rv"><div class="who">${s.who.map(x=>`<span class="${x=="me"?"me":""}">${x=="me"?"Jai":"AI"}</span>`).join("")}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" style="--c:${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#quirks").innerHTML=quirks.map((q,i)=>`<li style="--r:${i%2?3:-3}deg">${q}</li>`).join("");
-$("#name").innerHTML=[..."JAIJONES"].map(c=>`<span>${c}</span>`).join("");
+$("#name").innerHTML=["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join("");
 
 /* Scroll reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";io.observe(el)});
 
-/* Cursor blob + parallax stickers */
-const blob=$("#blob"),stickers=[...document.querySelectorAll(".sticker")];
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* Cursor blob */
+const blob=$("#blob");
 addEventListener("pointermove",e=>{
   blob.style.left=e.clientX+"px";blob.style.top=e.clientY+"px";
-  if(calm)return;
-  const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-  stickers.forEach(s=>{const d=+s.dataset.d;s.style.transform=`translate(${x*d}px,${y*d}px) rotate(${x*d/6}deg)`});
 });
 document.querySelectorAll("a,button,.card").forEach(el=>{
   el.addEventListener("pointerenter",()=>blob.classList.add("big"));
