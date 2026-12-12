@@ -197,7 +197,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
   <div class="bar" id="bar">
     <button class="burger" id="burger" aria-expanded="false" aria-controls="links" aria-label="Menu"><b aria-hidden="true"></b></button>
     <div class="links" id="links">
-      <a class="cell" href="#work">Work</a>
+      <a class="cell on" href="#work">Work</a>
       <a class="cell" href="#ai">Process</a>
       <a class="cell" href="#story">About</a>
       <a class="cell" href="#contact">Let's talk</a>
@@ -347,7 +347,8 @@ const linksRow=$("#links");
 const navLinks=[...document.querySelectorAll('nav a.cell[href^="#"]')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;
-  navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16});
+  const id=e.target.id==="top"?"work":e.target.id; /* hero counts as Work so it's lit on landing */
+  navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16});
 }),{rootMargin:"-45% 0px -50% 0px"});
 ["top","work","ai","story","about","contact"].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 /* Mobile menu */
