@@ -23,7 +23,7 @@
   --max:1240px; --pad:clamp(16px,4vw,48px);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--plum);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip}
 a{color:inherit}
 img,svg{display:block}
@@ -36,26 +36,22 @@ h2{font:900 clamp(40px,6vw,76px)/.95 var(--display);text-transform:uppercase}
 section{padding:clamp(72px,10vw,140px) 0}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 
-/* ---------- Nav: evenly spaced columns ---------- */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--plum) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--wine) 60%,transparent)}
-nav .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(6,minmax(0,1fr));align-items:center;gap:12px;min-height:68px}
-.brand{display:flex;flex-direction:column;gap:2px}
+/* ---------- Nav: full-bleed segmented bar, equal cells split by rules ---------- */
+nav{position:sticky;top:0;z-index:20;background:var(--plum);border-bottom:2px solid var(--pink)}
+nav .bar{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));min-height:72px}
+.brand{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px clamp(16px,2vw,28px) 10px var(--pad);border-right:2px solid var(--pink)}
 .logo{font:900 24px/1 var(--display);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
-.brand .avail{font-size:12px}
+.brand .avail{font-size:12px;white-space:nowrap}
 .links{display:contents}
-nav .wrap>a,.links a{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin-inline-start:-12px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px;color:var(--dim);white-space:nowrap;transition:color .3s,background .3s}
-nav .wrap>a:hover,.links a:hover{color:var(--ink)}
-nav a.on{color:var(--plum);background:var(--pink)}
-nav .wrap>a.talk{justify-self:end;margin:0;padding:0 20px;background:var(--pink);color:var(--plum);font-weight:700;transition:background .3s,transform .3s}
-nav .wrap>a.talk:hover,nav .wrap>a.talk.on{background:var(--ink);color:var(--plum)}
-nav .wrap>a.talk:hover{transform:rotate(-2deg)}
-nav .wrap>a.talk:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav .cell{display:flex;align-items:center;gap:8px;padding:0 clamp(14px,1.6vw,28px);min-height:72px;border-left:2px solid var(--pink);text-decoration:none;font:600 clamp(16px,1.35vw,21px)/1 var(--sans);letter-spacing:-.02em;color:var(--ink);white-space:nowrap;transition:background .18s,color .18s}
+.links .cell:first-child{border-left:0}
+nav .cell:hover,nav .cell:focus-visible,nav .cell.on{background:var(--pink);color:var(--plum)}
+nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 @media(max-width:900px){
-  nav .wrap{display:flex;flex-wrap:wrap;gap:4px 8px;padding-block:8px}
-  .brand{margin-inline-end:auto}
-  .res{display:none!important}
-  .links{display:flex;order:3;width:100%;overflow-x:auto;scrollbar-width:none;gap:4px}
-  .links a{flex:none;margin:0}
+  nav .bar{display:block}
+  .brand{border-right:0;border-bottom:2px solid var(--pink);flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:56px;padding-inline:var(--pad)}
+  .links{display:flex;overflow-x:auto;scrollbar-width:none}
+  nav .cell{flex:1 0 auto;min-height:52px}
 }
 
 /* ---------- Hero: one loud thing (name), one voice line, quiet details ---------- */
@@ -164,19 +160,19 @@ footer .btn.ghost{border-color:var(--plum)}
 <body>
 
 <nav>
-  <div class="wrap">
+  <div class="bar" id="bar">
     <div class="brand">
       <a class="logo" href="#top">JAI JONES</a>
       <span class="avail"><i></i>Available · Los Angeles or Remote</span>
     </div>
     <div class="links" id="links">
-      <a href="#work">Work</a>
-      <a href="#ai">Process</a>
-      <a href="#story">Story</a>
-      <a href="#about">About</a>
+      <a class="cell" href="#work">Work</a>
+      <a class="cell" href="#ai">Process</a>
+      <a class="cell" href="#story">Story</a>
+      <a class="cell" href="#about">About</a>
+      <a class="cell" href="#contact">Let's talk</a>
+      <a class="cell" href="#">Résumé <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="res" href="#">Résumé <span aria-hidden="true">↗</span></a>
-    <a class="talk" href="#contact" aria-label="Let's talk: jump to contact">Let's talk</a>
   </div>
 </nav>
 
@@ -316,10 +312,10 @@ document.querySelectorAll("a,button,.card").forEach(el=>{
 
 /* Highlight the nav link for the section in view */
 const linksRow=$("#links");
-const navLinks=[...document.querySelectorAll('nav a[href^="#"]:not(.logo)')];
+const navLinks=[...document.querySelectorAll('nav a.cell[href^="#"]')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;
-  navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);if(on&&a.parentElement===linksRow&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16});
+  navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+e.target.id;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16});
 }),{rootMargin:"-45% 0px -50% 0px"});
 ["top","work","ai","story","about","contact"].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 }
