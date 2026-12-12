@@ -60,7 +60,8 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .statement{font:italic 400 clamp(28px,3.4vw,46px)/1.1 var(--serif);margin:0;max-width:20ch}
 .statement em{font-style:normal;color:var(--pink)}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--dim)}
-.hero-avail{margin-bottom:clamp(16px,2.5vw,32px)}
+footer .avail{color:var(--plum);font:600 15px var(--sans)}
+footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .avail i{width:8px;height:8px;border-radius:50%;background:#7be3a5;box-shadow:0 0 0 0 #7be3a5;animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
 .lede{color:var(--dim);font-size:16px;margin:0;max-width:46ch}
@@ -184,7 +185,6 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="avail hero-avail"><i></i>Available for work · Los Angeles or Remote</span>
     <div class="top">
       <h1 class="name" id="name" aria-label="Jai Jones"></h1>
     </div>
@@ -255,7 +255,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
       <a class="ulink" href="mailto:jai_tudor@yahoo.com">jai_tudor@yahoo.com</a>
       <a class="ulink" href="#">Résumé</a>
     </div>
-    <div class="fine"><span>© 2026 Jai Jones</span><a href="#top">Back to top ↑</a></div>
+    <div class="fine"><span>© 2026 Jai Jones</span><span class="avail"><i></i>Available for work · Los Angeles or Remote</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
