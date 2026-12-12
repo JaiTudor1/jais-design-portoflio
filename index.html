@@ -45,6 +45,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .35s}
 .links a:hover::after{transform:scaleX(1);transform-origin:left}
 @media(max-width:760px){.links{display:none}}
+@media(max-width:420px){.avail{font-size:13px}}
 
 /* ---------- Hero: one loud thing (name), one voice line, quiet details ---------- */
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
@@ -62,7 +63,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
 .avail i{width:8px;height:8px;border-radius:50%;background:#7be3a5;box-shadow:0 0 0 0 #7be3a5;animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
-.lede{color:var(--dim);font-size:16px;margin:12px 0 0;max-width:46ch}
+.lede{color:var(--dim);font-size:16px;margin:0;max-width:46ch}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .25s,background .25s}
 .btn.primary{background:var(--pink);color:var(--plum)}
@@ -149,6 +150,7 @@ footer .btn.ghost{border-color:var(--plum)}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top">JAI JONES</a>
+    <span class="avail"><i></i>Available for work · Los Angeles or Remote</span>
     <div class="links"><a href="#work">Work</a><a href="#ai">Process</a><a href="#story">Story</a><a href="#contact">Contact</a></div>
   </div>
 </nav>
@@ -172,7 +174,6 @@ footer .btn.ghost{border-color:var(--plum)}
     <div class="sub">
       <p class="statement">AI-fluent senior product designer who refuses to design <em>like a robot.</em></p>
       <div>
-        <span class="avail"><i></i>Available for work · Los Angeles or Remote</span>
         <p class="lede">8 years turning messy business and user problems into simple, intuitive products at Zillow, Lennar and a handful of startups. AI helps me move faster; taste decides what ships.</p>
         <div class="ctas">
           <a class="btn primary" href="#work">See the work ↓</a>
