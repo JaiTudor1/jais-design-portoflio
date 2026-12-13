@@ -114,13 +114,13 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .card:hover .shape{transform:rotate(90deg) scale(1.15)}
 
 /* ---------- AI process ---------- */
-.ai{background:var(--lav);color:var(--plum)}
+.ai{background:var(--lav);color:var(--plum);padding:0}
 .ai .head p{color:var(--wine)}
 /* How I design with AI: scroll-driven 3D card deck (ported from a React 3D card carousel) */
 :root{--navh:88px}
 @media(max-width:900px){:root{--navh:60px}}
 @media(max-width:760px){:root{--navh:56px}}
-.deck{position:relative;height:calc(100vh + 160vh)}
+.deck{position:relative;height:calc(100vh + 120vh)}
 .deck-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
 .deck-copy{align-self:start;padding-top:clamp(24px,5vh,56px)}
 .deck-copy h2{margin:0 0 28px}
@@ -141,7 +141,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .dcard .front i{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.18}
 .dcard .back{background:var(--c);color:var(--plum);backface-visibility:hidden;display:grid;place-items:center;font:900 clamp(80px,9vw,140px)/1 var(--display)}
 @media(max-width:860px){
-  .deck{height:calc(100vh + 120vh)}
+  .deck{height:calc(100vh + 100vh)}
   .deck-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:24px}
   .deck-copy{padding-top:0}.deck-copy h2{margin-bottom:14px}
   .deck-idx{grid-auto-flow:column;justify-content:start;gap:18px}
@@ -155,18 +155,19 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .who{display:inline-flex;gap:6px;font-size:13px}
 .who span{padding:3px 10px;border-radius:99px;background:var(--wine)}
 .who .me{background:var(--orange);color:var(--plum)}
-.kit{margin-top:clamp(40px,6vw,72px)}
-.kit h3{font:900 clamp(32px,4vw,52px)/1 var(--display);text-transform:uppercase;margin-bottom:24px}
-.kit>p{max-width:52ch;margin:-12px 0 28px;color:var(--wine);font-size:18px}
+/* ---------- Creation station ---------- */
+.create{background:var(--plum);color:var(--ink)}
+.create .head{flex-direction:column;align-items:flex-start}
+.create .head p{color:var(--dim);font-size:18px;max-width:52ch}
 .builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:860px){.builds{grid-template-columns:minmax(0,1fr)}}
-.build{border-radius:24px;padding:24px;background:var(--plum);color:var(--ink);min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.build{border-radius:24px;padding:24px;background:var(--pink);color:var(--plum);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
 .build:hover{transform:translateY(-4px) rotate(-.6deg)}
 .build h4{margin:0;font:900 clamp(26px,2.6vw,34px)/1 var(--display);text-transform:uppercase}
-.build p{margin:12px 0 0;font-size:15px;color:var(--ink)}
-.build small{font:600 13px var(--sans);color:var(--pink)}
-.build.tbd{background:transparent;color:var(--plum);border:2px dashed var(--plum)}
-.build.tbd p{color:var(--plum)}.build.tbd small{color:var(--wine)}
+.build p{margin:12px 0 0;font-size:15px}
+.build small{font:600 13px var(--sans);color:var(--wine)}
+.build.tbd{background:transparent;color:var(--ink);border:2px dashed var(--pink)}
+.build.tbd small{color:var(--pink)}
 .ai .note{color:var(--wine)}
 
 /* ---------- Story timeline ---------- */
@@ -283,11 +284,13 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
         <div class="deck-stage" id="deckStage"><div class="deck-anchor" id="deckAnchor"></div></div>
       </div>
     </div>
-    <div class="kit rv">
-      <h3>Creation station</h3>
-      <p>Things I've built AI-first, from first prompt to shipped code.</p>
-      <div class="builds" id="builds"></div>
-    </div>
+  </div>
+</section>
+
+<section class="create" id="create">
+  <div class="wrap">
+    <div class="head rv"><h2>Creation station</h2><p>Things I've built AI-first, from first prompt to shipped code.</p></div>
+    <div class="builds rv" id="builds"></div>
   </div>
 </section>
 
@@ -424,10 +427,10 @@ const linksRow=$("#links");
 const navLinks=[...document.querySelectorAll('nav a.cell[href^="#"]')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;
-  const id=e.target.id==="top"?"work":e.target.id; /* hero counts as Work so it's lit on landing */
+  const id={top:"work",create:"ai"}[e.target.id]||e.target.id; /* hero counts as Work so it's lit on landing */
   navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16});
 }),{rootMargin:"-45% 0px -50% 0px"});
-["top","work","ai","story","about","contact"].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+["top","work","ai","create","story","about","contact"].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
 /* About timeline: progress line + traveling node */
 const tl=$(".timeline"),track=$(".track"),stops=[...document.querySelectorAll(".stop")];
 const tick=()=>{const r=track.getBoundingClientRect(),y=innerHeight/2-r.top;track.style.setProperty("--p",Math.max(0,Math.min(r.height,y))+"px");
