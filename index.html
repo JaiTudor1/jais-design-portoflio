@@ -389,13 +389,14 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   const navH=()=>document.querySelector("nav").offsetHeight;
   const off=()=>{const r=deck.getBoundingClientRect(),nh=navH();return (r.top+r.height/2)-(nh+(innerHeight-nh)/2)};
   const zone=()=>Math.abs(off())<deck.offsetHeight*.4;
+  let gl=0;const glide=()=>{if(gl)return;const g=()=>{const d=off();if(Math.abs(d)<.5){gl=0;return}scrollBy(0,d*.14);gl=requestAnimationFrame(g)};gl=requestAnimationFrame(g)};
   const grab=(dir,amt)=>{
     if(still.matches||!dir||!zone())return false;
     const now=performance.now(),more=dir>0?tp<n-1:tp>0;
     if(!more&&now-last>800)return false;        /* done: let the page scroll on (after absorbing trackpad momentum) */
-    const d=off();if(Math.abs(d)>1)scrollBy(0,d); /* settle the band in the middle of the screen */
+    glide(); /* ease the band into the middle of the screen */
     acc+=amt;
-    if(more&&Math.abs(acc)>40&&now-last>700){tp+=dir;last=now;acc=0}
+    if(more&&Math.abs(acc)>40&&now-last>700&&Math.abs(off())<60){tp+=dir;last=now;acc=0}
     return true};
   addEventListener("wheel",e=>{let d=e.deltaY;if(e.deltaMode===1)d*=32;else if(e.deltaMode===2)d*=innerHeight;if(grab(Math.sign(d),d))e.preventDefault()},{passive:false});
   addEventListener("touchstart",e=>{ty0=e.touches[0]?.clientY??null;acc=0},{passive:true});
@@ -460,14 +461,18 @@ const tick=()=>{const r=track.getBoundingClientRect(),y=innerHeight/2-r.top;trac
   let cur=stops[0];stops.forEach(st=>{if(st.getBoundingClientRect().top<=innerHeight/2+11)cur=st});
   stops.forEach(st=>st.classList.toggle("on",st===cur));track.style.setProperty("--c",cur.dataset.c)};
 addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
-/* Creation station slides in from the right as it scrolls up after the AI cards */
+/* Creation station slides in from the right as it scrolls up after the AI cards (eased, not tied 1:1 to the wheel) */
 {
   const shell=$("#createShell"),panel=$("#create");
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    let q=false;const ease=t=>1-Math.pow(1-t,3);
-    const upd=()=>{q=false;const t=Math.max(0,Math.min(1,(innerHeight-shell.getBoundingClientRect().top)/(innerHeight*.75)));
-      panel.style.transform=t>=1?"none":`translateX(${((1-ease(t))*100).toFixed(2)}%)`};
-    addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",upd);upd();
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    let cur=null,raf=0;
+    const goal=()=>Math.max(0,Math.min(1,(innerHeight*1.05-shell.getBoundingClientRect().top)/innerHeight));
+    const tick=()=>{const g=goal();cur=cur===null?g:cur+(g-cur)*.09;
+      panel.style.transform=cur>.999?"none":`translateX(${((1-ease(cur))*100).toFixed(2)}%)`;
+      raf=Math.abs(g-cur)>.001?requestAnimationFrame(tick):0};
+    const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+    addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);tick();
   }
 }
 /* Mobile menu */
