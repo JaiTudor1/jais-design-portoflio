@@ -114,14 +114,14 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .card:hover .shape{transform:rotate(90deg) scale(1.15)}
 
 /* ---------- AI process ---------- */
-.ai{background:var(--lav);color:var(--plum);padding:0}
+.ai{background:#fff;color:var(--plum);padding:0}
 .ai .head p{color:var(--wine)}
 /* How I design with AI: scroll-driven 3D card deck (ported from a React 3D card carousel) */
 :root{--navh:88px}
 @media(max-width:900px){:root{--navh:60px}}
 @media(max-width:760px){:root{--navh:56px}}
 .deck{position:relative}
-.deck-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
+.deck-pin{--pinh:clamp(520px,72vh,760px);position:sticky;top:calc(var(--navh) + (100vh - var(--navh) - var(--pinh))/2);height:var(--pinh);background:var(--lav);box-shadow:0 0 0 100vmax var(--lav);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
 .deck-copy{align-self:center}
 .deck-copy h2{margin:0 0 28px}
 .deck-idx{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
@@ -141,7 +141,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .dcard .front i{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.18}
 .dcard .back{background:var(--c);color:var(--plum);backface-visibility:hidden;display:grid;place-items:center;font:900 clamp(80px,9vw,140px)/1 var(--display)}
 @media(max-width:860px){
-  .deck-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:8px;padding-top:24px}
+  .deck-pin{--pinh:clamp(540px,80vh,700px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:8px;padding-top:24px}
   .deck-copy{padding-top:0}.deck-copy h2{margin-bottom:14px}
   .deck-idx{grid-auto-flow:column;justify-content:start;gap:18px}
   .deck-idx li{font-size:18px}.deck-idx li:not(.on) span{display:none}
@@ -155,7 +155,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .who span{padding:3px 10px;border-radius:99px;background:var(--wine)}
 .who .me{background:var(--orange);color:var(--plum)}
 /* ---------- Creation station ---------- */
-.create-shell{background:var(--lav);overflow:hidden}
+.create-shell{background:#fff;overflow:hidden}
 .create{background:var(--plum);color:var(--ink);will-change:transform}
 @media(prefers-reduced-motion:reduce){.create{transform:none!important}}
 .create .head{flex-direction:column;align-items:flex-start}
