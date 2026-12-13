@@ -121,7 +121,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 @media(max-width:900px){:root{--navh:60px}}
 @media(max-width:760px){:root{--navh:56px}}
 .deck{position:relative}
-.deck-pin{position:relative;height:clamp(520px,72vh,760px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
+.deck-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
 .deck-copy{align-self:center}
 .deck-copy h2{margin:0 0 28px}
 .deck-idx{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
@@ -141,8 +141,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .dcard .front i{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.18}
 .dcard .back{background:var(--c);color:var(--plum);backface-visibility:hidden;display:grid;place-items:center;font:900 clamp(80px,9vw,140px)/1 var(--display)}
 @media(max-width:860px){
-  .deck-pin{height:auto;grid-template-columns:minmax(0,1fr);align-items:stretch;padding-top:clamp(48px,8vw,72px)}
-  .deck-stage{height:clamp(420px,62vh,560px)}
+  .deck-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:8px;padding-top:24px}
   .deck-copy{padding-top:0}.deck-copy h2{margin-bottom:14px}
   .deck-idx{grid-auto-flow:column;justify-content:start;gap:18px}
   .deck-idx li{font-size:18px}.deck-idx li:not(.on) span{display:none}
@@ -386,35 +385,12 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   const still=matchMedia("(prefers-reduced-motion: reduce)");
   let cw=360,ch=240,prog=0,mx=0,my=0,tx=0,ty=0,on=-1;
   const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;cw=Math.round(Math.min(440,Math.max(240,w*.78),h*1.05));ch=Math.round(cw/1.45);anchor.style.width=cw+"px";anchor.style.height=ch+"px"};
-  /* Scroll lock: when the band is centered, wheel/touch/keys step one card at a time, then release after the last */
-  let tp=0,acc=0,last=0,ty0=null;
-  const navH=()=>document.querySelector("nav").offsetHeight;
-  const off=()=>{const r=deck.getBoundingClientRect(),nh=navH();return (r.top+r.height/2)-(nh+(innerHeight-nh)/2)};
-  const zone=()=>Math.abs(off())<deck.offsetHeight*.4;
-  /* glide the band to center; gives up if the page can't scroll (never traps input) */
-  let gl=0,stuck=false;const glide=()=>{if(gl||stuck)return;const t0=performance.now();
-    const g=()=>{const d=off();if(Math.abs(d)<1||performance.now()-t0>900){gl=0;return}
-      const y=scrollY;scrollBy({top:Math.sign(d)*Math.max(1,Math.abs(d)*.16),behavior:"instant"}); /* instant: page CSS has smooth scrolling */
-      if(scrollY===y){stuck=true;gl=0;setTimeout(()=>stuck=false,2000);return}gl=requestAnimationFrame(g)};
-    gl=requestAnimationFrame(g)};
-  let hold=0; /* when we started blocking without a step: hard release after 1.5s */
-  const grab=(dir,amt)=>{
-    if(still.matches||!dir||stuck||!zone())return false;
-    const now=performance.now(),more=dir>0?tp<n-1:tp>0;
-    if(!more&&now-last>800)return false;          /* done: let the page scroll on (after absorbing trackpad momentum) */
-    if(!hold)hold=now;else if(now-hold>1500&&now-last>1500){hold=0;stuck=true;setTimeout(()=>stuck=false,2000);return false}
-    glide();
-    acc+=amt;
-    if(more&&Math.abs(acc)>40&&now-last>700&&Math.abs(off())<120){tp+=dir;last=now;acc=0;hold=now}
-    return true};
-  addEventListener("scroll",()=>{if(!zone())hold=0},{passive:true});
-  addEventListener("wheel",e=>{let d=e.deltaY;if(e.deltaMode===1)d*=32;else if(e.deltaMode===2)d*=innerHeight;if(grab(Math.sign(d),d))e.preventDefault()},{passive:false});
-  addEventListener("touchstart",e=>{ty0=e.touches[0]?.clientY??null;acc=0},{passive:true});
-  addEventListener("touchmove",e=>{if(ty0===null)return;const y=e.touches[0].clientY,d=(ty0-y)*2;ty0=y;if(grab(Math.sign(d),d))e.preventDefault()},{passive:false});
-  addEventListener("touchend",()=>{ty0=null});
-  addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
-    const dir={ArrowDown:1,PageDown:1," ":e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(dir&&grab(dir,dir*100))e.preventDefault()});
-  const target=()=>{const r=deck.getBoundingClientRect();if(r.bottom<navH())tp=n-1;else if(r.top>innerHeight)tp=0;return tp}; /* stay in sync if the user jumps past */
+  /* Native sticky pin: the deck is taller than the screen; scroll position picks the card (no input hijacking) */
+  const per=()=>innerHeight*.5; /* scroll distance per card */
+  const setH=()=>{deck.style.height=still.matches?"":(deck.querySelector(".deck-pin").offsetHeight+per()*(n-1))+"px"};
+  const target=()=>{const r=deck.getBoundingClientRect(),pin=deck.querySelector(".deck-pin").getBoundingClientRect(),run=r.height-pin.height;
+    const raw=Math.max(0,Math.min(1,(pin.top-r.top)/(run||1)))*(n-1),b=Math.min(Math.floor(raw),n-2),f=raw-b;
+    return b+Math.max(0,Math.min(1,(f-.3)/.4))}; /* each card rests centered for most of its stretch, flips in between */
   addEventListener("mousemove",e=>{tx=Math.max(-1,Math.min(1,(e.clientX-innerWidth/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(e.clientY-innerHeight/2)/(innerHeight/2)))});
   document.addEventListener("mouseleave",()=>{tx=ty=0});
   const ss=t=>t*t*(3-2*t);
@@ -423,11 +399,11 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
     const h=stage.clientHeight,gap=36,peek=-55,D=1350;
     cards.forEach((c,i)=>{let o=i-prog;while(o>n/2)o-=n;while(o<-n/2)o+=n; /* wrap so a card always sits above and below */
       const a=Math.abs(o),sg=Math.sign(o);let y,z,rot;
-      if(a>3){c.style.visibility="hidden";return}c.style.visibility="visible";
+      if(a>1.45){c.style.visibility="hidden";return}c.style.visibility="visible";
       if(a<=1){const e=ss(a);y=-sg*e*(ch+gap);z=400+e*(220-400);rot=e*132}
       else if(a<=2){const e=ss(a-1),yS=ch+gap,yE=(h/2-peek)/(D/(D+460))-ch/2;y=-sg*(yS+e*(yE-yS));z=220+e*(-60-220);rot=132+e*(175-132)}
       else{const e=ss(Math.min(a-2,1)),y2=(h/2-peek)/(D/(D+460))-ch/2,y3=(h/2+100)/(D/(D+650))+ch/2;y=-sg*(y2+e*(y3-y2));z=-60+e*(-250+60);rot=175+e*(195-175)}
-      const cf=Math.max(0,1-a);const fs=n/2-.4;c.style.setProperty("--o",a>fs?Math.max(0,1-(a-fs)/.35).toFixed(3):1); /* fade at the wrap seam */
+      const cf=Math.max(0,1-a);c.style.setProperty("--o",a>1?Math.max(0,1-(a-1)/.4).toFixed(3):1); /* one card above, one below */ /* fade at the wrap seam */
       c.style.zIndex=Math.round(z);
       c.style.transform=`translateY(${y.toFixed(2)}px) translateZ(${(z-400).toFixed(2)}px) rotateX(${(-sg*rot-my*12*cf).toFixed(2)}deg) rotateY(${(mx*15*cf).toFixed(2)}deg) rotateZ(-3deg)`;
     });
@@ -435,7 +411,7 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   };
   let raf=0;const loop=()=>{frame();raf=requestAnimationFrame(loop)};
   const io=new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting&&!still.matches)loop()});
-  size();addEventListener("resize",size);
+  size();setH();addEventListener("resize",()=>{size();setH()});
   if(still.matches)idx.forEach(l=>l.classList.add("on"));else{prog=target();frame();io.observe(deck)}
 }
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" data-c="${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
@@ -477,9 +453,9 @@ addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);t
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     let cur=null,raf=0;
-    const goal=()=>Math.max(0,Math.min(1,(innerHeight*1.05-shell.getBoundingClientRect().top)/innerHeight));
-    const tick=()=>{const g=goal();cur=cur===null?g:cur+(g-cur)*.09;
-      panel.style.transform=cur>.999?"none":`translateX(${((1-ease(cur))*100).toFixed(2)}%)`;
+    const goal=()=>Math.max(0,Math.min(1,(innerHeight*1.1-shell.getBoundingClientRect().top)/(innerHeight*1.2)));
+    const tick=()=>{const g=goal();cur=cur===null?g:cur+(g-cur)*.06;
+      panel.style.transform=cur>.999?"none":`translate3d(${((1-ease(cur))*100).toFixed(3)}%,0,0)`;
       raf=Math.abs(g-cur)>.001?requestAnimationFrame(tick):0};
     const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
     addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);tick();
