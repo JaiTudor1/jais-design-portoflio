@@ -179,9 +179,9 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .create .wrap{position:relative;z-index:1}
 /* giant outlined PLAYGROUND watermark, drifts sideways with scroll */
-.wm-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));margin-bottom:calc(var(--navh) - 100vh);display:flex;align-items:center;overflow:hidden;z-index:0;pointer-events:none}
+.wm-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));margin-bottom:calc(var(--navh) - 100vh);display:flex;align-items:flex-end;padding-bottom:7vh;box-sizing:border-box;overflow:hidden;z-index:0;pointer-events:none}
 .create{z-index:1} /* slides in over the watermark */
-.wm{margin:0;padding-left:4vw;font:900 clamp(110px,19vw,300px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--wine);user-select:none;will-change:transform}
+.wm{margin:0;padding-left:4vw;font:900 clamp(110px,19vw,300px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;color:#b19dcd;user-select:none;will-change:transform}
 
 .create>.wrap{width:100%}
 .builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
