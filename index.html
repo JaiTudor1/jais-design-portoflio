@@ -253,6 +253,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 .rv.in{opacity:1;transform:none}
 .blob{position:fixed;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--pink);mix-blend-mode:difference;pointer-events:none;z-index:50;transform:translate(-50%,-50%);transition:width .25s,height .25s}
 .blob.big{width:84px;height:84px}
+.blob.onwhite{background:var(--orange);mix-blend-mode:normal;opacity:.9} /* orange on white sections instead of the green the difference blend makes */
 @media(hover:none){.blob{display:none}}
 
 @media(prefers-reduced-motion:reduce){
@@ -510,9 +511,16 @@ document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)
 
 /* Cursor blob */
 const blob=$("#blob");
+let bq=false,bx=0,by=0;
+const bgAt=(x,y)=>{let el=document.elementFromPoint(x,y);
+  while(el&&el!==document.documentElement){const c=getComputedStyle(el).backgroundColor,m=c.match(/[\d.]+/g);
+    if(m&&(m.length<4||+m[3]>.5))return m.slice(0,3).map(Number);el=el.parentElement}return [42,16,41]};
+const tone=()=>{bq=false;const [r,g,b]=bgAt(bx,by);blob.classList.toggle("onwhite",r>235&&g>235&&b>235)};
 addEventListener("pointermove",e=>{
   blob.style.left=e.clientX+"px";blob.style.top=e.clientY+"px";
+  bx=e.clientX;by=e.clientY;if(!bq){bq=true;requestAnimationFrame(tone)}
 });
+addEventListener("scroll",()=>{if(!bq){bq=true;requestAnimationFrame(tone)}},{passive:true});
 document.querySelectorAll("a,button,.card").forEach(el=>{
   el.addEventListener("pointerenter",()=>blob.classList.add("big"));
   el.addEventListener("pointerleave",()=>blob.classList.remove("big"));
