@@ -114,7 +114,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .card:hover .shape{transform:rotate(90deg) scale(1.15)}
 
 /* ---------- AI process ---------- */
-.ai{background:#fff;color:var(--plum);padding:0}
+.ai{background:#fff;color:var(--plum);padding:0;overflow-x:clip} /* contain full-bleed texture; clip keeps sticky working */
 .ai .head p{color:var(--wine)}
 /* How I design with AI: scroll-driven 3D card deck (ported from a React 3D card carousel) */
 :root{--navh:88px}
@@ -197,7 +197,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .ab-cols h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
 .ab-cols ol,.ab-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ab-cols li{font:600 clamp(18px,1.6vw,24px)/1.15 var(--sans);letter-spacing:-.01em}
-.ab-cols ol{counter-reset:p}.ab-cols ol li{display:flex;gap:10px;align-items:baseline}
+.ab-cols ol{counter-reset:p}.ab-cols ol li{display:flex;flex-direction:column;gap:4px} /* number sits above the label */
 .ab-cols ol li::before{counter-increment:p;content:"0" counter(p);font:500 12px var(--mono);color:var(--wine)}
 .ab-cols li span{display:block;font:400 15px var(--sans);color:var(--wine);margin-top:2px}
 .ab-photo{background:linear-gradient(160deg,var(--lav),var(--pink) 55%,var(--mauve));display:flex;padding:clamp(24px,3vw,40px)}
