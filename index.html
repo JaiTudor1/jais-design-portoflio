@@ -198,7 +198,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .ab-cols ol,.ab-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ab-cols li{font:600 clamp(18px,1.6vw,24px)/1.15 var(--sans);letter-spacing:-.01em}
 .ab-cols ol{counter-reset:p}.ab-cols ol li{display:flex;gap:10px;align-items:baseline}
-.ab-cols ol li::before{counter-increment:p;content:"0" counter(p);font:400 15px/1.55 var(--sans);letter-spacing:0;color:var(--wine)} /* matches the job-title style */
+.ab-cols ol li::before{counter-increment:p;content:"0" counter(p);font:400 15px/1.55 var(--sans);letter-spacing:0;color:var(--wine);font-variant-numeric:tabular-nums;flex:none;min-width:1.4em} /* matches the job-title style */
 .ab-cols li span{display:block;font:400 15px var(--sans);color:var(--wine);margin-top:2px}
 .ab-photo{background:linear-gradient(160deg,var(--lav),var(--pink) 55%,var(--mauve));display:flex;padding:clamp(24px,3vw,40px)}
 .frame{position:relative;width:100%;min-height:320px;background:rgba(255,255,255,.18);display:grid;place-items:center;border:2px solid rgba(255,255,255,.6)}
