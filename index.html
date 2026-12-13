@@ -172,15 +172,55 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 @media(prefers-reduced-motion:reduce){.create{transform:none!important;position:relative;top:auto}}
 .create .head{flex-direction:column;align-items:flex-start}
 .create .head p{color:var(--dim);font-size:18px;max-width:52ch}
+.create>.wrap{width:100%}
 .builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:860px){.builds{grid-template-columns:minmax(0,1fr)}}
-.build{border-radius:24px;padding:24px;background:var(--pink);color:var(--plum);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
-.build:hover{transform:translateY(-4px) rotate(-.6deg)}
-.build h4{margin:0;font:900 clamp(26px,2.6vw,34px)/1 var(--display);text-transform:uppercase}
-.build p{margin:12px 0 0;font-size:15px}
-.build small{font:600 13px var(--sans);color:var(--wine)}
-.build.tbd{background:transparent;color:var(--ink);border:2px dashed var(--pink)}
-.build.tbd small{color:var(--pink)}
+@media(max-width:1100px){.builds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.builds{grid-template-columns:minmax(0,1fr)}}
+/* Morph card: dark full-bleed scene at rest; on hover/focus/tap the scene insets into a carousel and the text settles below it */
+.mc{--e:cubic-bezier(.65,0,.35,1);--fh:52%;position:relative;height:clamp(470px,34vw,500px);border-radius:22px;overflow:hidden;background:#fff;color:var(--plum);isolation:isolate;outline:none;box-shadow:0 28px 60px -24px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.mc:focus-visible{box-shadow:0 0 0 3px var(--pink)}
+.mc-scene{position:absolute;inset:-1px;border-radius:23px;overflow:hidden;background:var(--wine);transition:inset .6s var(--e),border-radius .6s var(--e);z-index:0}
+.mc.open .mc-scene{inset:7px 7px calc(100% - var(--fh)) 7px;border-radius:15px}
+.mc-track{position:absolute;inset:0;display:flex;transition:transform .55s var(--e)}
+.mc-slide{flex:0 0 100%;height:100%;position:relative;display:grid;place-items:center}
+.mc-slide::after{content:"";position:absolute;inset:0;opacity:.45;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mc-slide b{position:relative;z-index:1;font:900 clamp(44px,5vw,72px)/.9 var(--display);text-transform:uppercase;color:var(--ink);opacity:.9;text-align:center;letter-spacing:.01em}
+.mc-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(42,16,41,.6) 0%,rgba(42,16,41,0) 32%,rgba(42,16,41,0) 55%,rgba(42,16,41,.8) 100%);transition:opacity .35s}
+.mc.open .mc-scrim{opacity:0}
+.mc-ctl{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .25s}
+.mc.open .mc-ctl{opacity:1;pointer-events:auto;transition:opacity .3s .45s}
+.mc-arrow{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(42,16,41,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.mc-arrow:hover{background:rgba(42,16,41,.55)}
+.mc-arrow svg{width:14px;height:14px}
+.mc-arrow.p{left:10px}.mc-arrow.n{right:10px}
+.mc-dots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:2px}
+.mc-dot{width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.mc-dot::before{content:"";width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45)}
+.mc-dot[aria-current=true]::before{background:#fff}
+.mc-t,.mc-a,.mc-btn,.mc-stats,.mc-syn{position:absolute;z-index:2;transition:top .6s var(--e),left .6s var(--e),right .6s var(--e),font-size .6s var(--e),color .25s .2s,opacity .3s}
+.mc-t{top:22px;left:24px;right:150px;margin:0;font:900 30px/1 var(--display);text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-a{top:58px;left:24px;font:400 13px/1.3 var(--sans);color:rgba(248,236,243,.75)}
+.mc.open .mc-t{top:calc(var(--fh) + 18px);left:19px;right:19px;font-size:36px;color:var(--plum)}
+.mc.open .mc-a{top:calc(var(--fh) + 60px);left:19px;color:var(--wine)}
+.mc-syn{top:calc(var(--fh) + 86px);left:19px;right:19px;margin:0;font:400 14px/1.5 var(--sans);color:var(--wine);opacity:0;transform:translateY(8px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:opacity .25s,transform .25s}
+.mc.open .mc-syn{opacity:1;transform:none;transition:opacity .35s .45s,transform .35s .45s}
+.mc-btn{top:20px;right:22px;height:38px;padding:0 18px;border-radius:999px;border:0;font:600 13px/1 var(--sans);white-space:nowrap;cursor:pointer;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;text-decoration:none;transition:top .6s var(--e),right .6s var(--e),background .3s .15s,color .3s .15s,box-shadow .3s .15s}
+.mc.open .mc-btn{top:calc(100% - 62px);right:19px;height:42px;color:var(--plum);background:var(--pink);box-shadow:0 10px 22px -10px rgba(42,16,41,.5)}
+.mc-btn:focus-visible,.mc-arrow:focus-visible,.mc-dot:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.mc.open .mc-btn:focus-visible{outline-color:var(--plum)}
+.mc-stats{top:calc(100% - 64px);left:24px;right:24px;display:flex;margin:0;padding:0;list-style:none}
+.mc-stats li{flex:1 1 0;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.28);overflow:hidden;white-space:nowrap;transition:flex-grow .6s var(--e),opacity .3s,border-color .3s}
+.mc-stats li:first-child{padding-left:0;border-left:0}
+.mc-stats b{display:block;font:600 17px/1.2 var(--sans);color:var(--ink);transition:color .25s .25s}
+.mc-stats span{display:block;font:400 12px/1.3 var(--sans);color:rgba(248,236,243,.7);margin-top:3px;transition:color .25s .25s}
+.mc.open .mc-stats{top:calc(100% - 64px);left:19px;right:140px}
+.mc.open .mc-stats li{border-color:transparent;padding-left:0;margin-right:14px;flex:0 0 auto}
+.mc.open .mc-stats li.rest{opacity:0;flex:0 0 0;margin:0}
+.mc.open .mc-stats b{color:var(--plum)}
+.mc.open .mc-stats span{color:var(--wine)}
+.mc.tbd .mc-btn{cursor:default}
+@media(max-width:420px){.mc-stats li.rest{display:none}.mc.open .mc-stats{right:19px;top:calc(100% - 118px)}.mc.open .mc-btn{left:19px}.mc-t{font-size:26px}.mc.open .mc-t{font-size:30px}.mc.open .mc-syn{-webkit-line-clamp:1}}
+@media(prefers-reduced-motion:reduce){.mc *,.mc{transition:none!important}}
 .ai .note{color:var(--wine)}
 
 /* ---------- About: statement + three columns, photo panel on the right ---------- */
@@ -395,9 +435,15 @@ const steps=[
   {c:"var(--mauve)",t:"Ship and learn",d:"I use AI to read the signals after launch: feedback themes, support tickets, usage data. Then I loop back to the start."}
 ];
 const builds=[
-  {t:"This portfolio",d:"Designed and coded with Claude, iterated live through comments.",k:"Claude · HTML/CSS/JS"},
-  {t:"Your next build",d:"Placeholder. Swap in a real AI-first project.",k:"Add tools",tbd:1},
-  {t:"Your next build",d:"Placeholder. Swap in a real AI-first project.",k:"Add tools",tbd:1}
+  {t:"This portfolio",a:"Designed + coded with Claude",syn:"A single hand-tuned HTML file, iterated live through comments: 3D card deck, sticky scroll scenes, a traced signature.",btn:"View build",href:"#top",
+   stats:[["110+","Commits"],["1","HTML file"],["0","Frameworks"],["Today","Last update",1]],
+   scenes:[["Hero","linear-gradient(135deg,var(--wine),var(--coral))"],["AI deck","linear-gradient(135deg,var(--lav),var(--mauve))"],["About","linear-gradient(135deg,var(--plum2),var(--pink))"]]},
+  {t:"Next build",a:"AI-first project",syn:"Placeholder. Swap in a real AI-first project with its tools, outcome and a few scenes.",btn:"Coming soon",tbd:1,
+   stats:[["—","Users"],["—","Tools"],["—","Weeks"],["—","Status",1]],
+   scenes:[["Soon","linear-gradient(135deg,var(--mauve),var(--orange))"],["WIP","linear-gradient(135deg,var(--wine),var(--sand))"]]},
+  {t:"Next build",a:"AI-first project",syn:"Placeholder. Swap in a real AI-first project with its tools, outcome and a few scenes.",btn:"Coming soon",tbd:1,
+   stats:[["—","Users"],["—","Tools"],["—","Weeks"],["—","Status",1]],
+   scenes:[["Soon","linear-gradient(135deg,var(--plum2),var(--lav))"],["WIP","linear-gradient(135deg,var(--coral),var(--pink))"]]}
 ];
 
 const $=s=>document.querySelector(s);
@@ -504,7 +550,32 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   size();setH();addEventListener("resize",()=>{size();setH()});
   if(still.matches)idx.forEach(l=>l.classList.add("on"));else{prog=target();frame();io.observe(deck)}
 }
-$("#builds").innerHTML=builds.map(x=>`<div class="build${x.tbd?" tbd":""}"><div><h4>${x.t}</h4><p>${x.d}</p></div><small>${x.k}</small></div>`).join("");
+{
+  const arr=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  $("#builds").innerHTML=builds.map(x=>`<div class="mc${x.tbd?" tbd":""}" tabindex="0" role="group" aria-label="${x.t}, ${x.a}">
+    <div class="mc-scene"><div class="mc-track">${x.scenes.map((c,j)=>`<div class="mc-slide" style="background:${c[1]}"${j?' aria-hidden="true"':''}><b>${c[0]}</b></div>`).join("")}</div>
+      <div class="mc-scrim"></div>
+      <div class="mc-ctl"><button type="button" class="mc-arrow p" aria-label="Previous scene">${arr("M10 3.5 5.5 8l4.5 4.5")}</button><button type="button" class="mc-arrow n" aria-label="Next scene">${arr("M6 3.5 10.5 8 6 12.5")}</button>
+        <div class="mc-dots">${x.scenes.map((c,j)=>`<button type="button" class="mc-dot" aria-label="Show scene ${j+1} of ${x.scenes.length}" aria-current="${!j}"></button>`).join("")}</div></div></div>
+    <h4 class="mc-t">${x.t}</h4><span class="mc-a">${x.a}</span><p class="mc-syn">${x.syn}</p>
+    <ul class="mc-stats">${x.stats.map(st=>`<li${st[2]?' class="rest"':''}><b>${st[0]}</b><span>${st[1]}</span></li>`).join("")}</ul>
+    ${x.href?`<a class="mc-btn" href="${x.href}">${x.btn}</a>`:`<button type="button" class="mc-btn" aria-disabled="true">${x.btn}</button>`}
+  </div>`).join("");
+  document.querySelectorAll(".mc").forEach(c=>{
+    const tr=c.querySelector(".mc-track"),sl=[...c.querySelectorAll(".mc-slide")],dots=[...c.querySelectorAll(".mc-dot")],n=sl.length;let i=0;
+    const go=k=>{i=(k+n)%n;tr.style.transform=`translateX(${-i*100}%)`;dots.forEach((d,j)=>d.setAttribute("aria-current",j===i));sl.forEach((s,j)=>j===i?s.removeAttribute("aria-hidden"):s.setAttribute("aria-hidden","true"))};
+    const set=v=>c.classList.toggle("open",v);
+    c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")set(true)});
+    c.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")set(false)});
+    c.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"&&!e.target.closest("button,a"))set(!c.classList.contains("open"))});
+    c.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))set(true)});
+    c.addEventListener("focusout",e=>{if(!c.contains(e.relatedTarget))set(false)});
+    c.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);if(!c.classList.contains("open"))return;if(e.key==="ArrowRight"){e.preventDefault();go(i+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(i-1)}});
+    c.querySelector(".mc-arrow.p").onclick=()=>go(i-1);c.querySelector(".mc-arrow.n").onclick=()=>go(i+1);
+    dots.forEach((d,j)=>d.onclick=()=>go(j));
+    document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"&&!c.contains(e.target))set(false)});
+  });
+}
 $("#name").innerHTML=["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${w}</span>`).join("");
 
 /* Scroll reveal */
