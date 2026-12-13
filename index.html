@@ -173,32 +173,32 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .build.tbd small{color:var(--pink)}
 .ai .note{color:var(--wine)}
 
-/* ---------- Story timeline ---------- */
-#story{background:#fff;color:var(--plum)}
-#story h2,#story .stop h3{color:var(--plum)}
-#story .head p,#story .stop .when,#story .stop p{color:var(--wine)}
-#story .note{color:var(--wine);opacity:1}
-#story .head{flex-direction:column;align-items:flex-start}
-.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:12px}
-.photo{position:sticky;top:120px;aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,var(--lav),var(--pink) 55%,var(--mauve));display:grid;place-items:center;overflow:hidden}
-.photo span{font:600 15px var(--sans);color:var(--plum);border:2px dashed var(--plum);border-radius:99px;padding:10px 18px}
-/* Vertical timeline: one node rides a sticky track as you scroll */
-.timeline{position:relative;padding-left:52px}
-.track{position:absolute;left:0;top:0;bottom:0;width:22px}
-.track::before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:3px dashed var(--mauve)}
-.track i{position:absolute;left:9px;top:0;width:3px;height:var(--p,0px);background:var(--plum)}
-.track b{position:sticky;top:50vh;display:block;width:22px;height:22px;border-radius:50%;background:var(--c,var(--lav));box-shadow:0 0 0 3px #fff,0 0 0 5px var(--plum);transition:background .35s}
-.stop{position:relative;padding-bottom:clamp(64px,16vh,160px);transition:transform .4s}
-.stop:last-child{padding-bottom:0}
-.timeline .stop.on{transform:translateX(8px)}
-@media(max-width:860px){
-  .about{grid-template-columns:minmax(0,1fr)}
-  .photo{position:relative;top:auto;width:100%;aspect-ratio:4/3;order:-1}
-  .timeline{padding-left:44px}
-}
-.stop .when{font:500 14px var(--sans);color:var(--dim)}
-.stop h3{font:900 clamp(32px,3.4vw,46px) var(--display);text-transform:uppercase;margin:6px 0;color:var(--c,var(--pink))}
-.stop p{margin:0;font-size:16px;color:var(--dim)}
+/* ---------- About: statement + three columns, photo panel on the right ---------- */
+#story{background:#fff;color:var(--plum);padding:0}
+.ab{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);min-height:100vh}
+.ab-main{padding:clamp(64px,8vw,120px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(48px,7vw,96px)}
+.eyebrow{font:500 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 10px}
+.ab h2{font:900 clamp(72px,10vw,160px)/.9 var(--display);text-transform:uppercase;color:var(--plum);margin:0 0 clamp(24px,3vw,40px)}
+.ab-lede{font:500 clamp(22px,2.3vw,34px)/1.2 var(--sans);letter-spacing:-.02em;margin:0;max-width:30ch;color:var(--plum)}
+.ab-lede em{font-style:normal;color:var(--coral)}
+.ab-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--plum)}
+.ab-cols>div{padding:18px 20px 4px 0}
+.ab-cols>div+div{border-left:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent);padding-left:20px}
+.ab-cols h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
+.ab-cols ol,.ab-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ab-cols li{font:600 clamp(18px,1.6vw,24px)/1.15 var(--sans);letter-spacing:-.01em}
+.ab-cols ol{counter-reset:p}.ab-cols ol li{display:flex;gap:10px;align-items:baseline}
+.ab-cols ol li::before{counter-increment:p;content:"0" counter(p);font:500 12px var(--mono);color:var(--wine)}
+.ab-cols li span{display:block;font:400 15px var(--sans);color:var(--wine);margin-top:2px}
+.ab-photo{background:var(--pink);display:grid;place-items:center;padding:clamp(24px,3vw,48px)}
+.frame{position:relative;width:100%;height:100%;min-height:420px;background:linear-gradient(160deg,var(--lav),var(--mauve));display:grid;place-items:center;border:2px solid rgba(255,255,255,.6)}
+.frame::before,.frame::after,.frame i::before,.frame i::after{content:"";position:absolute;width:22px;height:22px;border:3px solid var(--ink)}
+.frame::before{top:-8px;left:-8px;border-right:0;border-bottom:0}.frame::after{top:-8px;right:-8px;border-left:0;border-bottom:0}
+.frame i::before{bottom:-8px;left:-8px;border-right:0;border-top:0}.frame i::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+.frame span{font:600 15px var(--sans);color:var(--plum);border:2px dashed var(--plum);border-radius:99px;padding:10px 18px}
+@media(max-width:1100px){.ab-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ab-cols>div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent);margin-top:8px}}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr);min-height:0}.ab-photo{order:-1}.frame{aspect-ratio:4/3;height:auto;min-height:0}}
+@media(max-width:560px){.ab-cols{grid-template-columns:minmax(0,1fr)}.ab-cols>div+div{border-left:0;padding-left:0;border-top:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent)}}
 
 /* ---------- Contact: poster footer ---------- */
 footer{background:var(--mauve);color:var(--plum);padding:clamp(48px,6vw,80px) 0 28px;overflow:hidden}
@@ -300,15 +300,20 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 </div>
 
 <section id="story">
-  <div class="wrap">
-    <div class="head rv"><h2>About</h2><p>From scrappy startups to platforms millions of people use, always on the side of the person on the other end of the screen.</p></div>
-    <div class="about">
-      <div>
-        <div class="timeline"><div class="track" aria-hidden="true"><i></i><b></b></div><div id="timeline"></div></div>
-        <p class="note" style="margin-top:28px">Dates and one-liners are guesses. Confirm against your resume.</p>
+  <div class="ab">
+    <div class="ab-main">
+      <div class="rv">
+        <p class="eyebrow">03 / About</p>
+        <h2>About</h2>
+        <p class="ab-lede">I turn messy business and user problems into simple, intuitive products. AI helps me move faster; <em>taste decides what ships.</em></p>
       </div>
-      <div class="photo" role="img" aria-label="Photo of Jai (placeholder)"><span>Your photo here</span></div>
+      <div class="ab-cols rv">
+        <div><h3>Practice</h3><ol><li>Product design</li><li>AI-first prototyping</li><li>UX strategy</li><li>Design systems</li></ol></div>
+        <div><h3>8+ years experience</h3><ul><li>Lennar<span>Senior product designer</span></li><li>Zillow<span>Product designer</span></li><li>Startups<span>Product designer</span></li></ul></div>
+        <div><h3>Outside work</h3><ul><li>Writing</li><li>Content creation</li><li>Creative consulting</li></ul></div>
+      </div>
     </div>
+    <div class="ab-photo"><div class="frame" role="img" aria-label="Photo of Jai (placeholder)"><i></i><span>Your photo here</span></div></div>
   </div>
 </section>
 
@@ -357,12 +362,6 @@ const steps=[
   {c:"var(--coral)",t:"Prototype in code",d:"I build working prototypes with AI pair-programming, so stakeholders click the real thing, not a picture of it."},
   {c:"var(--sand)",t:"Test with people",d:"AI can fake a user, not replace one. I put prototypes in front of real people early and let what they do settle the debate."},
   {c:"var(--mauve)",t:"Ship and learn",d:"I use AI to read the signals after launch: feedback themes, support tickets, usage data. Then I loop back to the start."}
-];
-const story=[
-  {w:"Early career",t:"Startups",d:"Learned to ship scrappy and wear every hat.",c:"var(--lav)"},
-  {w:"~2021–2023",t:"Zillow",d:"Consumer finance and discovery at massive scale.",c:"var(--pink)"},
-  {w:"~2023–2026",t:"Lennar",d:"Enterprise tools and the in-person homebuying experience.",c:"var(--orange)"},
-  {w:"Next",t:"You?",d:"Somewhere that wants an AI-first designer with taste.",c:"var(--coral)"}
 ];
 const builds=[
   {t:"This portfolio",d:"Designed and coded with Claude, iterated live through comments.",k:"Claude · HTML/CSS/JS"},
@@ -416,7 +415,6 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   size();setH();addEventListener("resize",()=>{size();setH()});
   if(still.matches)idx.forEach(l=>l.classList.add("on"));else{prog=target();frame();io.observe(deck)}
 }
-$("#timeline").innerHTML=story.map(s=>`<div class="stop rv" data-c="${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#builds").innerHTML=builds.map(x=>`<div class="build${x.tbd?" tbd":""}"><div><h4>${x.t}</h4><p>${x.d}</p></div><small>${x.k}</small></div>`).join("");
 $("#name").innerHTML=["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${w}</span>`).join("");
 
@@ -446,12 +444,6 @@ const spyTick=()=>{spyQ=false;const line=innerHeight*.4;let k="work";
   if(k===spyOn)return;spyOn=k;
   navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+k;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16})};
 addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(spyTick)}},{passive:true});addEventListener("resize",spyTick);spyTick();
-/* About timeline: progress line + traveling node */
-const tl=$(".timeline"),track=$(".track"),stops=[...document.querySelectorAll(".stop")];
-const tick=()=>{const r=track.getBoundingClientRect(),y=innerHeight/2-r.top;track.style.setProperty("--p",Math.max(0,Math.min(r.height,y))+"px");
-  let cur=stops[0];stops.forEach(st=>{if(st.getBoundingClientRect().top<=innerHeight/2+11)cur=st});
-  stops.forEach(st=>st.classList.toggle("on",st===cur));track.style.setProperty("--c",cur.dataset.c)};
-addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
 /* Creation station: pins under the nav and slides in from the right; the page only scrolls past once it's fully in */
 {
   const shell=$("#createShell"),panel=$("#create");
