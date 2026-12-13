@@ -121,7 +121,10 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 @media(max-width:900px){:root{--navh:60px}}
 @media(max-width:760px){:root{--navh:56px}}
 .deck{position:relative}
-.deck-pin{--pinh:clamp(600px,80vh,840px);position:sticky;top:calc(var(--navh) + (100vh - var(--navh) - var(--pinh))/2);height:var(--pinh);background:var(--lav);box-shadow:0 0 0 100vmax var(--lav);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
+.deck-pin{--pinh:clamp(600px,80vh,840px);position:sticky;top:calc(var(--navh) + (100vh - var(--navh) - var(--pinh))/2);height:var(--pinh);background:var(--lav);box-shadow:0 0 0 100vmax var(--lav);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:visible;isolation:isolate}
+/* AI band texture: grain + faint plum dot grid, spanning the full-bleed lavender */
+.deck-pin::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(42,16,41,.16) 1.2px,transparent 1.7px);background-size:24px 24px;background-position:center}
+.deck-pin::after{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .deck-copy{align-self:center}
 .deck-copy h2{margin:0 0 32px;font-size:clamp(48px,6.4vw,96px)}
 .deck-idx{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
@@ -148,7 +151,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
   .deck-idx li{font-size:18px}.deck-idx li:not(.on) span{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .deck{height:auto}.deck-pin{position:static;height:auto;grid-template-columns:minmax(0,1fr);overflow:visible}
+  .deck{height:auto}.deck-pin{position:relative;height:auto;grid-template-columns:minmax(0,1fr);overflow:visible}
   .deck-stage{height:auto;perspective:none;display:block}.deck-anchor{position:static;width:auto!important;height:auto!important;display:grid;gap:16px}
   .dcard{position:relative;transform:none!important}.dcard .layer,.dcard .back{display:none}.dcard>.front{position:relative}
 }
@@ -175,13 +178,6 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- About: statement + three columns, photo panel on the right ---------- */
 #story{background:#fff;color:var(--plum);padding:0}
-/* About texture: paper grain + faint lavender dot grid, fading toward the photo */
-.ab-main{position:relative;isolation:isolate;background:#fbf7fb}
-.ab-main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(184,106,157,.28) 1.2px,transparent 1.6px),radial-gradient(120% 90% at 0% 0%,rgba(201,182,234,.35),transparent 60%);background-size:22px 22px,100% 100%;-webkit-mask-image:linear-gradient(115deg,#000 20%,transparent 85%);mask-image:linear-gradient(115deg,#000 20%,transparent 85%)}
-.ab-main::after,.ab-photo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.ab-photo{position:relative;isolation:isolate}
-.ab-photo::after{opacity:.45;mix-blend-mode:overlay;z-index:0}
-.ab-photo .frame{position:relative;z-index:1}
 .ab{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}
 .ab-main{padding:clamp(56px,6vw,88px) clamp(24px,5vw,80px);display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)}
 .eyebrow{font:500 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 10px}
