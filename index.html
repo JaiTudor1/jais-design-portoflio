@@ -285,7 +285,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 .blob.big{width:84px;height:84px}
 /* cursor is always a solid palette colour (never the green a difference blend produced): pink on dark, orange on white, plum on mid-tone colours like the mauve footer */
 .blob.onwhite{background:var(--orange)}
-.blob.onmid{background:var(--mauve)}
+.blob.onmid{background:#917ca6} /* same lavender-plum tone as the etch trail */
 @media(hover:none){.blob{display:none}}
 
 @media(prefers-reduced-motion:reduce){
@@ -462,7 +462,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
 /* Etch-a-sketch: in the AI band and About photo panel the cursor draws a plum line (cursor width) that holds, then fades */
 {
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const W=18,HOLD=650,FADE=450,COL=getComputedStyle(document.documentElement).getPropertyValue("--mauve").trim()||"#b86a9d";
+  const W=18,HOLD=650,FADE=450,COL="#917ca6"; /* plum at 35% over lavender, flattened to one solid tone */
   if(!calm)document.querySelectorAll("canvas.etch").forEach(cv=>{
     const ctx=cv.getContext("2d");let pts=[],raf=0,was=false,dpr=1;
     const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)};
