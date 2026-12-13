@@ -126,7 +126,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .deck-pin::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(42,16,41,.16) 1.2px,transparent 1.7px);background-size:24px 24px;background-position:0 0;animation:dotDrift 48s linear infinite}
 /* gentle motion: dots drift ~1px/s; two soft glows wander slowly behind the cards */
 @keyframes dotDrift{to{background-position:48px 24px}}
-.deck-glow{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;width:min(70vw,900px);aspect-ratio:1;left:75%;top:50%;margin:calc(min(70vw,900px)/-2) 0 0 calc(min(70vw,900px)/-2);background:radial-gradient(closest-side,rgba(234,166,201,.55),rgba(234,166,201,0));animation:glowA 26s ease-in-out infinite alternate}
+.deck-glow{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;width:min(70vw,900px);aspect-ratio:1;left:96%;top:4%;margin:calc(min(70vw,900px)/-2) 0 0 calc(min(70vw,900px)/-2);background:radial-gradient(closest-side,rgba(234,166,201,.5),rgba(234,166,201,0));animation:glowA 30s ease-in-out infinite alternate}
 .deck-glow.b{left:20%;top:15%;width:min(55vw,700px);margin:calc(min(55vw,700px)/-2) 0 0 calc(min(55vw,700px)/-2);background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,0));animation:glowB 34s ease-in-out infinite alternate}
 @keyframes glowA{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-8%,6%) scale(1.08)}100%{transform:translate(6%,-5%) scale(.95)}}
 @keyframes glowB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(10%,12%) scale(1.1)}100%{transform:translate(-6%,20%) scale(.92)}}
