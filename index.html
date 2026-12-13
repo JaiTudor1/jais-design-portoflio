@@ -129,12 +129,16 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .who .me{background:var(--orange);color:var(--plum)}
 .kit{margin-top:clamp(40px,6vw,72px)}
 .kit h3{font:900 clamp(32px,4vw,52px)/1 var(--display);text-transform:uppercase;margin-bottom:24px}
-.kit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media(max-width:860px){.kit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kit-grid h4{margin:0 0 10px;font:700 14px var(--sans);color:var(--wine)}
-.kit-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.kit-grid li{padding:6px 14px;border-radius:99px;background:var(--plum);color:var(--ink);font-size:15px;transition:transform .25s,background .25s}
-.kit-grid li:hover{transform:translateY(-3px) rotate(-2deg);background:var(--coral);color:var(--plum)}
+.kit>p{max-width:52ch;margin:-12px 0 28px;color:var(--wine);font-size:18px}
+.builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.builds{grid-template-columns:minmax(0,1fr)}}
+.build{border-radius:24px;padding:24px;background:var(--plum);color:var(--ink);min-height:180px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s}
+.build:hover{transform:translateY(-4px) rotate(-.6deg)}
+.build h4{margin:0;font:900 clamp(26px,2.6vw,34px)/1 var(--display);text-transform:uppercase}
+.build p{margin:12px 0 0;font-size:15px;color:var(--ink)}
+.build small{font:600 13px var(--sans);color:var(--pink)}
+.build.tbd{background:transparent;color:var(--plum);border:2px dashed var(--plum)}
+.build.tbd p{color:var(--plum)}.build.tbd small{color:var(--wine)}
 .ai .note{color:var(--wine)}
 
 /* ---------- Story timeline ---------- */
@@ -247,8 +251,9 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
     </div>
     <div class="steps" id="steps"></div>
     <div class="kit rv">
-      <h3>Tool kit</h3>
-      <div class="kit-grid" id="kit"></div>
+      <h3>Creation station</h3>
+      <p>Things I've built AI-first, from first prompt to shipped code.</p>
+      <div class="builds" id="builds"></div>
     </div>
   </div>
 </section>
@@ -316,11 +321,10 @@ const story=[
   {w:"~2023–2026",t:"Lennar",d:"Enterprise tools and the in-person homebuying experience.",c:"var(--orange)"},
   {w:"Next",t:"You?",d:"Somewhere that wants an AI-first designer with taste.",c:"var(--coral)"}
 ];
-const kit=[
-  {g:"AI",t:["Claude","Claude Code","ChatGPT","Midjourney"]},
-  {g:"Design",t:["Figma","Figma Make","FigJam","After Effects"]},
-  {g:"Build",t:["Cursor","GitHub","v0","Framer"]},
-  {g:"Research",t:["Dovetail","Maze","Notion"]}
+const builds=[
+  {t:"This portfolio",d:"Designed and coded with Claude, iterated live through comments.",k:"Claude · HTML/CSS/JS"},
+  {t:"Your next build",d:"Placeholder. Swap in a real AI-first project.",k:"Add tools",tbd:1},
+  {t:"Your next build",d:"Placeholder. Swap in a real AI-first project.",k:"Add tools",tbd:1}
 ];
 
 const $=s=>document.querySelector(s);
@@ -333,7 +337,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg></a>`).join("");
 $("#steps").innerHTML=steps.map(s=>`<div class="step rv"><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" data-c="${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
-$("#kit").innerHTML=kit.map(k=>`<div><h4>${k.g}</h4><ul>${k.t.map(t=>`<li>${t}</li>`).join("")}</ul></div>`).join("");
+$("#builds").innerHTML=builds.map(x=>`<div class="build${x.tbd?" tbd":""}"><div><h4>${x.t}</h4><p>${x.d}</p></div><small>${x.k}</small></div>`).join("");
 $("#name").innerHTML='<span class="in">'+["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join('<span class="sp" aria-hidden="true"> </span>')+'</span>';
 /* Fit the name to one line that fills the content width */
 const nm=$("#name");
