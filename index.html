@@ -436,12 +436,15 @@ document.querySelectorAll("a,button,.card").forEach(el=>{
 /* Highlight the nav link for the section in view */
 const linksRow=$("#links");
 const navLinks=[...document.querySelectorAll('nav a.cell[href^="#"]')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const id={top:"work",create:"ai"}[e.target.id]||e.target.id; /* hero counts as Work so it's lit on landing */
-  navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16});
-}),{rootMargin:"-45% 0px -50% 0px"});
-["top","work","ai","create","story","about","contact"].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+/* Nav highlight: the section whose top has passed 40% of the screen wins (scroll-position based, so none get skipped) */
+const spyMap=[["top","work"],["work","work"],["ai","ai"],["createShell","ai"],["story","story"],["contact","contact"]].map(([id,k])=>[document.getElementById(id),k]).filter(x=>x[0]);
+let spyOn="",spyQ=false;
+const spyTick=()=>{spyQ=false;const line=innerHeight*.4;let k="work";
+  for(const [el,key] of spyMap)if(el.getBoundingClientRect().top<=line)k=key;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)k="contact"; /* bottom of page: footer */
+  if(k===spyOn)return;spyOn=k;
+  navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+k;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16})};
+addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(spyTick)}},{passive:true});addEventListener("resize",spyTick);spyTick();
 /* About timeline: progress line + traveling node */
 const tl=$(".timeline"),track=$(".track"),stops=[...document.querySelectorAll(".stop")];
 const tick=()=>{const r=track.getBoundingClientRect(),y=innerHeight/2-r.top;track.style.setProperty("--p",Math.max(0,Math.min(r.height,y))+"px");
