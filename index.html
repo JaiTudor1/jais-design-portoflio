@@ -126,9 +126,9 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .deck-pin::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(42,16,41,.16) 1.2px,transparent 1.7px);background-size:24px 24px;background-position:0 0;animation:dotDrift 48s linear infinite}
 /* gentle motion: dots drift ~1px/s; two soft glows wander slowly behind the cards */
 @keyframes dotDrift{to{background-position:48px 24px}}
-.deck-glow{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;width:min(70vw,900px);aspect-ratio:1;left:96%;top:4%;margin:calc(min(70vw,900px)/-2) 0 0 calc(min(70vw,900px)/-2);background:radial-gradient(closest-side,rgba(234,166,201,.5),rgba(234,166,201,0));animation:glowA 30s ease-in-out infinite alternate}
+/* pink glow: rests top-right, eases toward the cursor while it is over the band (JS sets transform) */
+.deck-glow{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;width:min(60vw,760px);aspect-ratio:1;left:0;top:0;margin:calc(min(60vw,760px)/-2) 0 0 calc(min(60vw,760px)/-2);background:radial-gradient(closest-side,rgba(234,166,201,.6),rgba(234,166,201,0));transform:translate3d(96vw,4%,0);will-change:transform}
 .deck-glow.b{left:20%;top:15%;width:min(55vw,700px);margin:calc(min(55vw,700px)/-2) 0 0 calc(min(55vw,700px)/-2);background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,0));animation:glowB 34s ease-in-out infinite alternate}
-@keyframes glowA{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-8%,6%) scale(1.08)}100%{transform:translate(6%,-5%) scale(.95)}}
 @keyframes glowB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(10%,12%) scale(1.1)}100%{transform:translate(-6%,20%) scale(.92)}}
 @media(prefers-reduced-motion:reduce){.deck-pin::before,.deck-glow{animation:none}}
 .deck-pin::after{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -290,7 +290,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
   <div class="wrap">
     <div class="deck" id="deck">
       <div class="deck-pin">
-        <i class="deck-glow" aria-hidden="true"></i><i class="deck-glow b" aria-hidden="true"></i>
+        <i class="deck-glow" id="deckGlow" aria-hidden="true"></i><i class="deck-glow b" aria-hidden="true"></i>
         <div class="deck-copy">
           <h2>How I build with AI</h2>
           <ol class="deck-idx" id="deckIdx"></ol>
@@ -388,6 +388,24 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   <div><p>${w.d}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
     <div class="impact"><span class="lbl">Impact</span>${(w.impact.length?w.impact:[{n:"__%",l:"headline metric"},{n:"__",l:"second result"}]).map(m=>`<div class="${w.impact.length?"":"todo"}"><b>${m.n}</b><span>${m.l}</span></div>`).join("")}</div></div>
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg></a>`).join("");
+/* Pink glow follows the cursor over the AI band; drifts back to the top-right corner on leave */
+{
+  const pin=$(".deck-pin"),g=$("#deckGlow");
+  if(pin&&g){
+    const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let x=0,y=0,tx=0,ty=0,raf=0,inside=false;
+    const rest=()=>{tx=pin.clientWidth*.96;ty=pin.clientHeight*.04};
+    const set=()=>{g.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`};
+    const tick=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;set();raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0};
+    const go=()=>{if(calm){x=tx;y=ty;set()}else if(!raf)raf=requestAnimationFrame(tick)};
+    rest();x=tx;y=ty;set();
+    {
+      pin.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=pin.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;inside=true;go()});
+      pin.addEventListener("pointerleave",()=>{inside=false;rest();go()});
+    }
+    addEventListener("resize",()=>{if(!inside){rest();go()}});
+  }
+}
 /* AI deck: 3D cards flip through as the section scrolls (vanilla port of a React 3D card carousel) */
 $("#deckIdx").innerHTML=steps.map(s=>`<li><span>${s.t}</span></li>`).join("");
 const layers=[-1.47,-0.73,0,0.73,1.47];
