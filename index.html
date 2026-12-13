@@ -123,7 +123,14 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .deck{position:relative}
 .deck-pin{--pinh:clamp(600px,80vh,840px);position:sticky;top:calc(var(--navh) + (100vh - var(--navh) - var(--pinh))/2);height:var(--pinh);background:var(--lav);box-shadow:0 0 0 100vmax var(--lav);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:visible;isolation:isolate}
 /* AI band texture: grain + faint plum dot grid, spanning the full-bleed lavender */
-.deck-pin::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(42,16,41,.16) 1.2px,transparent 1.7px);background-size:24px 24px;background-position:center}
+.deck-pin::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(42,16,41,.16) 1.2px,transparent 1.7px);background-size:24px 24px;background-position:0 0;animation:dotDrift 48s linear infinite}
+/* gentle motion: dots drift ~1px/s; two soft glows wander slowly behind the cards */
+@keyframes dotDrift{to{background-position:48px 24px}}
+.deck-glow{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;width:min(70vw,900px);aspect-ratio:1;left:75%;top:50%;margin:calc(min(70vw,900px)/-2) 0 0 calc(min(70vw,900px)/-2);background:radial-gradient(closest-side,rgba(234,166,201,.55),rgba(234,166,201,0));animation:glowA 26s ease-in-out infinite alternate}
+.deck-glow.b{left:20%;top:15%;width:min(55vw,700px);margin:calc(min(55vw,700px)/-2) 0 0 calc(min(55vw,700px)/-2);background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,0));animation:glowB 34s ease-in-out infinite alternate}
+@keyframes glowA{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-8%,6%) scale(1.08)}100%{transform:translate(6%,-5%) scale(.95)}}
+@keyframes glowB{0%{transform:translate(0,0) scale(1)}50%{transform:translate(10%,12%) scale(1.1)}100%{transform:translate(-6%,20%) scale(.92)}}
+@media(prefers-reduced-motion:reduce){.deck-pin::before,.deck-glow{animation:none}}
 .deck-pin::after{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .deck-copy{align-self:center}
 .deck-copy h2{margin:0 0 32px;font-size:clamp(48px,6.4vw,96px)}
@@ -283,6 +290,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
   <div class="wrap">
     <div class="deck" id="deck">
       <div class="deck-pin">
+        <i class="deck-glow" aria-hidden="true"></i><i class="deck-glow b" aria-hidden="true"></i>
         <div class="deck-copy">
           <h2>How I build with AI</h2>
           <ol class="deck-idx" id="deckIdx"></ol>
