@@ -120,11 +120,41 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 /* ---------- AI process ---------- */
 .ai{background:var(--lav);color:var(--plum)}
 .ai .head p{color:var(--wine)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step{background:var(--plum);color:var(--ink);border-radius:24px;padding:28px;position:relative}
-.step h3{font:900 34px var(--display);text-transform:uppercase;margin:0 0 8px;color:var(--pink)}
-.step p{margin:0;color:var(--dim);font-size:16px}
+/* How I design with AI: scroll-driven 3D card deck (ported from a React 3D card carousel) */
+:root{--navh:88px}
+@media(max-width:900px){:root{--navh:60px}}
+@media(max-width:760px){:root{--navh:56px}}
+.deck{position:relative;height:calc(100vh + 160vh)}
+.deck-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
+.deck-copy h2{margin:0 0 28px}
+.deck-idx{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
+.deck-idx li{display:flex;align-items:baseline;gap:14px;font:900 clamp(26px,2.6vw,38px)/1.1 var(--display);text-transform:uppercase;color:var(--wine);transition:color .3s,transform .3s}
+.deck-idx li::before{counter-increment:s;content:"0" counter(s);font:600 14px var(--mono,monospace);letter-spacing:.05em}
+.deck-idx li.on{color:var(--plum);transform:translateX(10px)}
+.deck-idx li.on::after{content:"";flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--coral);align-self:center}
+.deck-stage{position:relative;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:1350px}
+.deck-anchor{position:absolute;transform-style:preserve-3d}
+.dcard{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.dcard>div{position:absolute;inset:0;border-radius:22px;overflow:hidden}
+.dcard .layer{background:var(--wine)}
+.dcard .front{background:var(--plum);color:var(--ink);backface-visibility:hidden;padding:clamp(18px,2.2vw,30px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 1px 1px rgba(255,255,255,.15)}
+.dcard .front .n{font:600 13px var(--mono,monospace);letter-spacing:.08em;color:var(--pink)}
+.dcard .front h3{font:900 clamp(28px,3vw,44px)/.95 var(--display);text-transform:uppercase;margin:0 0 10px;color:var(--c)}
+.dcard .front p{margin:0;font-size:clamp(14px,1.15vw,16px);line-height:1.45;color:var(--ink)}
+.dcard .front i{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.18}
+.dcard .back{background:var(--c);color:var(--plum);backface-visibility:hidden;display:grid;place-items:center;font:900 clamp(80px,9vw,140px)/1 var(--display)}
+@media(max-width:860px){
+  .deck{height:calc(100vh + 120vh)}
+  .deck-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:24px}
+  .deck-copy h2{margin-bottom:14px}
+  .deck-idx{grid-auto-flow:column;justify-content:start;gap:18px}
+  .deck-idx li{font-size:18px}.deck-idx li:not(.on) span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .deck{height:auto}.deck-pin{position:static;height:auto;grid-template-columns:minmax(0,1fr);overflow:visible}
+  .deck-stage{height:auto;perspective:none;display:block}.deck-anchor{position:static;width:auto!important;height:auto!important;display:grid;gap:16px}
+  .dcard{position:relative;transform:none!important}.dcard .layer,.dcard .back{display:none}.dcard>.front{position:relative}
+}
 .who{display:inline-flex;gap:6px;font-size:13px}
 .who span{padding:3px 10px;border-radius:99px;background:var(--wine)}
 .who .me{background:var(--orange);color:var(--plum)}
@@ -247,10 +277,15 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 
 <section class="ai" id="ai">
   <div class="wrap">
-    <div class="head rv">
-      <h2>How I design with AI</h2>
+    <div class="deck" id="deck">
+      <div class="deck-pin">
+        <div class="deck-copy">
+          <h2>How I design with AI</h2>
+          <ol class="deck-idx" id="deckIdx"></ol>
+        </div>
+        <div class="deck-stage" id="deckStage"><div class="deck-anchor" id="deckAnchor"></div></div>
+      </div>
     </div>
-    <div class="steps" id="steps"></div>
     <div class="kit rv">
       <h3>Creation station</h3>
       <p>Things I've built AI-first, from first prompt to shipped code.</p>
@@ -312,9 +347,9 @@ const work=[
   {yr:"2022",t:"Home financing discovery",d:"Guiding homebuyers through Zillow's product ecosystem.",tags:["Zillow","Consumer"],impact:[],bg:"var(--mauve)"}
 ];
 const steps=[
-  {who:["AI","me"],t:"Explore wide",d:"I use AI to map the problem space fast: research synthesis, competitive scans, twenty rough directions before lunch."},
-  {who:["me"],t:"Choose with taste",d:"Picking the one idea worth pursuing is still a human call. Users, business and craft decide, not the model."},
-  {who:["AI","me"],t:"Prototype in code",d:"I build working prototypes with AI pair-programming, so stakeholders click the real thing, not a picture of it."}
+  {c:"var(--pink)",t:"Explore wide",d:"I use AI to map the problem space fast: research synthesis, competitive scans, twenty rough directions before lunch."},
+  {c:"var(--orange)",t:"Choose with taste",d:"Picking the one idea worth pursuing is still a human call. Users, business and craft decide, not the model."},
+  {c:"var(--coral)",t:"Prototype in code",d:"I build working prototypes with AI pair-programming, so stakeholders click the real thing, not a picture of it."}
 ];
 const story=[
   {w:"Early career",t:"Startups",d:"Learned to ship scrappy and wear every hat.",c:"var(--lav)"},
@@ -336,7 +371,39 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   <div><p>${w.d}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
     <div class="impact"><span class="lbl">Impact</span>${(w.impact.length?w.impact:[{n:"__%",l:"headline metric"},{n:"__",l:"second result"}]).map(m=>`<div class="${w.impact.length?"":"todo"}"><b>${m.n}</b><span>${m.l}</span></div>`).join("")}</div></div>
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg></a>`).join("");
-$("#steps").innerHTML=steps.map(s=>`<div class="step rv"><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
+/* AI deck: 3D cards flip through as the section scrolls (vanilla port of a React 3D card carousel) */
+$("#deckIdx").innerHTML=steps.map(s=>`<li><span>${s.t}</span></li>`).join("");
+const layers=[-1.47,-0.73,0,0.73,1.47];
+$("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c}">${layers.map((z,l)=>l===layers.length-1?`<div class="front" style="transform:translateZ(${z}px)"><i></i><span class="n">0${i+1} / 0${steps.length}</span><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`:l===0?`<div class="back" aria-hidden="true" style="transform:translateZ(${z}px) rotateX(180deg)">0${i+1}</div>`:`<div class="layer" aria-hidden="true" style="transform:translateZ(${z}px)"></div>`).join("")}</div>`).join("");
+{
+  const deck=$("#deck"),stage=$("#deckStage"),anchor=$("#deckAnchor"),cards=[...anchor.children],idx=[...$("#deckIdx").children],n=cards.length;
+  const still=matchMedia("(prefers-reduced-motion: reduce)");
+  let cw=360,ch=240,prog=0,mx=0,my=0,tx=0,ty=0,on=-1;
+  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;cw=Math.round(Math.min(440,Math.max(240,w*.78),h*1.05));ch=Math.round(cw/1.45);anchor.style.width=cw+"px";anchor.style.height=ch+"px"};
+  const target=()=>{const r=deck.getBoundingClientRect(),run=r.height-innerHeight;const raw=Math.max(0,Math.min(1,-r.top/(run||1)))*(n-1);
+    const b=Math.min(Math.floor(raw),n-2),f=raw-b;return b+Math.max(0,Math.min(1,(f-.2)/.6))}; /* rest on each card, flip between */
+  addEventListener("mousemove",e=>{tx=Math.max(-1,Math.min(1,(e.clientX-innerWidth/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(e.clientY-innerHeight/2)/(innerHeight/2)))});
+  document.addEventListener("mouseleave",()=>{tx=ty=0});
+  const ss=t=>t*t*(3-2*t);
+  const frame=()=>{
+    prog+=(target()-prog)*.12;mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+    const h=stage.clientHeight,gap=36,peek=-55,D=1350;
+    cards.forEach((c,i)=>{const o=i-prog,a=Math.abs(o),sg=Math.sign(o);let y,z,rot;
+      if(a>3){c.style.visibility="hidden";return}c.style.visibility="visible";
+      if(a<=1){const e=ss(a);y=-sg*e*(ch+gap);z=400+e*(220-400);rot=e*132}
+      else if(a<=2){const e=ss(a-1),yS=ch+gap,yE=(h/2-peek)/(D/(D+460))-ch/2;y=-sg*(yS+e*(yE-yS));z=220+e*(-60-220);rot=132+e*(175-132)}
+      else{const e=ss(Math.min(a-2,1)),y2=(h/2-peek)/(D/(D+460))-ch/2,y3=(h/2+100)/(D/(D+650))+ch/2;y=-sg*(y2+e*(y3-y2));z=-60+e*(-250+60);rot=175+e*(195-175)}
+      const cf=Math.max(0,1-a);
+      c.style.zIndex=Math.round(z);
+      c.style.transform=`translateY(${y.toFixed(2)}px) translateZ(${(z-400).toFixed(2)}px) rotateX(${(-sg*rot-my*12*cf).toFixed(2)}deg) rotateY(${(mx*15*cf).toFixed(2)}deg) rotateZ(-3deg)`;
+    });
+    const k=Math.round(prog);if(k!==on){on=k;idx.forEach((l,j)=>l.classList.toggle("on",j===k))}
+  };
+  let raf=0;const loop=()=>{frame();raf=requestAnimationFrame(loop)};
+  const io=new IntersectionObserver(([e])=>{cancelAnimationFrame(raf);if(e.isIntersecting&&!still.matches)loop()});
+  size();addEventListener("resize",size);
+  if(still.matches)idx.forEach(l=>l.classList.add("on"));else{prog=target();frame();io.observe(deck)}
+}
 $("#timeline").innerHTML=story.map(s=>`<div class="stop rv" data-c="${s.c}"><div class="when">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
 $("#builds").innerHTML=builds.map(x=>`<div class="build${x.tbd?" tbd":""}"><div><h4>${x.t}</h4><p>${x.d}</p></div><small>${x.k}</small></div>`).join("");
 $("#name").innerHTML='<span class="in">'+["Jai","Jones"].map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span>${c}</span>`).join("")}</span>`).join('<span class="sp" aria-hidden="true"> </span>')+'</span>';
