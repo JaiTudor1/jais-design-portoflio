@@ -156,9 +156,10 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .who span{padding:3px 10px;border-radius:99px;background:var(--wine)}
 .who .me{background:var(--orange);color:var(--plum)}
 /* ---------- Creation station ---------- */
-.create-shell{background:#fff;overflow:hidden}
-.create{background:var(--plum);color:var(--ink);will-change:transform}
-@media(prefers-reduced-motion:reduce){.create{transform:none!important}}
+.create-shell{background:#fff;overflow-x:clip} /* clip, not hidden: hidden would break sticky */
+.create-shell{position:relative}
+.create{background:var(--plum);color:var(--ink);will-change:transform;position:sticky;top:var(--navh)}
+@media(prefers-reduced-motion:reduce){.create{transform:none!important;position:relative;top:auto}}
 .create .head{flex-direction:column;align-items:flex-start}
 .create .head p{color:var(--dim);font-size:18px;max-width:52ch}
 .builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -451,18 +452,21 @@ const tick=()=>{const r=track.getBoundingClientRect(),y=innerHeight/2-r.top;trac
   let cur=stops[0];stops.forEach(st=>{if(st.getBoundingClientRect().top<=innerHeight/2+11)cur=st});
   stops.forEach(st=>st.classList.toggle("on",st===cur));track.style.setProperty("--c",cur.dataset.c)};
 addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
-/* Creation station slides in from the right as it scrolls up after the AI cards (eased, not tied 1:1 to the wheel) */
+/* Creation station: pins under the nav and slides in from the right; the page only scrolls past once it's fully in */
 {
   const shell=$("#createShell"),panel=$("#create");
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const run=()=>innerHeight*.7; /* pinned scroll distance for the slide */
+    const setH=()=>{shell.style.height=(panel.offsetHeight+run())+"px"};
     let cur=null,raf=0;
-    const goal=()=>Math.max(0,Math.min(1,(innerHeight*1.1-shell.getBoundingClientRect().top)/(innerHeight*1.2)));
-    const tick=()=>{const g=goal();cur=cur===null?g:cur+(g-cur)*.06;
-      panel.style.transform=cur>.999?"none":`translate3d(${((1-ease(cur))*100).toFixed(3)}%,0,0)`;
-      raf=Math.abs(g-cur)>.001?requestAnimationFrame(tick):0};
+    const goal=()=>{const nh=document.querySelector("nav").offsetHeight,top=shell.getBoundingClientRect().top,start=innerHeight*.55,end=nh-run()*.85;
+      return Math.max(0,Math.min(1,(start-top)/(start-end)))}; /* starts as it rises past mid-screen, done before the pin releases */
+    const tick=()=>{const g=goal();cur=cur===null?g:cur+(g-cur)*.18;if(Math.abs(g-cur)<.002)cur=g;
+      panel.style.transform=cur>=1?"none":`translate3d(${((1-ease(cur))*100).toFixed(3)}%,0,0)`;
+      raf=cur!==g?requestAnimationFrame(tick):0};
     const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-    addEventListener("scroll",kick,{passive:true});addEventListener("resize",kick);tick();
+    setH();addEventListener("resize",()=>{setH();kick()});addEventListener("scroll",kick,{passive:true});tick();
   }
 }
 /* Mobile menu */
