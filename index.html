@@ -175,6 +175,13 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- About: statement + three columns, photo panel on the right ---------- */
 #story{background:#fff;color:var(--plum);padding:0}
+/* About texture: paper grain + faint lavender dot grid, fading toward the photo */
+.ab-main{position:relative;isolation:isolate;background:#fbf7fb}
+.ab-main::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,rgba(184,106,157,.28) 1.2px,transparent 1.6px),radial-gradient(120% 90% at 0% 0%,rgba(201,182,234,.35),transparent 60%);background-size:22px 22px,100% 100%;-webkit-mask-image:linear-gradient(115deg,#000 20%,transparent 85%);mask-image:linear-gradient(115deg,#000 20%,transparent 85%)}
+.ab-main::after,.ab-photo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ab-photo{position:relative;isolation:isolate}
+.ab-photo::after{opacity:.45;mix-blend-mode:overlay;z-index:0}
+.ab-photo .frame{position:relative;z-index:1}
 .ab{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:stretch}
 .ab-main{padding:clamp(56px,6vw,88px) clamp(24px,5vw,80px);display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)}
 .eyebrow{font:500 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 10px}
