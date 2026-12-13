@@ -188,16 +188,6 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .mc-slide b{position:relative;z-index:1;font:900 clamp(44px,5vw,72px)/.9 var(--display);text-transform:uppercase;color:var(--ink);opacity:.9;text-align:center;letter-spacing:.01em}
 .mc-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(42,16,41,.6) 0%,rgba(42,16,41,0) 32%,rgba(42,16,41,0) 55%,rgba(42,16,41,.8) 100%);transition:opacity .35s}
 .mc.open .mc-scrim{opacity:0}
-.mc-ctl{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .25s}
-.mc.open .mc-ctl{opacity:1;pointer-events:auto;transition:opacity .3s .45s}
-.mc-arrow{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(42,16,41,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
-.mc-arrow:hover{background:rgba(42,16,41,.55)}
-.mc-arrow svg{width:14px;height:14px}
-.mc-arrow.p{left:10px}.mc-arrow.n{right:10px}
-.mc-dots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:2px}
-.mc-dot{width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.mc-dot::before{content:"";width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.45)}
-.mc-dot[aria-current=true]::before{background:#fff}
 .mc-t,.mc-a,.mc-btn,.mc-stats,.mc-syn{position:absolute;z-index:2;transition:top .6s var(--e),left .6s var(--e),right .6s var(--e),font-size .6s var(--e),color .25s .2s,opacity .3s}
 .mc-t{top:22px;left:24px;right:150px;margin:0;font:900 30px/1 var(--display);text-transform:uppercase;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mc-a{top:58px;left:24px;font:400 13px/1.3 var(--sans);color:rgba(248,236,243,.75)}
@@ -207,7 +197,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .mc.open .mc-syn{opacity:1;transform:none;transition:opacity .35s .45s,transform .35s .45s}
 .mc-btn{top:20px;right:22px;height:38px;padding:0 18px;border-radius:999px;border:0;font:600 13px/1 var(--sans);white-space:nowrap;cursor:pointer;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;text-decoration:none;transition:top .6s var(--e),right .6s var(--e),background .3s .15s,color .3s .15s,box-shadow .3s .15s}
 .mc.open .mc-btn{top:calc(100% - 62px);right:19px;height:42px;color:var(--plum);background:var(--pink);box-shadow:0 10px 22px -10px rgba(42,16,41,.5)}
-.mc-btn:focus-visible,.mc-arrow:focus-visible,.mc-dot:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.mc-btn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .mc.open .mc-btn:focus-visible{outline-color:var(--plum)}
 .mc-stats{top:calc(100% - 64px);left:24px;right:24px;display:flex;margin:0;padding:0;list-style:none}
 .mc-stats li{flex:1 1 0;min-width:0;padding-left:12px;border-left:1px solid rgba(255,255,255,.28);overflow:hidden;white-space:nowrap;transition:flex-grow .6s var(--e),opacity .3s,border-color .3s}
@@ -445,13 +435,13 @@ const steps=[
 const builds=[
   {t:"This portfolio",a:"Designed + coded with Claude",syn:"A single hand-tuned HTML file, iterated live through comments: 3D card deck, sticky scroll scenes, a traced signature.",btn:"See the process",href:"#top",
    stats:[["110+","Commits"],["1","HTML file"],["0","Frameworks"],["Today","Last update",1]],
-   scenes:[["Hero","linear-gradient(135deg,var(--wine),var(--coral))"],["AI deck","linear-gradient(135deg,var(--lav),var(--mauve))"],["About","linear-gradient(135deg,var(--plum2),var(--pink))"]]},
+   scenes:[["Hero","linear-gradient(135deg,var(--wine),var(--coral))"]]},
   {t:"Next build",a:"AI-first project",syn:"Placeholder. Swap in a real AI-first project with its tools, outcome and a few scenes.",btn:"Coming soon",tbd:1,
    stats:[["—","Users"],["—","Tools"],["—","Weeks"],["—","Status",1]],
-   scenes:[["Soon","linear-gradient(135deg,var(--mauve),var(--orange))"],["WIP","linear-gradient(135deg,var(--wine),var(--sand))"]]},
+   scenes:[["Soon","linear-gradient(135deg,var(--mauve),var(--orange))"]]},
   {t:"Next build",a:"AI-first project",syn:"Placeholder. Swap in a real AI-first project with its tools, outcome and a few scenes.",btn:"Coming soon",tbd:1,
    stats:[["—","Users"],["—","Tools"],["—","Weeks"],["—","Status",1]],
-   scenes:[["Soon","linear-gradient(135deg,var(--plum2),var(--lav))"],["WIP","linear-gradient(135deg,var(--coral),var(--pink))"]]}
+   scenes:[["Soon","linear-gradient(135deg,var(--plum2),var(--lav))"]]}
 ];
 
 const $=s=>document.querySelector(s);
@@ -559,28 +549,22 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   if(still.matches)idx.forEach(l=>l.classList.add("on"));else{prog=target();frame();io.observe(deck)}
 }
 {
-  const arr=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-  $("#builds").innerHTML=builds.map(x=>`<div class="mc${x.tbd?" tbd":" live"}" tabindex="0" role="group" aria-label="${x.t}, ${x.a}">
+    $("#builds").innerHTML=builds.map(x=>`<div class="mc${x.tbd?" tbd":" live"}" tabindex="0" role="group" aria-label="${x.t}, ${x.a}">
     <div class="mc-scene"><div class="mc-track">${x.scenes.map((c,j)=>`<div class="mc-slide" style="background:${c[1]}"${j?' aria-hidden="true"':''}><b>${c[0]}</b></div>`).join("")}</div>
       <div class="mc-scrim"></div>
-      <div class="mc-ctl"><button type="button" class="mc-arrow p" aria-label="Previous scene">${arr("M10 3.5 5.5 8l4.5 4.5")}</button><button type="button" class="mc-arrow n" aria-label="Next scene">${arr("M6 3.5 10.5 8 6 12.5")}</button>
-        <div class="mc-dots">${x.scenes.map((c,j)=>`<button type="button" class="mc-dot" aria-label="Show scene ${j+1} of ${x.scenes.length}" aria-current="${!j}"></button>`).join("")}</div></div></div>
+</div>
     <h4 class="mc-t">${x.t}</h4><span class="mc-a">${x.a}</span><p class="mc-syn">${x.syn}</p>
     <ul class="mc-stats">${x.stats.map(st=>`<li${st[2]?' class="rest"':''}><b>${st[0]}</b><span>${st[1]}</span></li>`).join("")}</ul>
     ${x.href?`<a class="mc-btn" href="${x.href}">${x.btn}</a>`:`<button type="button" class="mc-btn" aria-disabled="true">${x.btn}</button>`}
   </div>`).join("");
   document.querySelectorAll(".mc").forEach(c=>{
-    const tr=c.querySelector(".mc-track"),sl=[...c.querySelectorAll(".mc-slide")],dots=[...c.querySelectorAll(".mc-dot")],n=sl.length;let i=0;
-    const go=k=>{i=(k+n)%n;tr.style.transform=`translateX(${-i*100}%)`;dots.forEach((d,j)=>d.setAttribute("aria-current",j===i));sl.forEach((s,j)=>j===i?s.removeAttribute("aria-hidden"):s.setAttribute("aria-hidden","true"))};
     const set=v=>c.classList.toggle("open",v);
     c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")set(true)});
     c.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")set(false)});
     c.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"&&!e.target.closest("button,a"))set(!c.classList.contains("open"))});
     c.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))set(true)});
+    c.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
     c.addEventListener("focusout",e=>{if(!c.contains(e.relatedTarget))set(false)});
-    c.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);if(!c.classList.contains("open"))return;if(e.key==="ArrowRight"){e.preventDefault();go(i+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(i-1)}});
-    c.querySelector(".mc-arrow.p").onclick=()=>go(i-1);c.querySelector(".mc-arrow.n").onclick=()=>go(i+1);
-    dots.forEach((d,j)=>d.onclick=()=>go(j));
     document.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"&&!c.contains(e.target))set(false)});
   });
 }
