@@ -197,7 +197,9 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .ab-cols h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
 .ab-cols ol,.ab-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ab-cols li{font:600 clamp(18px,1.6vw,24px)/1.15 var(--sans);letter-spacing:-.01em}
-.ab-cols ol{counter-reset:p}.ab-cols ol li{display:flex;gap:10px;align-items:baseline}
+.ab-cols ol{counter-reset:p}
+.emo-list li{display:flex;gap:10px;align-items:baseline}
+.emo{font-style:normal;flex:none;width:1.3em;font-size:.9em;text-align:center}.ab-cols ol li{display:flex;gap:10px;align-items:baseline}
 .ab-cols ol li::before{counter-increment:p;content:"0" counter(p);font:400 15px/1.55 var(--sans);letter-spacing:0;color:var(--wine);font-variant-numeric:tabular-nums;flex:none;min-width:1.4em} /* matches the job-title style */
 .ab-cols li span{display:block;font:400 15px var(--sans);color:var(--wine);margin-top:2px}
 .ab-photo{background:linear-gradient(160deg,var(--lav),var(--pink) 55%,var(--mauve));display:flex;padding:clamp(24px,3vw,40px)}
@@ -322,7 +324,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
       <div class="ab-cols rv">
         <div><h3>Practice</h3><ol><li>Product design</li><li>AI-first prototyping</li><li>UX strategy</li><li>Design systems</li></ol></div>
         <div><h3>8+ years experience</h3><ul><li>Lennar<span>Senior product designer</span></li><li>Zillow<span>Product designer</span></li><li>Startups<span>Product designer</span></li></ul></div>
-        <div><h3>Outside work</h3><ul><li>Community builder</li><li>Organization freak</li><li>Hobby hoarder</li><li>Lifelong learner</li></ul></div>
+        <div><h3>Outside work</h3><ul class="emo-list"><li><i class="emo" aria-hidden="true">🤝</i>Community builder</li><li><i class="emo" aria-hidden="true">🗂️</i>Organization freak</li><li><i class="emo" aria-hidden="true">🧶</i>Hobby hoarder</li><li><i class="emo" aria-hidden="true">📚</i>Lifelong learner</li></ul></div>
       </div>
     </div>
     <div class="ab-photo"><div class="frame" role="img" aria-label="Photo of Jai (placeholder)"><i></i><span>Your photo here</span></div></div>
