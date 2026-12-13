@@ -380,8 +380,26 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   const still=matchMedia("(prefers-reduced-motion: reduce)");
   let cw=360,ch=240,prog=0,mx=0,my=0,tx=0,ty=0,on=-1;
   const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;cw=Math.round(Math.min(440,Math.max(240,w*.78),h*1.05));ch=Math.round(cw/1.45);anchor.style.width=cw+"px";anchor.style.height=ch+"px"};
-  const target=()=>{const r=deck.getBoundingClientRect(),mid=r.top+r.height/2;const raw=Math.max(0,Math.min(1,(innerHeight*.8-mid)/(innerHeight*.6)))*(n-1); /* flips as the section travels from 80% to 20% of the viewport */
-    const b=Math.min(Math.floor(raw),n-2),f=raw-b;return b+Math.max(0,Math.min(1,(f-.2)/.6))}; /* rest on each card, flip between */
+  /* Scroll lock: when the band is centered, wheel/touch/keys step one card at a time, then release after the last */
+  let tp=0,acc=0,last=0,ty0=null;
+  const navH=()=>document.querySelector("nav").offsetHeight;
+  const off=()=>{const r=deck.getBoundingClientRect(),nh=navH();return (r.top+r.height/2)-(nh+(innerHeight-nh)/2)};
+  const zone=()=>Math.abs(off())<deck.offsetHeight*.4;
+  const grab=(dir,amt)=>{
+    if(still.matches||!dir||!zone())return false;
+    const now=performance.now(),more=dir>0?tp<n-1:tp>0;
+    if(!more&&now-last>800)return false;        /* done: let the page scroll on (after absorbing trackpad momentum) */
+    const d=off();if(Math.abs(d)>1)scrollBy(0,d); /* settle the band in the middle of the screen */
+    acc+=amt;
+    if(more&&Math.abs(acc)>40&&now-last>700){tp+=dir;last=now;acc=0}
+    return true};
+  addEventListener("wheel",e=>{let d=e.deltaY;if(e.deltaMode===1)d*=32;else if(e.deltaMode===2)d*=innerHeight;if(grab(Math.sign(d),d))e.preventDefault()},{passive:false});
+  addEventListener("touchstart",e=>{ty0=e.touches[0]?.clientY??null;acc=0},{passive:true});
+  addEventListener("touchmove",e=>{if(ty0===null)return;const y=e.touches[0].clientY,d=(ty0-y)*2;ty0=y;if(grab(Math.sign(d),d))e.preventDefault()},{passive:false});
+  addEventListener("touchend",()=>{ty0=null});
+  addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
+    const dir={ArrowDown:1,PageDown:1," ":e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(dir&&grab(dir,dir*100))e.preventDefault()});
+  const target=()=>{const r=deck.getBoundingClientRect();if(r.bottom<navH())tp=n-1;else if(r.top>innerHeight)tp=0;return tp}; /* stay in sync if the user jumps past */
   addEventListener("mousemove",e=>{tx=Math.max(-1,Math.min(1,(e.clientX-innerWidth/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(e.clientY-innerHeight/2)/(innerHeight/2)))});
   document.addEventListener("mouseleave",()=>{tx=ty=0});
   const ss=t=>t*t*(3-2*t);
