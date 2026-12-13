@@ -120,8 +120,8 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 :root{--navh:88px}
 @media(max-width:900px){:root{--navh:60px}}
 @media(max-width:760px){:root{--navh:56px}}
-.deck{position:relative;height:calc(100vh + 120vh)}
-.deck-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
+.deck{position:relative}
+.deck-pin{position:relative;height:clamp(520px,72vh,760px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;overflow:hidden}
 .deck-copy{align-self:center}
 .deck-copy h2{margin:0 0 28px}
 .deck-idx{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
@@ -141,8 +141,8 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .dcard .front i{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.18}
 .dcard .back{background:var(--c);color:var(--plum);backface-visibility:hidden;display:grid;place-items:center;font:900 clamp(80px,9vw,140px)/1 var(--display)}
 @media(max-width:860px){
-  .deck{height:calc(100vh + 100vh)}
-  .deck-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding-top:24px}
+  .deck-pin{height:auto;grid-template-columns:minmax(0,1fr);align-items:stretch;padding-top:clamp(48px,8vw,72px)}
+  .deck-stage{height:clamp(420px,62vh,560px)}
   .deck-copy{padding-top:0}.deck-copy h2{margin-bottom:14px}
   .deck-idx{grid-auto-flow:column;justify-content:start;gap:18px}
   .deck-idx li{font-size:18px}.deck-idx li:not(.on) span{display:none}
@@ -380,7 +380,7 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   const still=matchMedia("(prefers-reduced-motion: reduce)");
   let cw=360,ch=240,prog=0,mx=0,my=0,tx=0,ty=0,on=-1;
   const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;cw=Math.round(Math.min(440,Math.max(240,w*.78),h*1.05));ch=Math.round(cw/1.45);anchor.style.width=cw+"px";anchor.style.height=ch+"px"};
-  const target=()=>{const r=deck.getBoundingClientRect(),run=r.height-innerHeight;const raw=Math.max(0,Math.min(1,-r.top/(run||1)))*(n-1);
+  const target=()=>{const r=deck.getBoundingClientRect(),mid=r.top+r.height/2;const raw=Math.max(0,Math.min(1,(innerHeight*.8-mid)/(innerHeight*.6)))*(n-1); /* flips as the section travels from 80% to 20% of the viewport */
     const b=Math.min(Math.floor(raw),n-2),f=raw-b;return b+Math.max(0,Math.min(1,(f-.2)/.6))}; /* rest on each card, flip between */
   addEventListener("mousemove",e=>{tx=Math.max(-1,Math.min(1,(e.clientX-innerWidth/2)/(innerWidth/2)));ty=Math.max(-1,Math.min(1,(e.clientY-innerHeight/2)/(innerHeight/2)))});
   document.addEventListener("mouseleave",()=>{tx=ty=0});
