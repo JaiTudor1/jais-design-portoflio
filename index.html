@@ -293,6 +293,16 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
   .rv{opacity:1;transform:none}
   .blob{display:none}
 }
+/* ---------- Mobile rhythm: one even vertical gap between sections ---------- */
+@media(max-width:760px){
+  :root{--mgap:56px}
+  section{padding:var(--mgap) 0}
+  .hero{padding-bottom:var(--mgap)}
+  .deck-pin{padding-top:var(--mgap)}
+  .ab-main{padding-top:var(--mgap);padding-bottom:var(--mgap)}
+  footer{padding-top:var(--mgap)}
+}
+
 </style>
 </head>
 <body>
