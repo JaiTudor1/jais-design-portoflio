@@ -156,7 +156,9 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .who span{padding:3px 10px;border-radius:99px;background:var(--wine)}
 .who .me{background:var(--orange);color:var(--plum)}
 /* ---------- Creation station ---------- */
-.create{background:var(--plum);color:var(--ink)}
+.create-shell{background:var(--lav);overflow:hidden}
+.create{background:var(--plum);color:var(--ink);will-change:transform}
+@media(prefers-reduced-motion:reduce){.create{transform:none!important}}
 .create .head{flex-direction:column;align-items:flex-start}
 .create .head p{color:var(--dim);font-size:18px;max-width:52ch}
 .builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -287,12 +289,14 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
   </div>
 </section>
 
+<div class="create-shell" id="createShell">
 <section class="create" id="create">
   <div class="wrap">
     <div class="head rv"><h2>Creation station</h2><p>Things I've built AI-first, from first prompt to shipped code.</p></div>
     <div class="builds rv" id="builds"></div>
   </div>
 </section>
+</div>
 
 <section id="story">
   <div class="wrap">
@@ -456,6 +460,16 @@ const tick=()=>{const r=track.getBoundingClientRect(),y=innerHeight/2-r.top;trac
   let cur=stops[0];stops.forEach(st=>{if(st.getBoundingClientRect().top<=innerHeight/2+11)cur=st});
   stops.forEach(st=>st.classList.toggle("on",st===cur));track.style.setProperty("--c",cur.dataset.c)};
 addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
+/* Creation station slides in from the right as it scrolls up after the AI cards */
+{
+  const shell=$("#createShell"),panel=$("#create");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let q=false;const ease=t=>1-Math.pow(1-t,3);
+    const upd=()=>{q=false;const t=Math.max(0,Math.min(1,(innerHeight-shell.getBoundingClientRect().top)/(innerHeight*.75)));
+      panel.style.transform=t>=1?"none":`translateX(${((1-ease(t))*100).toFixed(2)}%)`};
+    addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",upd);upd();
+  }
+}
 /* Mobile menu */
 const burger=$("#burger"),menu=$("#links");
 const setMenu=o=>{burger.setAttribute("aria-expanded",o);menu.classList.toggle("open",o)};
