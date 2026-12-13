@@ -212,6 +212,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .sig path{stroke-dasharray:1;stroke-dashoffset:1}
 .sig.on path{animation:sigDraw var(--t) cubic-bezier(.3,0,.7,1) calc(var(--d) + .2s) forwards} /* one stroke after another, like a pen */
 @keyframes sigDraw{to{stroke-dashoffset:0}}
+.sig{transition:opacity .45s}.sig.out{opacity:0}
 @media(prefers-reduced-motion:reduce){.sig path{stroke-dashoffset:0;animation:none}}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:grayscale(1)} /* cropped and centered on Jai */
 .frame span{font:600 15px var(--sans);color:var(--plum);border:2px dashed var(--plum);border-radius:99px;padding:10px 18px}
@@ -428,10 +429,17 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
     fit();addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit);
   }
 }
-/* draw the signature once About is in view */
+/* signature loops: write (~3.9s), hold, fade, rewrite; runs only while on screen */
 {
   const sg=$(".sig");
-  if(sg){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){sg.classList.add("on");io.disconnect()}},{threshold:.5});io.observe(sg.parentElement)} /* observe the panel: the clipped svg reads as invisible */
+  if(sg&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let vis=false,t=0;
+    const play=()=>{sg.classList.remove("on","out");void sg.getBoundingClientRect();sg.classList.add("on");
+      t=setTimeout(()=>{sg.classList.add("out");t=setTimeout(()=>{if(vis)play()},500)},6200)};
+    const chk=()=>{const r=sg.getBoundingClientRect(),v=r.bottom>0&&r.top<innerHeight-r.height*.4;
+      if(v&&!vis){vis=true;play()}else if(!v&&vis&&(r.top>innerHeight||r.bottom<0)){vis=false;clearTimeout(t);sg.classList.remove("on","out")}};
+    addEventListener("scroll",chk,{passive:true});addEventListener("resize",chk);chk();
+  }
 }
 /* AI deck: 3D cards flip through as the section scrolls (vanilla port of a React 3D card carousel) */
 $("#deckIdx").innerHTML=steps.map(s=>`<li><span>${s.t}</span></li>`).join("");
