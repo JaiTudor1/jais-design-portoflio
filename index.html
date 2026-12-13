@@ -394,15 +394,16 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   if(pin&&g){
     const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
     let x=0,y=0,tx=0,ty=0,raf=0,inside=false;
-    const rest=()=>{tx=pin.clientWidth*.96;ty=pin.clientHeight*.04};
+    const rest=()=>{tx=innerWidth*.94-pin.getBoundingClientRect().left;ty=pin.clientHeight*.04}; /* top-right of the screen, not the column */
     const set=()=>{g.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`};
     const tick=()=>{x+=(tx-x)*.06;y+=(ty-y)*.06;set();raf=(Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(tick):0};
     const go=()=>{if(calm){x=tx;y=ty;set()}else if(!raf)raf=requestAnimationFrame(tick)};
     rest();x=tx;y=ty;set();
-    {
-      pin.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=pin.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;inside=true;go()});
-      pin.addEventListener("pointerleave",()=>{inside=false;rest();go()});
-    }
+    /* track across the full-bleed band (any x), not just the content column */
+    addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const r=pin.getBoundingClientRect();
+      if(e.clientY>=r.top&&e.clientY<=r.bottom){tx=e.clientX-r.left;ty=e.clientY-r.top;inside=true;go()}
+      else if(inside){inside=false;rest();go()}},{passive:true});
+    document.addEventListener("pointerleave",()=>{if(inside){inside=false;rest();go()}});
     addEventListener("resize",()=>{if(!inside){rest();go()}});
   }
 }
