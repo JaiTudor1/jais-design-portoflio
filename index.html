@@ -192,7 +192,9 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .ab-lede{font:500 clamp(22px,2.3vw,34px)/1.2 var(--sans);letter-spacing:-.02em;margin:0;max-width:30ch;color:var(--plum)}
 .ab-lede em{font-style:normal;color:var(--coral)}
 .ab-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--plum)}
-.ab-cols>div{padding:18px 20px 4px 0}
+.ab-cols>div{padding:18px 20px 4px 0;display:flex;flex-direction:column}
+/* lists spread to the tallest column so items are evenly spaced and all columns end together */
+.ab-cols>div>ol,.ab-cols>div>ul{flex:1;align-content:space-between}
 .ab-cols>div+div{border-left:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent);padding-left:20px}
 .ab-cols h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
 .ab-cols ol,.ab-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
