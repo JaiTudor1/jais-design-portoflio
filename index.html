@@ -177,11 +177,12 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .create .head{flex-direction:column;align-items:flex-start}
 .create .head p{color:var(--ink);font:600 clamp(20px,1.8vw,26px)/1.3 var(--sans);letter-spacing:-.01em;max-width:34ch;margin:0}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.create{overflow:hidden}
 .create .wrap{position:relative;z-index:1}
 /* giant outlined PLAYGROUND watermark, drifts sideways with scroll */
-.wm{position:absolute;left:0;top:clamp(20px,3vw,48px);margin:0;font:900 clamp(110px,19vw,300px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--wine);pointer-events:none;user-select:none;z-index:0;will-change:transform}
-.create .head{padding-top:calc(clamp(110px,19vw,300px)*.55)}
+.wm-pin{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));margin-bottom:calc(var(--navh) - 100vh);display:flex;align-items:center;overflow:hidden;z-index:0;pointer-events:none}
+.create{z-index:1} /* slides in over the watermark */
+.wm{margin:0;padding-left:4vw;font:900 clamp(110px,19vw,300px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--wine);user-select:none;will-change:transform}
+
 .create>.wrap{width:100%}
 .builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:1100px){.builds{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -373,8 +374,8 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:none
 </section>
 
 <div class="create-shell" id="createShell">
+<div class="wm-pin" aria-hidden="true"><div class="wm" id="wm">Playground</div></div>
 <section class="create" id="create">
-  <div class="wm" id="wm" aria-hidden="true">Playground</div>
   <div class="wrap">
     <div class="head rv"><h2 class="sr-only">Playground</h2><p>Things I've built AI-first, from first prompt to shipped code.</p></div>
     <div class="builds rv" id="builds"></div>
