@@ -177,7 +177,8 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 @media(max-width:1100px){.builds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.builds{grid-template-columns:minmax(0,1fr)}}
 /* Morph card: dark full-bleed scene at rest; on hover/focus/tap the scene insets into a carousel and the text settles below it */
-.mc{--e:cubic-bezier(.65,0,.35,1);--fh:52%;position:relative;height:clamp(470px,34vw,500px);border-radius:22px;overflow:hidden;background:#fff;color:var(--plum);isolation:isolate;outline:none;box-shadow:0 28px 60px -24px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.mc{--e:cubic-bezier(.65,0,.35,1);--fh:52%;position:relative;height:clamp(470px,34vw,500px);border-radius:22px;overflow:hidden;background:var(--plum);transition:background .25s .1s;color:var(--plum);isolation:isolate;outline:none;box-shadow:0 28px 60px -24px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.mc.open{background:#fff;transition:background .15s} /* plum at rest so no white hairline shows around the scene */
 .mc:focus-visible{box-shadow:0 0 0 3px var(--pink)}
 .mc-scene{position:absolute;inset:-1px;border-radius:23px;overflow:hidden;background:var(--wine);transition:inset .6s var(--e),border-radius .6s var(--e);z-index:0}
 .mc.open .mc-scene{inset:7px 7px calc(100% - var(--fh)) 7px;border-radius:15px}
