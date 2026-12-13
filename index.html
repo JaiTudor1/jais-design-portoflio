@@ -185,7 +185,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- About: statement + three columns, photo panel on the right ---------- */
 #story{background:#fff;color:var(--plum);padding:0}
-.ab{display:grid;grid-template-columns:minmax(0,1fr) calc(min(460px,34vw) + 2*clamp(24px,3vw,40px)); /* photo column hugs the frame */align-items:stretch}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) calc(min(460px,34vw) + 2*var(--php,clamp(24px,3vw,40px))); /* photo column hugs the frame */align-items:stretch}
 .ab-main{padding:clamp(64px,7vw,104px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,4vw,56px)}
 .eyebrow{font:500 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 10px}
 .ab h2{font:900 clamp(72px,10vw,160px)/.9 var(--display);text-transform:uppercase;color:var(--plum);margin:0 0 clamp(24px,3vw,40px)}
@@ -196,13 +196,13 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .ab-cols>div+div{border-left:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent);padding-left:20px}
 .ab-cols h3{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
 .ab-cols ol,.ab-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ab-cols li{font:600 clamp(18px,1.6vw,24px)/1.15 var(--sans);letter-spacing:-.01em}
+.ab-cols li{font:600 clamp(17px,1.35vw,22px)/1.15 var(--sans);letter-spacing:-.01em}
 .ab-cols ol{counter-reset:p}
 .emo-list li{display:flex;gap:10px;align-items:baseline}
 .emo{font-style:normal;flex:none;width:1.3em;font-size:.9em;text-align:center}.ab-cols ol li{display:flex;gap:10px;align-items:baseline}
 .ab-cols ol li::before{counter-increment:p;content:"0" counter(p);font:400 15px/1.55 var(--sans);letter-spacing:0;color:var(--wine);font-variant-numeric:tabular-nums;flex:none;min-width:1.4em} /* matches the job-title style */
 .ab-cols li span{display:block;font:400 15px var(--sans);color:var(--wine);margin-top:2px}
-.ab-photo{background:linear-gradient(160deg,var(--lav),var(--pink) 55%,var(--mauve));display:flex;padding:clamp(24px,3vw,40px)}
+.ab-photo{background:linear-gradient(160deg,var(--lav),var(--pink) 55%,var(--mauve));display:flex;padding:clamp(24px,3vw,40px);padding-inline:var(--php,clamp(24px,3vw,40px))}
 .frame{position:relative;width:100%;max-width:460px;aspect-ratio:7/9;margin:auto;background:rgba(255,255,255,.18);display:grid;place-items:center;border:2px solid rgba(255,255,255,.6)}
 .frame::before,.frame::after,.frame i::before,.frame i::after{content:"";position:absolute;width:22px;height:22px;border:3px solid var(--ink)}
 .frame::before{top:-8px;left:-8px;border-right:0;border-bottom:0}.frame::after{top:-8px;right:-8px;border-left:0;border-bottom:0}
@@ -409,6 +409,17 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
       else if(inside){inside=false;rest();go()}},{passive:true});
     document.addEventListener("pointerleave",()=>{if(inside){inside=false;rest();go()}});
     addEventListener("resize",()=>{if(!inside){rest();go()}});
+  }
+}
+/* About photo: side padding matches the gradient above/below the photo (desktop) */
+{
+  const ab=$(".ab"),ph=$(".ab-photo"),fr=$(".ab-photo .frame");
+  if(ab&&ph&&fr){
+    const fit=()=>{
+      if(innerWidth<=860){ab.style.removeProperty("--php");return}
+      for(let i=0;i<3;i++){const g=Math.min(innerWidth*.1,Math.max(24,(ph.clientHeight-fr.offsetHeight)/2)); /* capped so the text column keeps room */ab.style.setProperty("--php",g.toFixed(1)+"px")}
+    };
+    fit();addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit);
   }
 }
 /* AI deck: 3D cards flip through as the section scrolls (vanilla port of a React 3D card carousel) */
