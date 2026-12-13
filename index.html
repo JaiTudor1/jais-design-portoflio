@@ -391,15 +391,23 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
   const navH=()=>document.querySelector("nav").offsetHeight;
   const off=()=>{const r=deck.getBoundingClientRect(),nh=navH();return (r.top+r.height/2)-(nh+(innerHeight-nh)/2)};
   const zone=()=>Math.abs(off())<deck.offsetHeight*.4;
-  let gl=0;const glide=()=>{if(gl)return;const g=()=>{const d=off();if(Math.abs(d)<.5){gl=0;return}scrollBy(0,d*.14);gl=requestAnimationFrame(g)};gl=requestAnimationFrame(g)};
+  /* glide the band to center; gives up if the page can't scroll (never traps input) */
+  let gl=0,stuck=false;const glide=()=>{if(gl||stuck)return;const t0=performance.now();
+    const g=()=>{const d=off();if(Math.abs(d)<1||performance.now()-t0>900){gl=0;return}
+      const y=scrollY;scrollBy({top:Math.sign(d)*Math.max(1,Math.abs(d)*.16),behavior:"instant"}); /* instant: page CSS has smooth scrolling */
+      if(scrollY===y){stuck=true;gl=0;setTimeout(()=>stuck=false,2000);return}gl=requestAnimationFrame(g)};
+    gl=requestAnimationFrame(g)};
+  let hold=0; /* when we started blocking without a step: hard release after 1.5s */
   const grab=(dir,amt)=>{
-    if(still.matches||!dir||!zone())return false;
+    if(still.matches||!dir||stuck||!zone())return false;
     const now=performance.now(),more=dir>0?tp<n-1:tp>0;
-    if(!more&&now-last>800)return false;        /* done: let the page scroll on (after absorbing trackpad momentum) */
-    glide(); /* ease the band into the middle of the screen */
+    if(!more&&now-last>800)return false;          /* done: let the page scroll on (after absorbing trackpad momentum) */
+    if(!hold)hold=now;else if(now-hold>1500&&now-last>1500){hold=0;stuck=true;setTimeout(()=>stuck=false,2000);return false}
+    glide();
     acc+=amt;
-    if(more&&Math.abs(acc)>40&&now-last>700&&Math.abs(off())<60){tp+=dir;last=now;acc=0}
+    if(more&&Math.abs(acc)>40&&now-last>700&&Math.abs(off())<120){tp+=dir;last=now;acc=0;hold=now}
     return true};
+  addEventListener("scroll",()=>{if(!zone())hold=0},{passive:true});
   addEventListener("wheel",e=>{let d=e.deltaY;if(e.deltaMode===1)d*=32;else if(e.deltaMode===2)d*=innerHeight;if(grab(Math.sign(d),d))e.preventDefault()},{passive:false});
   addEventListener("touchstart",e=>{ty0=e.touches[0]?.clientY??null;acc=0},{passive:true});
   addEventListener("touchmove",e=>{if(ty0===null)return;const y=e.touches[0].clientY,d=(ty0-y)*2;ty0=y;if(grab(Math.sign(d),d))e.preventDefault()},{passive:false});
