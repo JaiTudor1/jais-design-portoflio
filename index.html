@@ -444,7 +444,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 /* Scroll cue on pinned sections, so nobody misses the cards that change in place */
 .scue{position:absolute;left:50%;bottom:22px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:600 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 .scue.on{opacity:.8}.create .scue{color:var(--ink)}.hero .scue{color:var(--ink);bottom:28px}
-nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:var(--plum);border-radius:99px;padding:.42em 1em .38em;line-height:1;transition:transform .25s,background .25s}nav .cell.cta:hover .rb{transform:translateY(-2px);background:var(--ink)}nav .cell.cta:hover{color:inherit}.copy-mail.copied{background:var(--coral);color:var(--ink)}.copy-mail.copied i{background:var(--ink)} /* Résumé reads as a button: it opens a file, it is not a section */.ab-main{position:relative}.scue.ab-cue{bottom:22px} /* pinned to the bottom of the About pane, like the other cues */
+nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:var(--plum);border-radius:99px;padding:.42em 1em .38em;line-height:1;transition:transform .25s,background .25s}nav .cell.cta:hover .rb{transform:translateY(-2px);background:var(--ink)}nav .cell.cta:hover{color:inherit}.copy-mail.copied{background:var(--coral);color:var(--ink)}.copy-mail.copied .pi{stroke:var(--ink)}.pill .pi{width:20px;height:20px;fill:none;stroke:var(--pink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.pill:hover .pi{transform:scale(1.15)}.pill:hover .pi:has(path:only-child){transform:translate(2px,-2px)} /* Résumé reads as a button: it opens a file, it is not a section */.ab-main{position:relative}.scue.ab-cue{bottom:22px} /* pinned to the bottom of the About pane, like the other cues */
 .scue svg{width:14px;height:14px;animation:scue 1.6s ease-in-out infinite}
 @keyframes scue{0%,100%{transform:none}50%{transform:translateY(5px)}}
 @media(max-width:900px),(prefers-reduced-motion:reduce){.scue{display:none}}
@@ -557,8 +557,8 @@ nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(
     </div>
     <p class="fopen">Open to senior product design roles.</p>
     <div class="contact">
-      <a class="pill" href="https://www.linkedin.com/in/jaitudor/" target="_blank" rel="noopener noreferrer">LinkedIn <i></i></a>
-      <a class="pill copy-mail" href="mailto:jai_tudor@yahoo.com" data-email="jai_tudor@yahoo.com"><span class="cm-t">Copy email</span> <i></i></a><span class="cm-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+      <a class="pill" href="https://www.linkedin.com/in/jaitudor/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a class="pill copy-mail" href="mailto:jai_tudor@yahoo.com" data-email="jai_tudor@yahoo.com"><span class="cm-t">Copy email</span> <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></a><span class="cm-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
     </div>
     <div class="fine"><span>© 2026 Jai Jones</span><span class="avail"><i></i>Available for work · Los Angeles or Remote</span><a href="#top">Back to top ↑</a></div>
   </div>
