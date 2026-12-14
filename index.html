@@ -130,7 +130,8 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- Work ---------- */
 #work{background:var(--ink);color:var(--plum)} /* flat blush, no texture */
-#work{position:relative}#work>.arc{position:absolute;left:0;right:0;bottom:-1px;height:var(--arc,0px);background:var(--lav);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none} /* Process rises in as a soft lavender dome that flattens as it reaches the top */
+#work{position:relative}#work::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(140px,var(--mgap,140px));background:linear-gradient(var(--ink),var(--lav));pointer-events:none} /* soft blush-to-lavender seam in the bottom padding, under no cards */
+.ai .deck-copy,.ai .deck-stage{opacity:var(--aiin,1)} /* Process content fades in as the section arrives */
 #work h2{color:var(--plum)}
 #work .note{color:var(--wine);opacity:1}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
@@ -970,11 +971,9 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",w?(w()&&k>-.02&&k<1.02):(k>-.02&&k<.85))})};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);const di=document.getElementById("deckIdx");if(di)new MutationObserver(upd).observe(di,{subtree:true,attributes:true,attributeFilter:["class"]});upd()})();
 
-/* Work -> Process: the lavender band rises with a soft curve that flattens as it reaches the top */
-(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const wk=document.getElementById("work");if(!wk)return;
-  const arc=document.createElement("i");arc.className="arc";arc.setAttribute("aria-hidden","true");wk.appendChild(arc);
-  const e=t=>t*t*(3-2*t);let raf=0;const upd=()=>{raf=0;const b=wk.getBoundingClientRect().bottom,h=innerHeight,nav=document.querySelector("nav").offsetHeight;
-    const t=Math.max(0,Math.min(1,(b-nav)/(h-nav)));wk.style.setProperty("--arc",(Math.min(180,h*.2)*e(t)).toFixed(1)+"px")};
+/* Work -> Process: the AI section's content fades in as it arrives */
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ai=document.getElementById("ai");if(!ai)return;
+  let raf=0;const upd=()=>{raf=0;const t=ai.getBoundingClientRect().top,h=innerHeight;ai.style.setProperty("--aiin",Math.max(0,Math.min(1,(h*.95-t)/(h*.55))).toFixed(3))};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
 </script>
 </body>
