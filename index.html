@@ -63,10 +63,17 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 /* ---------- Hero: one loud thing (name), one voice line, quiet details ---------- */
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
 .hero .wrap{max-width:none}
-.hero{position:relative;overflow:hidden}.hero>.wrap{position:relative;z-index:1}
-.hero-phys{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.top{display:block}
-.name{font:900 clamp(72px,12vw,200px)/.95 var(--display);text-transform:uppercase;margin:0;user-select:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,4vw,64px)}
+/* 3x3 shape grid: palette shapes that randomly jingle or glimmer */
+.sgrid{flex:none;width:clamp(132px,30vw,440px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.sgrid svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 50%}
+.sgrid svg.jingle{animation:jingle .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes jingle{0%{transform:rotate(0) scale(1)}15%{transform:rotate(-14deg) scale(1.08)}35%{transform:rotate(11deg) scale(1.05)}55%{transform:rotate(-7deg)}75%{transform:rotate(3deg)}100%{transform:rotate(0) scale(1)}}
+.sgrid .gl{transform:translateX(-90px) rotate(22deg);transform-box:view-box}
+.sgrid svg.glim .gl{animation:glim .9s ease-in-out}
+@keyframes glim{from{transform:translateX(-90px) rotate(22deg)}to{transform:translateX(150px) rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){.sgrid svg{animation:none!important}.sgrid .gl{display:none}}
+.name{font:900 clamp(80px,15vw,290px)/.9 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block}
 .sub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid var(--wine);align-items:start}
 .statement{font:500 clamp(24px,2.6vw,38px)/1.15 var(--sans);letter-spacing:-.02em;margin:0;max-width:24ch}
@@ -347,10 +354,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   .hero>.wrap{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-between} /* name up top, statement + CTAs anchored to the bottom */
   #work,footer{display:flex;flex-direction:column;justify-content:center}
   #work>*,footer>*{width:100%}
-  .deck-pin{--pinh:max(600px,calc(100svh - var(--navh)))}
-}
-@media(max-width:899px){
-  .hero{padding-bottom:120px} /* floor strip for the shape pile under the buttons */ /* lavender band fills the whole screen while pinned */
+  .deck-pin{--pinh:max(600px,calc(100svh - var(--navh)))} /* lavender band fills the whole screen while pinned */
 }
 </style>
 </head>
@@ -374,6 +378,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   <div class="wrap">
     <div class="top">
       <h1 class="name" id="name" aria-label="Jai Jones"></h1>
+      <div class="sgrid" id="sgrid" aria-hidden="true"></div>
     </div>
     <div class="sub">
       <div>
@@ -719,57 +724,15 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 }
 </script>
 <script>
-/* Hero shape playground: palette shapes drop in and pile up with simple physics; the cursor (or a finger) shoves and flings them, a click pops one up */
+/* Hero 3x3 shape grid: every so often one shape jingles or a highlight glimmers across it; hover jingles too */
 {
-  const hero=document.querySelector(".hero"),cv=document.createElement("canvas");
-  cv.className="hero-phys";cv.setAttribute("aria-hidden","true");hero.prepend(cv);
-  const ctx=cv.getContext("2d"),css=getComputedStyle(document.documentElement);
-  const COLS=["--pink","--orange","--lav","--mauve","--sand","--coral"].map(v=>css.getPropertyValue(v).trim());
-  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W=0,H=0,dpr=1,bodies=[],box=null,ptr={x:-999,y:-999,vx:0,vy:0,on:false,t:0},run=false,raf=0,last=0,spawned=0;
-  const star=new Path2D("M0-1l.27.65.69.04-.53.45.19.67L0 .43-.62.81l.19-.67-.53-.45.69-.04z");
-  /* wide screens: the whole copy column is off limits, so shapes pile to its right; narrow screens: no wall, shapes fall behind the copy and settle in the strip under the buttons */
-  let minX=0;const measure=()=>{const r=hero.getBoundingClientRect(),s=hero.querySelector(".sub>div");if(s&&r.width>=900){const q=s.getBoundingClientRect();minX=q.right-r.left+24;box={x:-2000,y:-5000,w:minX+2000,h:10000}}else{minX=0;box=null}};
-  const size=()=>{const r=hero.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;measure()};
-  const make=i=>{const k=W<900?.5:1,r=(44+Math.random()*34)*k*(W>1500?1.15:1);
-    return{x:minX+r+(W-minX-2*r)*Math.random(),y:-r-Math.random()*H*.6,vx:(Math.random()-.5)*120,vy:0,r,a:Math.random()*6.28,va:0,t:i%3,c:COLS[i%COLS.length]}};
-  const count=()=>W<900?6:Math.round(Math.min(11,Math.max(7,(W-minX)*H/80000)));
-  const reset=()=>{size();bodies=[];spawned=0};
-  const G=2000,REST=.12,FR=.985;
-  const step=dt=>{
-    const n=count();if(spawned<n&&Math.random()<.12){bodies.push(make(spawned++))}
-    for(const b of bodies){b.vy+=G*dt;b.vx*=FR;b.vy*=FR;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;b.va*=.985}
-    for(let it=0;it<3;it++){
-      for(let i=0;i<bodies.length;i++){const a=bodies[i];
-        for(let j=i+1;j<bodies.length;j++){const b=bodies[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;
-          if(d>0&&d<m){const nx=dx/d,ny=dy/d,o=(m-d)/2;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
-            const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const jv=-(1+REST)*rv/2;a.vx-=jv*nx;a.vy-=jv*ny;b.vx+=jv*nx;b.vy+=jv*ny;
-              const tv=(b.vx-a.vx)*-ny+(b.vy-a.vy)*nx;a.va+=tv/a.r*.15;b.va-=tv/b.r*.15}}}
-        /* walls + floor */
-        if(a.x<a.r){a.x=a.r;a.vx=Math.abs(a.vx)*REST}if(a.x>W-a.r){a.x=W-a.r;a.vx=-Math.abs(a.vx)*REST}
-        if(a.y>H-a.r){a.y=H-a.r;if(a.vy>0)a.vy=-a.vy*REST;a.va=a.vx/a.r}
-        /* the statement + buttons are solid, so shapes pile around them instead of covering the copy */
-        if(box){const cx=Math.max(box.x,Math.min(a.x,box.x+box.w)),cy=Math.max(box.y,Math.min(a.y,box.y+box.h)),dx=a.x-cx,dy=a.y-cy,d=Math.hypot(dx,dy);
-          if(d<a.r){let nx,ny,p;if(d>0){nx=dx/d;ny=dy/d;p=a.r-d}else{nx=0;ny=-1;p=a.r+(a.y-box.y)}a.x+=nx*p;a.y+=ny*p;const vn=a.vx*nx+a.vy*ny;if(vn<0){a.vx-=(1+REST)*vn*nx;a.vy-=(1+REST)*vn*ny}}}
-        /* cursor shoves and flings */
-        if(ptr.on){const dx=a.x-ptr.x,dy=a.y-ptr.y,d=Math.hypot(dx,dy),m=a.r+34;if(d>0&&d<m){const nx=dx/d,ny=dy/d;a.x+=nx*(m-d);a.y+=ny*(m-d);a.vx+=nx*90+ptr.vx*.22;a.vy+=ny*90+ptr.vy*.22}}
-      }}
-  };
-  const draw=()=>{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    for(const b of bodies){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.fillStyle=b.c;ctx.beginPath();
-      if(b.t===0)ctx.arc(0,0,b.r,0,6.2832);else if(b.t===1){const s=b.r*.86;ctx.roundRect(-s,-s,2*s,2*s,s*.32)}else{ctx.scale(b.r*1.08,b.r*1.08);ctx.fill(star);ctx.restore();continue}
-      ctx.fill();ctx.restore()}};
-  let fr=0;const loop=t=>{if(++fr%30===0)measure();const dt=Math.min(.033,(t-last)/1000||.016);last=t;step(dt/2);step(dt/2);draw();raf=requestAnimationFrame(loop)};
-  const start=()=>{if(run)return;run=true;last=performance.now();raf=requestAnimationFrame(loop)},stop=()=>{run=false;cancelAnimationFrame(raf)};
-  addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=performance.now(),dt=Math.max(8,now-ptr.t);
-    ptr.on=x>=0&&y>=0&&x<=W&&y<=H;const cl=v=>Math.max(-2500,Math.min(2500,v));ptr.vx=cl((x-ptr.x)/dt*1000);ptr.vy=cl((y-ptr.y)/dt*1000);ptr.x=x;ptr.y=y;ptr.t=now},{passive:true});
-  addEventListener("pointerleave",()=>{ptr.on=false});
-  hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-    for(const b of bodies)if(Math.hypot(b.x-x,b.y-y)<b.r+6){b.vy=-1100-Math.random()*400;b.vx+=(Math.random()-.5)*500;b.va+=(Math.random()-.5)*14}});
-  reset();
-  if(still){/* settle the pile once and show it still */for(let i=0;i<900;i++)step(1/60);draw()}
-  else new IntersectionObserver(([e])=>e.isIntersecting?start():stop()).observe(hero);
-  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const oW=W;size();if(Math.abs(W-oW)>80){reset()}if(still){for(let i=0;i<900;i++)step(1/60);draw()}},150)});
+  const g=document.getElementById("sgrid");
+  const S=['<circle cx="50" cy="50" r="46"/>','<rect x="6" y="6" width="88" height="88" rx="24"/>','<path d="M50 2l13.5 32.5 35 2-27 22.5 9.5 34L50 74 19 93l9.5-34-27-22.5 35-2z"/>'];
+  const cells=[[0,"--pink"],[2,"--sand"],[1,"--lav"],[1,"--orange"],[0,"--mauve"],[2,"--coral"],[2,"--lav"],[1,"--pink"],[0,"--sand"]];
+  g.innerHTML=cells.map(([k,c],i)=>`<svg viewBox="0 0 100 100"><defs><clipPath id="sg${i}">${S[k]}</clipPath></defs><g clip-path="url(#sg${i})"><g fill="var(${c})">${S[k]}</g><rect class="gl" x="0" y="-40" width="14" height="180" fill="var(--ink)"/></g></svg>`).join("");
+  const els=[...g.children],fx=(el,c)=>{el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)};
+  els.forEach(el=>{el.addEventListener("animationend",e=>{if(e.target===el)el.classList.remove("jingle");else el.classList.remove("glim")});el.addEventListener("pointerenter",()=>fx(el,"jingle"))});
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const tick=()=>{if(!document.hidden){const el=els[Math.random()*9|0];fx(el,Math.random()<.5?"jingle":"glim")}setTimeout(tick,600+Math.random()*900)};tick()}
 }
 </script>
 </body>
