@@ -739,7 +739,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   els.forEach(el=>{el.addEventListener("animationend",e=>{if(e.target===el)el.classList.remove("jingle");else el.classList.remove("glim")});el.addEventListener("pointerenter",()=>fx(el,"jingle"))});
   /* tablet/desktop: size JAI JONES so it fills the space down to the divider (and never collides with the grid) */
   const hero=document.querySelector(".hero"),name=document.getElementById("name"),top=name.parentElement,sub=hero.querySelector(".sub");
-  const fit=()=>{name.style.fontSize="";
+  const fit=()=>{name.style.fontSize="";g.style.width="";
+    /* desktop/tablet: the square grid spans from the top of the name to the bottom of the button; refine a few passes since each affects the other */
+    for(let pass=0;pass<(innerWidth>760?4:1);pass++){fit1();if(innerWidth>760){const lh=sub.getBoundingClientRect().bottom-name.getBoundingClientRect().top;g.style.width=Math.round(lh)+"px"}}};
+  const fit1=()=>{
     name.style.fontSize="100px";name.style.width="max-content";const w=name.offsetWidth,h=name.offsetHeight;name.style.width="";const cs=getComputedStyle(hero),ss=getComputedStyle(sub),gap=parseFloat(getComputedStyle(top.parentElement).columnGap)||0;
     const navh=document.querySelector("nav").offsetHeight,screenH=innerWidth>900?innerHeight-navh:0;
     const availH=screenH?Math.max(screenH-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-sub.offsetHeight-parseFloat(ss.marginTop)-8,h*.8):1e9;
