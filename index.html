@@ -380,7 +380,8 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   #story .ab{height:calc(100svh - var(--navh));min-height:640px}
   /* About -> Let's talk flip: About pins while the photo card flips to mauve and grows to fill the screen */
   #story.flipping{height:calc(2*max(640px,100svh - var(--navh)));position:relative;z-index:2;background:transparent}
-  #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px;background:var(--ink);z-index:2}
+  #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px;background:var(--lav);z-index:2}
+  #story.flipping .ab-main{background:var(--ink);position:relative;z-index:3} /* the whole blush pane slides out with its text */
   #story.flipping .ab.gone{visibility:hidden}
   footer.under{position:relative;z-index:1;margin-top:calc(-1*max(640px,100svh - var(--navh)));height:max(640px,100svh - var(--navh))}
   .ab-main{padding-block:clamp(32px,6svh,104px);gap:clamp(20px,3.5svh,56px)}
