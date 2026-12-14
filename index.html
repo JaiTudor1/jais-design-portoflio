@@ -414,7 +414,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   /* About + footer: exactly one screen on laptops, so type and spacing also scale with screen height */
   #story .ab{height:calc(100svh - var(--navh));min-height:640px}
   /* About -> Let's talk flip: About pins while the photo card flips to mauve and grows to fill the screen */
-  #story.flipping{height:calc(2*max(640px,100svh - var(--navh)));position:relative;z-index:2;background:transparent}
+  #story.flipping{height:calc(3*max(640px,100svh - var(--navh)));position:relative;z-index:2;background:transparent}
   #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px;background:var(--lav);z-index:2}
   #story.flipping .ab-main{background:var(--ink);position:relative;z-index:3} /* the whole blush pane slides out with its text */
   #story.flipping .ab.gone{visibility:hidden}
@@ -830,7 +830,7 @@ addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(spyTick
   const shell=$("#createShell"),panel=$("#create");
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-    const run=()=>innerHeight*1.15; /* pinned scroll distance: slide, then a hold before About */
+    const run=()=>innerHeight*1.8; /* pinned scroll distance: slide, then a hold before About (slowed so nobody misses it) */
     const setH=()=>{shell.style.height=(panel.offsetHeight+run())+"px"};
     let cur=null,raf=0;const flk=[ /* [shape, color, size, x, y, start angle, spin degrees] */
       [0,"--pink",86,"8%","18%",0,0],[2,"--orange",120,"24%","8%",-10,300],[1,"--lav",70,"40%","30%",12,-240],
