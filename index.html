@@ -310,7 +310,10 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .flipcard>b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:inherit;overflow:hidden}
 .flipcard .fr{background:var(--plum) center/cover}
 .flipcard .fr::after{content:"";position:absolute;inset:0;background:var(--mauve);opacity:var(--tint,0)}
-.flipcard .bk{background:var(--mauve);transform:rotateY(180deg)}
+.flipcard .bk{background:var(--mauve);transform:rotateY(180deg);overflow:visible}
+.flipcard .fc-in{position:absolute;left:0;top:0;transform-origin:0 0;overflow:visible}
+.flipcard .fc-in footer{margin:0;overflow:visible;background:none}
+.flipcard .fc-in h2{transform-origin:0 100%;will-change:transform}
 @media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr);min-height:0}.ab-photo{order:-1}.frame{width:min(100%,340px)}}
 @media(max-width:560px){.ab-cols>div:nth-child(3) ul{grid-template-columns:minmax(0,1fr)}.ab-cols>div{padding:22px 0 26px}.ab-cols>div:last-child{padding-bottom:0}.ab-cols>div:nth-child(3){margin-top:0}.ab-cols{grid-template-columns:minmax(0,1fr)}.ab-cols>div+div{border-left:0;padding-left:0;border-top:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent)}}
 
@@ -376,8 +379,10 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   /* About + footer: exactly one screen on laptops, so type and spacing also scale with screen height */
   #story .ab{height:calc(100svh - var(--navh));min-height:640px}
   /* About -> Let's talk flip: About pins while the photo card flips to mauve and grows to fill the screen */
-  #story.flipping{height:calc(2*(100svh - var(--navh)))}
-  #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px}
+  #story.flipping{height:calc(2*max(640px,100svh - var(--navh)));position:relative;z-index:2;background:transparent}
+  #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px;background:var(--ink);z-index:2}
+  #story.flipping .ab.gone{visibility:hidden}
+  footer.under{position:relative;z-index:1;margin-top:calc(-1*max(640px,100svh - var(--navh)));height:max(640px,100svh - var(--navh))}
   .ab-main{padding-block:clamp(32px,6svh,104px);gap:clamp(20px,3.5svh,56px)}
   .ab h2{font-size:clamp(64px,min(10vw,14svh),160px);margin-bottom:clamp(16px,2.5svh,40px)}
   .ab-lede{font-size:clamp(20px,min(2.3vw,3.4svh),34px)}
@@ -596,28 +601,42 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
     fit();addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit);
   }
 }
-/* About -> Let's talk: card flip takeover (desktop, motion allowed) */
+/* About -> Let's talk: card flip takeover (desktop, motion allowed).
+   The back of the card is a live mini copy of the footer; the footer sits under the pinned About,
+   so when the card fills the screen it is pixel-identical and About simply steps aside. */
 {
-  const st=$("#story"),ab=$("#story .ab"),fr=$(".ab-photo .frame"),img=fr&&fr.querySelector("img"),sg=$(".sig");
+  const st=$("#story"),ab=$("#story .ab"),fr=$(".ab-photo .frame"),img=fr&&fr.querySelector("img"),sg=$(".sig"),ft=$("footer#contact");
   const mq=matchMedia("(min-width:861px) and (prefers-reduced-motion: no-preference)");
-  if(st&&ab&&fr&&img){
+  if(st&&ab&&fr&&img&&ft){
     const fc=document.createElement("div");fc.className="flipcard";fc.setAttribute("aria-hidden","true");
-    fc.innerHTML='<b class="fr"></b><b class="bk"></b>';fc.firstChild.style.backgroundImage=`url("${img.src}")`;fc.firstChild.style.filter="grayscale(1)";
+    fc.innerHTML='<b class="fr"></b><b class="bk"><span class="fc-in"></span></b>';
+    fc.firstChild.style.backgroundImage=`url("${img.src}")`;fc.firstChild.style.filter="grayscale(1)";
+    const inn=fc.querySelector(".fc-in"),cp=ft.cloneNode(true);cp.removeAttribute("id");cp.inert=true;
+    cp.querySelectorAll(".rv").forEach(e=>{e.classList.add("in");e.style.transitionDelay="0ms"});
+    cp.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));inn.appendChild(cp);
+    const h=cp.querySelector("h2");
     ab.appendChild(fc);
     let base=null,raf=0;
-    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>Math.max(0,Math.min(1,t)),lerp=(a,b,t)=>a+(b-a)*t;
-    const measure=()=>{fc.style.visibility="hidden";fr.style.visibility="";const a=ab.getBoundingClientRect(),f=fr.getBoundingClientRect();base={x:f.left-a.left,y:f.top-a.top,w:f.width,h:f.height,W:a.width,H:a.height}};
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>Math.max(0,Math.min(1,t)),lerp=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,3);
+    const measure=()=>{fc.style.visibility="hidden";fr.style.visibility="";const a=ab.getBoundingClientRect(),f=fr.getBoundingClientRect();
+      base={x:f.left-a.left,y:f.top-a.top,w:f.width,h:f.height,W:a.width,H:a.height};cp.style.width=base.W+"px";cp.style.height=base.H+"px"};
     const draw=()=>{raf=0;if(!st.classList.contains("flipping"))return;
-      const r=st.getBoundingClientRect(),run=st.offsetHeight-ab.offsetHeight;
-      const nav=parseFloat(getComputedStyle(ab).top)||0,pp=cl((nav-r.top)/(run||1));
+      const r=st.getBoundingClientRect(),run=st.offsetHeight-ab.offsetHeight,nav=parseFloat(getComputedStyle(ab).top)||0,pp=cl((nav-r.top)/(run||1));
+      ab.classList.toggle("gone",pp>=.995);
       if(pp<=0){fc.style.visibility="hidden";fr.style.visibility="";sg&&(sg.style.opacity="");return}
-      fc.style.visibility="visible";fr.style.visibility="hidden";sg&&(sg.style.opacity=String(1-cl(pp/.12)));
-      const rot=ease(cl(pp/.5))*180,g=ease(cl((pp-.3)/.6));
-      fc.style.left=Math.floor(lerp(base.x,-1,g))+"px";fc.style.top=Math.floor(lerp(base.y,-1,g))+"px";fc.style.width=Math.ceil(lerp(base.w,base.W+2,g))+"px";fc.style.height=Math.ceil(lerp(base.h,base.H+2,g))+"px";
-      fc.style.borderRadius=lerp(14,0,g)+"px";fc.style.transform=`rotateY(${rot}deg)`;fc.style.setProperty("--tint",cl(pp/.25).toFixed(3));};
+      fc.style.visibility="visible";fr.style.visibility="hidden";sg&&(sg.style.opacity=String(1-cl(pp/.1)));
+      const rot=ease(cl(pp/.4))*180,g=ease(cl((pp-.15)/.7));
+      const cw=lerp(base.w,base.W,g),ch=lerp(base.h,base.H,g);
+      fc.style.left=lerp(base.x,0,g)+"px";fc.style.top=lerp(base.y,0,g)+"px";fc.style.width=cw+"px";fc.style.height=ch+"px";
+      fc.style.borderRadius=lerp(14,0,g)+"px";fc.style.transform=`rotateY(${rot}deg)`;fc.style.setProperty("--tint",cl(pp/.2).toFixed(3));
+      /* mini footer: fit to card width, centred vertically */
+      const k=cw/base.W;inn.style.transform=`translate(0px,${(ch-base.H*k)/2}px) scale(${k})`;
+      /* headline breaks out of the small card, then settles into its real spot */
+      const b=1-eo(cl((pp-.2)/.65)),hs=1+1.9*b;h.style.transform=`translate(${-22*b}%,${-75*b}%) scale(${hs})`;h.style.opacity=String(cl((pp-.18)/.12));};
     const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-    const set=()=>{const on=mq.matches;st.classList.toggle("flipping",on);if(!on){fc.style.visibility="hidden";fr.style.visibility="";return}measure();draw()};
-    addEventListener("scroll",q,{passive:true});addEventListener("resize",set);mq.addEventListener("change",set);addEventListener("load",set);set();
+    const set=()=>{const on=mq.matches;st.classList.toggle("flipping",on);ft.classList.toggle("under",on);
+      if(!on){fc.style.visibility="hidden";fr.style.visibility="";ab.classList.remove("gone");return}measure();draw()};
+    addEventListener("scroll",q,{passive:true});addEventListener("resize",set);mq.addEventListener("change",set);addEventListener("load",set);document.fonts&&document.fonts.ready.then(set);set();
   }
 }
 /* signature loops: write (~3.9s), hold, fade, rewrite; runs only while on screen */
