@@ -96,6 +96,11 @@ html.preloading .sgrid svg{opacity:0}
 .hero-run.on>.hero{position:sticky;top:var(--navh)}
 .hero-cover{position:absolute;z-index:5;pointer-events:none;background:var(--ink);visibility:hidden;overflow:hidden}
 .hero-cover i{position:absolute;inset:0;background:var(--mauve)}
+.hero-cover h2{position:absolute;left:0;top:0;margin:0;white-space:nowrap;transform-origin:50% 50%;will-change:transform}
+#work .head{justify-content:center;text-align:center} /* centred title: the hero tile grows into it */
+.hero-run.on{position:relative;z-index:2}
+.hero-run.on.gone>.hero{visibility:hidden}
+.hero-run.on+#work{position:relative;z-index:1}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "grid" "sub";row-gap:28px}.sgrid{width:100%;gap:14px}.sub{margin-top:0}} /* mobile: grid stacks under the name, full width */
 .name{font:900 clamp(80px,15vw,290px)/.86 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block}
@@ -900,15 +905,18 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   /* 2. scroll: grid opens into the work */
   const mq=matchMedia("(min-width:901px) and (prefers-reduced-motion: no-preference)");
   const run=document.createElement("div");run.className="hero-run";hero.parentNode.insertBefore(run,hero);run.appendChild(hero);
-  const cover=document.createElement("div");cover.className="hero-cover";cover.setAttribute("aria-hidden","true");cover.innerHTML="<i></i>";hero.appendChild(cover);
+  const cover=document.createElement("div");cover.className="hero-cover";cover.setAttribute("aria-hidden","true");cover.innerHTML="<i></i>";hero.appendChild(cover);const wk=document.getElementById("work"),wh=wk.querySelector(".head h2"),ch=wh.cloneNode(true);ch.removeAttribute("id");ch.classList.remove("rv");cover.appendChild(ch);
   const nameEl=$("#name"),sub=hero.querySelector(".sub"),mid=cells[4];
   let B=null,raf=0;
-  const reset=()=>{[nameEl,sub,g,...cells].forEach(e=>e.style.transform="");mid.style.visibility="";cover.style.visibility="hidden"};
+  const reset=()=>{[nameEl,sub,g,...cells].forEach(e=>e.style.transform="");mid.style.visibility="";cover.style.visibility="hidden";run.classList.remove("gone")};
   const measure=()=>{reset();const h=hero.getBoundingClientRect(),gr=g.getBoundingClientRect();
-    run.style.height=(hero.offsetHeight+innerHeight*.6)+"px";
+    const R=innerHeight*.6;run.style.height=(hero.offsetHeight+R)+"px";wk.style.marginTop=(-hero.offsetHeight)+"px"; /* Work sits under the pinned hero's last screen */
+    const cs=getComputedStyle(wh);ch.style.font=cs.font;ch.style.letterSpacing=cs.letterSpacing;ch.style.textTransform=cs.textTransform;ch.style.color=cs.color;
+    wh.closest(".rv")&&wh.closest(".rv").classList.add("in");
+    const wr=wk.getBoundingClientRect(),hr=wh.getBoundingClientRect();
     const T=Math.min(h.width*.62,h.height*.86);
     B={W:h.width,H:h.height,gx:gr.left-h.left,gy:gr.top-h.top,gw:gr.width,T,nameR:nameEl.getBoundingClientRect().right-h.left,subR:sub.getBoundingClientRect().right-h.left,
-      c:cells.map(c=>{const r=c.getBoundingClientRect();return{x:r.left-gr.left+r.width/2-gr.width/2,y:r.top-gr.top+r.height/2-gr.height/2,w:r.width}})}};
+      hx:hr.left-wr.left+hr.width/2,hy:hr.top-wr.top+hr.height/2,hw:hr.width,hh:hr.height,c:cells.map(c=>{const r=c.getBoundingClientRect();return{x:r.left-gr.left+r.width/2-gr.width/2,y:r.top-gr.top+r.height/2-gr.height/2,w:r.width}})}};
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
     const nav=document.querySelector("nav").offsetHeight,p=cl((nav-run.getBoundingClientRect().top)/(run.offsetHeight-hero.offsetHeight||1));
     if(p<=0){reset();return}
@@ -921,9 +929,14 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     mid.style.visibility="hidden";cover.style.visibility="visible";
     const cw=B.c[4].w*s,x0=B.W/2-cw/2,y0=B.H/2-cw/2;
     cover.style.left=lerp(x0,-1,c)+"px";cover.style.top=lerp(y0,-1,c)+"px";cover.style.width=lerp(cw,B.W+2,c)+"px";cover.style.height=lerp(cw,B.H+2,c)+"px";
-    cover.style.borderRadius=lerp(cw/2,0,c)+"px";cover.firstChild.style.opacity=String(1-cl(c/.45))};
+    cover.style.borderRadius=lerp(cw/2,0,c)+"px";cover.firstChild.style.opacity=String(1-cl(c/.45));
+    /* Selected work title: appears centred in the tile, grows, and lands exactly on the real heading */
+    const L=lerp(x0,-1,c),Tp=lerp(y0,-1,c),Wc=lerp(cw,B.W+2,c),Hc=lerp(cw,B.H+2,c);
+    const cx=lerp(L+Wc/2,B.hx,c)-L,cy=lerp(Tp+Hc/2,B.hy,c)-Tp,k=lerp(.45,1,ease(cl(c)));
+    ch.style.transform=`translate(${cx-B.hw/2}px,${cy-B.hh/2}px) scale(${k})`;ch.style.opacity=String(cl((c-.02)/.12));
+    run.classList.toggle("gone",p>=.995)};
   const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-  const set=()=>{const on=mq.matches;run.classList.toggle("on",on);if(!on){reset();run.style.height="";return}measure();draw()};
+  const set=()=>{const on=mq.matches;run.classList.toggle("on",on);if(!on){reset();run.style.height="";wk.style.marginTop="";return}measure();draw()};
   addEventListener("scroll",q,{passive:true});addEventListener("resize",()=>setTimeout(set,150));mq.addEventListener("change",set);addEventListener("load",set);document.fonts&&document.fonts.ready.then(()=>setTimeout(set,200));set();
 }
 </script>
