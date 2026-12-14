@@ -310,7 +310,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .flipcard>b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:inherit;overflow:hidden}
 .flipcard .fr{background:var(--plum) center/cover;transform:translateZ(var(--t,1.5px));box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
 .flipcard .ly{background:var(--wine);backface-visibility:visible;-webkit-backface-visibility:visible;transform:translateZ(calc(var(--t,1.5px)*var(--k)));overflow:visible!important}
-.flipcard .fr::after{content:"";position:absolute;inset:0;background:var(--mauve);opacity:var(--tint,0)}
+.flipcard .fr i{position:absolute;inset:0;background:center/cover;border-radius:inherit}.flipcard .fr .gr{filter:grayscale(1)}.flipcard .fr .duo{filter:url(#duoF);opacity:var(--tint,0)}
 .flipcard .bk{background:var(--mauve);transform:rotateY(180deg) translateZ(var(--t,1.5px));overflow:hidden;box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
 .flipcard .fc-in{position:absolute;left:0;top:0;transform-origin:0 0;overflow:visible}
 .flipcard .fc-in footer{margin:0;overflow:visible;background:none}
@@ -617,7 +617,8 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   if(st&&ab&&fr&&img&&ft){
     const fc=document.createElement("div");fc.className="flipcard";fc.setAttribute("aria-hidden","true");
     fc.innerHTML=[-.8,-.4,0,.4,.8].map(k=>`<b class="ly" style="--k:${k}"></b>`).join('')+'<b class="fr"></b><b class="bk"><span class="fc-in"></span></b>'; /* stacked wine layers = card thickness, like the AI deck */
-    const ff=fc.querySelector(".fr");ff.style.backgroundImage=`url("${img.src}")`;ff.style.filter="grayscale(1)";
+    const ff=fc.querySelector(".fr");ff.innerHTML='<i class="gr"></i><i class="duo"></i>';ff.querySelectorAll("i").forEach(e=>e.style.backgroundImage=`url("${img.src}")`);
+    if(!$("#duoF"))document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duoF" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".165 .918"/><feFuncG type="table" tableValues=".063 .651"/><feFuncB type="table" tableValues=".161 .788"/></feComponentTransfer></filter></svg>'); /* duotone: plum shadows -> pink highlights, palette only */
     const inn=fc.querySelector(".fc-in"),cp=ft.cloneNode(true);cp.removeAttribute("id");cp.inert=true;
     cp.querySelectorAll(".rv").forEach(e=>{e.classList.add("in");e.style.transitionDelay="0ms"});
     cp.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));inn.appendChild(cp);
