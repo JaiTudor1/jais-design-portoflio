@@ -100,7 +100,7 @@ html.preloading .sgrid svg{opacity:0}
 #work .head{justify-content:center;text-align:center} /* centred title: the hero tile grows into it */
 .hero-run.on{position:relative;z-index:2}
 .hero-run.on.gone>.hero{visibility:hidden}.hero-run.on.gone{pointer-events:none}
-.hero-run.on+#work{position:relative;z-index:1}
+.hero-run.on+#work{position:relative;z-index:1}.hero-run.on+#work.lift{z-index:3;background:transparent}#work.lift .head h2{visibility:hidden} /* late in the tile expansion, Work sits above the hero, clipped to the tile, so the first card rises inside it */
 #work.scrolly .card.rv{opacity:var(--so,1);translate:0 var(--sy,0px);transition:transform .4s cubic-bezier(.2,.9,.3,1.3)} /* cards rise with the scroll, no timed animation */
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "grid" "sub";row-gap:28px}.sgrid{width:100%;gap:14px}.sub{margin-top:0}} /* mobile: grid stacks under the name, full width */
 .name{font:900 clamp(80px,15vw,290px)/.86 var(--display);text-transform:uppercase;margin:0;user-select:none}
@@ -922,16 +922,16 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
     const nav=document.querySelector("nav").offsetHeight,span=run.offsetHeight-hero.offsetHeight||1,pr=(nav-run.getBoundingClientRect().top)/span,p=cl(pr);
     /* cards are tied to scroll: held low until the tile hands off, then each rises as you keep scrolling */
-    const hd=cl((pr-.995)*span/(innerHeight*.28)),vh=innerHeight;
+    const hd=cl((pr-.62)*span/(innerHeight*.28)),vh=innerHeight;
     wk.querySelectorAll(".card").forEach(el=>{const t=el.getBoundingClientRect().top-(parseFloat(el.style.getPropertyValue("--sy"))||0);
       const e=ease(Math.min(hd,cl((vh*1.02-t)/(vh*.32))));el.style.setProperty("--sy",((1-e)*160).toFixed(1)+"px");el.style.setProperty("--so",cl(e*2.5).toFixed(3))});
-    if(p<=0){reset();return}
+    if(p<=0){reset();lift(0);return}
     const a=ease(cl(p/.35)),b=ease(cl(p/.4)),c=ease(cl((p-.3)/.69)); /* tile is full-screen right at the handoff, no blank hold */
     nameEl.style.transform=`translateX(${-a*(B.nameR+60)}px)`;sub.style.transform=`translateX(${-a*(B.subR+60)}px)`;
     const s=lerp(1,B.T/B.gw,b),tx=(B.W/2-(B.gx+B.gw/2))*b,ty=(B.H/2-(B.gy+B.gw/2))*b;
     g.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
     cells.forEach((el,i)=>{if(i===4)return;const d=B.c[i];el.style.transform=c?`translate(${d.x*c*2.2}px,${d.y*c*2.2}px)`:""});
-    if(c<=0){cover.style.visibility="hidden";mid.style.visibility="";return}
+    if(c<=0){cover.style.visibility="hidden";mid.style.visibility="";lift(0);return}
     mid.style.visibility="hidden";cover.style.visibility="visible";
     const cw=B.c[4].w*s,x0=B.W/2-cw/2,y0=B.H/2-cw/2;
     cover.style.left=lerp(x0,-1,c)+"px";cover.style.top=lerp(y0,-1,c)+"px";cover.style.width=lerp(cw,B.W+2,c)+"px";cover.style.height=lerp(cw,B.H+2,c)+"px";
@@ -940,9 +940,12 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     const L=lerp(x0,-1,c),Tp=lerp(y0,-1,c),Wc=lerp(cw,B.W+2,c),Hc=lerp(cw,B.H+2,c);
     const cx=lerp(L+Wc/2,B.hx,c)-L,cy=lerp(Tp+Hc/2,B.hy,c)-Tp,k=lerp(.45,1,ease(cl(c)));
     ch.style.transform=`translate(${cx-B.hw/2}px,${cy-B.hh/2}px) scale(${k})`;ch.style.opacity=String(cl((c-.02)/.12));
-    const done=p>=.995;run.classList.toggle("gone",done);if(done)cover.style.visibility="hidden"}; /* hide the cover too: its own inline visibility would otherwise keep it painted over the cards */
+    const done=p>=.995;lift(!done&&c>.35);run.classList.toggle("gone",done);if(done)cover.style.visibility="hidden"}; /* hide the cover too: its own inline visibility would otherwise keep it painted over the cards */
+  const lift=on=>{wk.classList.toggle("lift",!!on);if(!on){wk.style.clipPath="";return}
+    const a=cover.getBoundingClientRect(),w=wk.getBoundingClientRect(),r=parseFloat(cover.style.borderRadius)||0;
+    wk.style.clipPath=`inset(${a.top-w.top}px ${w.right-a.right}px ${w.bottom-a.bottom}px ${a.left-w.left}px round ${r}px)`};
   const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-  const set=()=>{const on=mq.matches;run.classList.toggle("on",on);wk.classList.toggle("scrolly",on);if(!on){reset();run.style.height="";wk.style.marginTop="";hero.style.minHeight="";return}measure();draw()};
+  const set=()=>{const on=mq.matches;run.classList.toggle("on",on);wk.classList.toggle("scrolly",on);if(!on){reset();lift(0);run.style.height="";wk.style.marginTop="";hero.style.minHeight="";return}measure();draw()};
   addEventListener("scroll",q,{passive:true});addEventListener("resize",()=>setTimeout(set,150));mq.addEventListener("change",set);addEventListener("load",set);document.fonts&&document.fonts.ready.then(()=>setTimeout(set,200));set();
   /* re-measure whenever the grid or Work layout changes size (fonts, images, side panels) */
   let rt=0,lw=0;if(window.ResizeObserver)new ResizeObserver(()=>{const k=g.offsetWidth+"x"+wk.offsetWidth;if(k===lw)return;lw=k;clearTimeout(rt);rt=setTimeout(set,120)}).observe(document.body);
