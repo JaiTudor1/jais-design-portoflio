@@ -440,7 +440,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 
 /* Scroll cue on pinned sections, so nobody misses the cards that change in place */
 .scue{position:absolute;left:50%;bottom:22px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:600 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
-.scue.on{opacity:.8}.create .scue{color:var(--ink)}.hero .scue{color:var(--ink);bottom:28px}.scue.ab-cue{position:static;transform:none;align-self:flex-start;margin-top:-12px}
+.scue.on{opacity:.8}.create .scue{color:var(--ink)}.hero .scue{color:var(--ink);bottom:28px}.ab-main{position:relative}.scue.ab-cue{bottom:22px} /* pinned to the bottom of the About pane, like the other cues */
 .scue svg{width:14px;height:14px;animation:scue 1.6s ease-in-out infinite}
 @keyframes scue{0%,100%{transform:none}50%{transform:translateY(5px)}}
 @media(max-width:900px),(prefers-reduced-motion:reduce){.scue{display:none}}
