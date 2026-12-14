@@ -909,7 +909,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const nameEl=$("#name"),sub=hero.querySelector(".sub"),mid=cells[4];
   let B=null,raf=0;
   const reset=()=>{[nameEl,sub,g,...cells].forEach(e=>e.style.transform="");mid.style.visibility="";cover.style.visibility="hidden";run.classList.remove("gone")};
-  const measure=()=>{reset();const h=hero.getBoundingClientRect(),gr=g.getBoundingClientRect();
+  const measure=()=>{reset();hero.style.minHeight=(innerHeight-document.querySelector("nav").offsetHeight)+"px"; /* exact screen height (svh can differ inside embeds), so the pinned hero always covers the Work section beneath it */
+    const h=hero.getBoundingClientRect(),gr=g.getBoundingClientRect();
     const R=innerHeight*.6;run.style.height=(hero.offsetHeight+R)+"px";wk.style.marginTop=(-hero.offsetHeight)+"px"; /* Work sits under the pinned hero's last screen */
     const cs=getComputedStyle(wh);ch.style.font=cs.font;ch.style.letterSpacing=cs.letterSpacing;ch.style.textTransform=cs.textTransform;ch.style.color=cs.color;
     wh.closest(".rv")&&wh.closest(".rv").classList.add("in");
@@ -936,8 +937,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     ch.style.transform=`translate(${cx-B.hw/2}px,${cy-B.hh/2}px) scale(${k})`;ch.style.opacity=String(cl((c-.02)/.12));
     run.classList.toggle("gone",p>=.995)};
   const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-  const set=()=>{const on=mq.matches;run.classList.toggle("on",on);if(!on){reset();run.style.height="";wk.style.marginTop="";return}measure();draw()};
+  const set=()=>{const on=mq.matches;run.classList.toggle("on",on);if(!on){reset();run.style.height="";wk.style.marginTop="";hero.style.minHeight="";return}measure();draw()};
   addEventListener("scroll",q,{passive:true});addEventListener("resize",()=>setTimeout(set,150));mq.addEventListener("change",set);addEventListener("load",set);document.fonts&&document.fonts.ready.then(()=>setTimeout(set,200));set();
+  /* re-measure whenever the grid or Work layout changes size (fonts, images, side panels) */
+  let rt=0,lw=0;if(window.ResizeObserver)new ResizeObserver(()=>{const k=g.offsetWidth+"x"+wk.offsetWidth;if(k===lw)return;lw=k;clearTimeout(rt);rt=setTimeout(set,120)}).observe(document.body);
 }
 </script>
 </body>
