@@ -962,7 +962,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* Scroll cues: shown while a pinned section still has more to reveal */
 (()=>{const arrow='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  const items=[["#deck",".deck-pin","Keep scrolling"],["#createShell","#create","About me"]].map(([o,i,t])=>{const out=document.querySelector(o),pin=document.querySelector(i);if(!out||!pin)return null;
+  const items=[["#deck",".deck-pin","Playground"],["#createShell","#create","About me"]].map(([o,i,t])=>{const out=document.querySelector(o),pin=document.querySelector(i);if(!out||!pin)return null;
     const c=document.createElement("div");c.className="scue";c.setAttribute("aria-hidden","true");c.innerHTML=t+arrow;pin.appendChild(c);return{out,pin,c}}).filter(Boolean);
   let raf=0;const upd=()=>{raf=0;items.forEach(({out,pin,c})=>{const r=out.getBoundingClientRect(),run=r.height-pin.offsetHeight;
     const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",k>-.02&&k<.85)})};
