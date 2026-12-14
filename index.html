@@ -153,7 +153,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .dcard .front .n{font:600 13px var(--mono,monospace);letter-spacing:.08em;color:var(--pink)}
 .dcard .front h3{font:900 clamp(28px,3vw,44px)/.95 var(--display);text-transform:uppercase;margin:0 0 10px;color:var(--c)}
 .dcard .front p{margin:0;font-size:clamp(14px,1.15vw,16px);line-height:1.45;color:var(--ink)}
-.dcard .front i{position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.18}
+.dcard .front .fs{position:absolute;right:-40px;top:-40px;width:140px;height:140px;opacity:.18;pointer-events:none}
 .dcard .back{background:var(--c);color:var(--plum);backface-visibility:hidden;display:grid;place-items:center;font:900 clamp(80px,9vw,140px)/1 var(--display)}
 @media(max-width:860px){
   .deck-pin{--pinh:clamp(600px,86vh,760px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:8px;padding-top:24px}
@@ -552,7 +552,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
 /* AI deck: 3D cards flip through as the section scrolls (vanilla port of a React 3D card carousel) */
 $("#deckIdx").innerHTML=steps.map((s,i)=>`<li tabindex="0" role="button" aria-label="Show card ${i+1}: ${s.t}"><span>${s.t}</span></li>`).join("");
 const layers=[-1.47,-0.73,0,0.73,1.47];
-$("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c}">${layers.map((z,l)=>l===layers.length-1?`<div class="front" style="transform:translateZ(${z}px)"><i></i><span class="n">0${i+1} / 0${steps.length}</span><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`:l===0?`<div class="back" aria-hidden="true" style="transform:translateZ(${z}px) rotateX(180deg)">0${i+1}</div>`:`<div class="layer" aria-hidden="true" style="transform:translateZ(${z}px)"></div>`).join("")}</div>`).join("");
+$("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c}">${layers.map((z,l)=>l===layers.length-1?`<div class="front" style="transform:translateZ(${z}px)"><svg class="fs" aria-hidden="true" viewBox="0 0 260 260" style="transform:rotate(${[12,-18,0,24,-8][i%5]}deg)">${shapes[[2,1,0,2,1][i%5]].replace('fill="#2a1029"','fill="var(--c)"')}</svg><span class="n">0${i+1} / 0${steps.length}</span><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`:l===0?`<div class="back" aria-hidden="true" style="transform:translateZ(${z}px) rotateX(180deg)">0${i+1}</div>`:`<div class="layer" aria-hidden="true" style="transform:translateZ(${z}px)"></div>`).join("")}</div>`).join("");
 {
   const deck=$("#deck"),stage=$("#deckStage"),anchor=$("#deckAnchor"),cards=[...anchor.children],idx=[...$("#deckIdx").children],n=cards.length;
   const still=matchMedia("(prefers-reduced-motion: reduce)");
