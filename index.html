@@ -983,7 +983,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 /* Copy email: copies the address and confirms in the button (also works in the flip-card clone) */
 document.addEventListener("click",e=>{const a=e.target.closest(".copy-mail");if(!a)return;e.preventDefault();const em=a.dataset.email,t=a.querySelector(".cm-t");
   const done=()=>{t.textContent="Email copied ✓";a.classList.add("copied");const l=document.querySelector(".cm-live");if(l)l.textContent="Email address copied to clipboard";clearTimeout(a._t);a._t=setTimeout(()=>{t.textContent="Copy email";a.classList.remove("copied")},2200)};
-  const fallback=()=>{const x=document.createElement("textarea");x.value=em;x.setAttribute("readonly","");x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();ok?done():(location.href="mailto:"+em)};
+  const fallback=()=>{const x=document.createElement("textarea");x.value=em;x.setAttribute("readonly","");x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();ok?done():(t.textContent=em,a.classList.add("copied"),clearTimeout(a._t),a._t=setTimeout(()=>{t.textContent="Copy email";a.classList.remove("copied")},6000))}; /* clipboard blocked (some embeds/browsers): show the address so it can be read or selected */
   navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(em).then(done,fallback):fallback()});
 </script>
 </body>
