@@ -187,7 +187,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .wm{margin:0;padding-left:4vw;font:900 clamp(110px,19vw,300px)/.8 var(--display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;color:#b19dcd;user-select:none;will-change:transform}
 
 .create>.wrap{width:100%}
-.builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:1100px){.builds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.builds{grid-template-columns:minmax(0,1fr)}}
 /* Morph card: dark full-bleed scene at rest; on hover/focus/tap the scene insets into a carousel and the text settles below it */
@@ -456,10 +456,8 @@ const builds=[
    scenes:[["Hero","linear-gradient(135deg,var(--plum2),var(--lav))"]]},
   {t:"Next build",a:"AI-first project",syn:"Placeholder. Swap in a real AI-first project with its tools, outcome and a few scenes.",btn:"Coming soon",tbd:1,
    stats:[["—","Users"],["—","Tools"],["—","Weeks"],["—","Status",1]],
-   scenes:[["Soon","linear-gradient(135deg,var(--plum2),var(--lav))"]]},
-  {t:"Next build",a:"AI-first project",syn:"Placeholder. Swap in a real AI-first project with its tools, outcome and a few scenes.",btn:"Coming soon",tbd:1,
-   stats:[["—","Users"],["—","Tools"],["—","Weeks"],["—","Status",1]],
    scenes:[["Soon","linear-gradient(135deg,var(--plum2),var(--lav))"]]}
+  /* 3rd card hidden for now (same format as above); set .builds back to 3 columns when it returns */
 ];
 
 const $=s=>document.querySelector(s);
