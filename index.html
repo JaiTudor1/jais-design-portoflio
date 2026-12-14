@@ -839,7 +839,7 @@ addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(spyTick
         const el=document.createElementNS("http://www.w3.org/2000/svg","svg");el.setAttribute("viewBox","0 0 260 260");
         el.style.cssText=`--sz:${z}px;--x:${x};--y:${y};transform:rotate(${r0}deg)`;el.innerHTML=shapes[k].replace('fill="#2a1029"',`fill="var(${c})"`);
         $("#flock").appendChild(el);return{el,r0,spin:spin||(k===0?0:180)}});
-    const goal=()=>{const nh=document.querySelector("nav").offsetHeight,top=shell.getBoundingClientRect().top,start=innerHeight*.55,end=nh-innerHeight*.6;
+    const goal=()=>{const nh=document.querySelector("nav").offsetHeight,top=shell.getBoundingClientRect().top,start=innerHeight*.55,end=nh-innerHeight*1.3; /* slide spans ~1.9 screens so nobody misses it */
       return Math.max(0,Math.min(1,(start-top)/(start-end)))}; /* starts as it rises past mid-screen, done before the pin releases */
     const tick=()=>{const g=goal();cur=cur===null?g:cur+(g-cur)*.18;if(Math.abs(g-cur)<.002)cur=g;
       panel.style.transform=cur>=1?"none":`translate3d(${((1-ease(cur))*100).toFixed(3)}%,0,0)`;
