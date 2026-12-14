@@ -656,7 +656,7 @@ addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(spyTick
     let cur=null,raf=0;const flk=[ /* [shape, color, size, x, y, start angle, spin degrees] */
       [0,"--pink",86,"8%","18%",0,0],[2,"--orange",120,"24%","8%",-10,300],[1,"--lav",70,"40%","30%",12,-240],
       [2,"--mauve",64,"55%","12%",20,-360],[0,"--sand",48,"66%","40%",0,0],[1,"--coral",96,"76%","14%",-18,200],
-      [2,"--wine",54,"90%","38%",8,420],[1,"--pink",44,"16%","52%",30,-300]].map(([k,c,z,x,y,r0,spin])=>{
+      [2,"--wine",54,"90%","38%",8,420],[1,"--sand",44,"16%","52%",30,-300]].map(([k,c,z,x,y,r0,spin])=>{
         const el=document.createElementNS("http://www.w3.org/2000/svg","svg");el.setAttribute("viewBox","0 0 260 260");
         el.style.cssText=`--sz:${z}px;--x:${x};--y:${y};transform:rotate(${r0}deg)`;el.innerHTML=shapes[k].replace('fill="#2a1029"',`fill="var(${c})"`);
         $("#flock").appendChild(el);return{el,r0,spin:spin||(k===0?0:180)}});
