@@ -81,6 +81,13 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "grid" "sub";row-gap:28px}.sgrid{width:100%;gap:14px}.sub{margin-top:0}} /* mobile: grid stacks under the name, full width */
 .name{font:900 clamp(80px,15vw,290px)/.86 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block}
+/* Hero load-in: same rise + fade as LET'S TALK, staggered */
+@keyframes heroIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.name .w,.statement,.ctas{animation:heroIn .9s cubic-bezier(.2,.8,.2,1) both}
+.name .w:nth-child(2){animation-delay:.12s}
+.statement{animation-delay:.3s}
+.ctas{animation-delay:.45s}
+@media(prefers-reduced-motion:reduce){.name .w,.statement,.ctas{animation:none}}
 .sub{grid-area:sub;align-self:start;margin-top:clamp(16px,2vw,28px)} /* statement sits right under the name, no divider */
 .statement{font:500 clamp(28px,3.3vw,58px)/1.05 var(--sans);letter-spacing:-.035em;margin:0;max-width:22ch}
 .statement em{font-style:normal;color:var(--pink)}
