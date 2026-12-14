@@ -63,9 +63,14 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 /* ---------- Hero: one loud thing (name), one voice line, quiet details ---------- */
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,96px)}
 .hero .wrap{max-width:none}
-.top{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,4vw,64px)}
+/* hero hierarchy: huge name, big statement tucked under it, shape grid centered on the right */
+.hero{overflow-x:clip} /* a jingling edge shape must never cause sideways scroll */
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name grid" "sub grid";column-gap:clamp(24px,5vw,96px);align-content:center}
+.top{display:contents}
+.name{grid-area:name;align-self:end}
+.sgrid{grid-area:grid;align-self:center}
 /* 3x3 shape grid: palette shapes that randomly jingle or glimmer */
-.sgrid{flex:none;width:clamp(132px,30vw,440px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.sgrid{width:clamp(200px,28vw,500px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
 .sgrid svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 50%}
 .sgrid svg.jingle{animation:jingle .7s cubic-bezier(.3,.7,.4,1)}
 @keyframes jingle{0%{transform:rotate(0) scale(1)}15%{transform:rotate(-14deg) scale(1.08)}35%{transform:rotate(11deg) scale(1.05)}55%{transform:rotate(-7deg)}75%{transform:rotate(3deg)}100%{transform:rotate(0) scale(1)}}
@@ -73,11 +78,11 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .sgrid svg.glim .gl{animation:glim .9s ease-in-out}
 @keyframes glim{from{transform:translateX(-90px) rotate(22deg)}to{transform:translateX(150px) rotate(22deg)}}
 @media(prefers-reduced-motion:reduce){.sgrid svg{animation:none!important}.sgrid .gl{display:none}}
-@media(max-width:760px){.top{flex-direction:column;align-items:flex-start;gap:28px}.sgrid{width:100%;gap:14px}} /* mobile: grid stacks under the name, full width */
-.name{font:900 clamp(80px,15vw,290px)/.9 var(--display);text-transform:uppercase;margin:0;user-select:none}
+@media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "grid" "sub";row-gap:28px}.sgrid{width:100%;gap:14px}.sub{margin-top:0}} /* mobile: grid stacks under the name, full width */
+.name{font:900 clamp(80px,15vw,290px)/.86 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block}
-.sub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid var(--wine);align-items:start}
-.statement{font:500 clamp(24px,2.6vw,38px)/1.15 var(--sans);letter-spacing:-.02em;margin:0;max-width:24ch}
+.sub{grid-area:sub;margin-top:clamp(16px,2vw,28px)} /* statement sits right under the name, no divider */
+.statement{font:500 clamp(28px,3.3vw,58px)/1.05 var(--sans);letter-spacing:-.035em;margin:0;max-width:22ch}
 .statement em{font-style:normal;color:var(--pink)}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--dim)}
 footer .avail{color:var(--plum);font:600 15px var(--sans)}
@@ -85,7 +90,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .avail i{width:8px;height:8px;border-radius:50%;background:#7be3a5;box-shadow:0 0 0 0 #7be3a5;animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
 .lede{color:var(--dim);font-size:16px;margin:0;max-width:46ch}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,44px)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .25s,background .25s}
 .btn.primary{background:var(--pink);color:var(--plum)}
 .btn.ghost{border:1.5px solid var(--pink)}
@@ -352,7 +357,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 @media(min-width:901px){
   .hero,#work,.ai,#story .ab,footer{min-height:calc(100svh - var(--navh))}
   .hero{display:flex;flex-direction:column}
-  .hero>.wrap{flex:1;width:100%;display:flex;flex-direction:column;justify-content:space-between} /* name up top, statement + CTAs anchored to the bottom */
+  .hero>.wrap{flex:1;width:100%}
   #work,footer{display:flex;flex-direction:column;justify-content:center}
   #work>*,footer>*{width:100%}
   .deck-pin{--pinh:max(600px,calc(100svh - var(--navh)))} /* lavender band fills the whole screen while pinned */
@@ -733,6 +738,15 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   g.innerHTML=cells.map(([k,c],i)=>`<svg viewBox="0 0 100 100"><defs><clipPath id="sg${i}">${S[k]}</clipPath></defs><g clip-path="url(#sg${i})"><g fill="var(${c})">${S[k]}</g><rect class="gl" x="0" y="-40" width="14" height="180" fill="var(--ink)"/></g></svg>`).join("");
   const els=[...g.children],fx=(el,c)=>{el.classList.remove(c);void el.getBoundingClientRect();el.classList.add(c)};
   els.forEach(el=>{el.addEventListener("animationend",e=>{if(e.target===el)el.classList.remove("jingle");else el.classList.remove("glim")});el.addEventListener("pointerenter",()=>fx(el,"jingle"))});
+  /* tablet/desktop: size JAI JONES so it fills the space down to the divider (and never collides with the grid) */
+  const hero=document.querySelector(".hero"),name=document.getElementById("name"),top=name.parentElement,sub=hero.querySelector(".sub");
+  const fit=()=>{name.style.fontSize="";
+    name.style.fontSize="100px";name.style.width="max-content";const w=name.offsetWidth,h=name.offsetHeight;name.style.width="";const cs=getComputedStyle(hero),ss=getComputedStyle(sub),gap=parseFloat(getComputedStyle(top.parentElement).columnGap)||0;
+    const navh=document.querySelector("nav").offsetHeight,screenH=innerWidth>900?innerHeight-navh:0;
+    const availH=screenH?Math.max(screenH-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-sub.offsetHeight-parseFloat(ss.marginTop)-8,h*.8):1e9;
+    const colW=top.parentElement.clientWidth-(innerWidth>760?g.offsetWidth+gap:0)-2;
+    name.style.fontSize=Math.floor(Math.min(97*colW/w,100*availH/h))+"px"};
+  fit();document.fonts&&document.fonts.ready.then(fit);let ft;addEventListener("resize",()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const tick=()=>{if(!document.hidden){const el=els[Math.random()*9|0];fx(el,Math.random()<.5?"jingle":"glim")}setTimeout(tick,600+Math.random()*900)};tick()}
 }
 </script>
