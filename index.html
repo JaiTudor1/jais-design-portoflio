@@ -70,7 +70,7 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .name{grid-area:name;align-self:end}
 .sgrid{grid-area:grid;align-self:center}
 /* 3x3 shape grid: palette shapes that randomly jingle or glimmer */
-.sgrid{width:clamp(200px,28vw,500px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.sgrid{width:clamp(240px,min(38vw,72svh),680px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
 .sgrid svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 50%}
 .sgrid svg.jingle{animation:jingle .7s cubic-bezier(.3,.7,.4,1)}
 @keyframes jingle{0%{transform:rotate(0) scale(1)}15%{transform:rotate(-14deg) scale(1.08)}35%{transform:rotate(11deg) scale(1.05)}55%{transform:rotate(-7deg)}75%{transform:rotate(3deg)}100%{transform:rotate(0) scale(1)}}
@@ -81,7 +81,7 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "grid" "sub";row-gap:28px}.sgrid{width:100%;gap:14px}.sub{margin-top:0}} /* mobile: grid stacks under the name, full width */
 .name{font:900 clamp(80px,15vw,290px)/.86 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block}
-.sub{grid-area:sub;margin-top:clamp(16px,2vw,28px)} /* statement sits right under the name, no divider */
+.sub{grid-area:sub;align-self:start;margin-top:clamp(16px,2vw,28px)} /* statement sits right under the name, no divider */
 .statement{font:500 clamp(28px,3.3vw,58px)/1.05 var(--sans);letter-spacing:-.035em;margin:0;max-width:22ch}
 .statement em{font-style:normal;color:var(--pink)}
 .avail{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--dim)}
@@ -391,7 +391,6 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
         <p class="statement">AI-fluent senior product designer who refuses to design <em>like a robot.</em></p>
         <div class="ctas">
           <a class="btn primary" href="#work">See the work ↓</a>
-          <a class="btn ghost" href="#contact">Say hi</a>
         </div>
       </div>
     </div>
