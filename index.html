@@ -325,7 +325,7 @@ footer .wrap{max-width:none;padding:0 clamp(24px,5vw,80px)} /* same left edge as
 @media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}.fart{max-width:420px;order:-1}}
 .flabel{font:700 14px var(--sans);letter-spacing:.02em;margin:0 0 clamp(20px,3vw,36px)}
 footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:0}
-.fopen{font:500 clamp(24px,2.6vw,38px)/1.15 var(--sans);letter-spacing:-.02em;margin:clamp(40px,6vw,80px) 0 28px}
+.fopen{font:500 clamp(22px,2.3vw,34px)/1.2 var(--sans);letter-spacing:-.02em;margin:clamp(20px,2.5vw,32px) 0 28px} /* same size as the About lede, tucked under the headline */
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px}
 .pill{display:inline-flex;align-items:center;gap:18px;min-height:64px;padding:0 30px;border-radius:99px;background:var(--plum);color:var(--ink);font:600 20px var(--sans);text-decoration:none;transition:transform .25s}
 .pill i{width:10px;height:10px;border-radius:50%;background:var(--pink);transition:transform .3s}
@@ -398,12 +398,12 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   .frame{max-width:min(460px,calc((100svh - var(--navh) - 2*clamp(24px,3vw,40px) - 24px)*7/9))} /* photo frame never taller than the screen */
   footer{min-height:0;height:calc(100svh - var(--navh));padding-top:clamp(28px,5svh,80px);padding-bottom:clamp(16px,2.5svh,28px);display:flex;flex-direction:column}
   footer>.wrap{flex:1;display:flex;flex-direction:column}
-  footer .fgrid{flex:1;align-content:center}
+  footer .fgrid{flex:0 0 auto;margin-top:auto;align-items:end} /* headline sits on the grid floor, right above the line */
   footer .fine{margin-top:auto}
   footer .contact{margin-bottom:clamp(20px,3.5svh,48px)}
   footer h2{font-size:clamp(88px,min(17vw,24svh),250px)}
   .fart svg{max-height:40svh}
-  .fopen{margin:clamp(20px,4svh,80px) 0 clamp(14px,2.5svh,28px)}
+  .fopen{font-size:clamp(20px,min(2.3vw,3.4svh),34px);margin:clamp(14px,2.5svh,32px) 0 clamp(14px,2.5svh,28px)}
   .fine{margin-top:clamp(20px,3svh,64px);padding-top:clamp(12px,2svh,24px)}
 }
 </style>
