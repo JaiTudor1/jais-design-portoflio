@@ -130,7 +130,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- Work ---------- */
 #work{background:var(--ink);color:var(--plum)} /* flat blush, no texture */
-#work{position:relative}#work::before{content:"";position:absolute;inset:0;background:var(--lav);opacity:var(--wash,0);pointer-events:none}#work>*{position:relative} /* blush washes into lavender as Work ends, so Process grows out of it */
+#work{position:relative}#work>.arc{position:absolute;left:0;right:0;bottom:-1px;height:var(--arc,0px);background:var(--lav);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none} /* Process rises in as a soft lavender dome that flattens as it reaches the top */
 #work h2{color:var(--plum)}
 #work .note{color:var(--wine);opacity:1}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
@@ -970,10 +970,11 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",w?(w()&&k>-.02&&k<1.02):(k>-.02&&k<.85))})};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);const di=document.getElementById("deckIdx");if(di)new MutationObserver(upd).observe(di,{subtree:true,attributes:true,attributeFilter:["class"]});upd()})();
 
-/* Work -> Process: the blush page washes into lavender as the last card leaves */
+/* Work -> Process: the lavender band rises with a soft curve that flattens as it reaches the top */
 (()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const wk=document.getElementById("work");if(!wk)return;
-  const e=t=>t*t*(3-2*t);let raf=0;const upd=()=>{raf=0;const b=wk.getBoundingClientRect().bottom,h=innerHeight;
-    wk.style.setProperty("--wash",e(Math.max(0,Math.min(1,(h*1.45-b)/(h*.75)))).toFixed(3))};
+  const arc=document.createElement("i");arc.className="arc";arc.setAttribute("aria-hidden","true");wk.appendChild(arc);
+  const e=t=>t*t*(3-2*t);let raf=0;const upd=()=>{raf=0;const b=wk.getBoundingClientRect().bottom,h=innerHeight,nav=document.querySelector("nav").offsetHeight;
+    const t=Math.max(0,Math.min(1,(b-nav)/(h-nav)));wk.style.setProperty("--arc",(Math.min(180,h*.2)*e(t)).toFixed(1)+"px")};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
 </script>
 </body>
