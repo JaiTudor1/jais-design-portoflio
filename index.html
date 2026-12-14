@@ -922,9 +922,9 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
     const nav=document.querySelector("nav").offsetHeight,span=run.offsetHeight-hero.offsetHeight||1,pr=(nav-run.getBoundingClientRect().top)/span,p=cl(pr);
     /* cards are tied to scroll: held low until the tile hands off, then each rises as you keep scrolling */
-    const hd=cl((pr-.995)*span/(innerHeight*.45)),vh=innerHeight;
+    const hd=cl((pr-.995)*span/(innerHeight*.28)),vh=innerHeight;
     wk.querySelectorAll(".card").forEach(el=>{const t=el.getBoundingClientRect().top-(parseFloat(el.style.getPropertyValue("--sy"))||0);
-      const e=ease(Math.min(hd,cl((vh*1.02-t)/(vh*.5))));el.style.setProperty("--sy",((1-e)*160).toFixed(1)+"px");el.style.setProperty("--so",e.toFixed(3))});
+      const e=ease(Math.min(hd,cl((vh*1.02-t)/(vh*.32))));el.style.setProperty("--sy",((1-e)*160).toFixed(1)+"px");el.style.setProperty("--so",cl(e*2.5).toFixed(3))});
     if(p<=0){reset();return}
     const a=ease(cl(p/.35)),b=ease(cl(p/.4)),c=ease(cl((p-.3)/.69)); /* tile is full-screen right at the handoff, no blank hold */
     nameEl.style.transform=`translateX(${-a*(B.nameR+60)}px)`;sub.style.transform=`translateX(${-a*(B.subR+60)}px)`;
