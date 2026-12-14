@@ -443,7 +443,8 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 
 /* Scroll cue on pinned sections, so nobody misses the cards that change in place */
 .scue{position:absolute;left:50%;bottom:22px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:600 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
-.scue.on{opacity:.8}.create .scue{color:var(--ink)}.hero .scue{color:var(--ink);bottom:28px}.ab-main{position:relative}.scue.ab-cue{bottom:22px} /* pinned to the bottom of the About pane, like the other cues */
+.scue.on{opacity:.8}.create .scue{color:var(--ink)}.hero .scue{color:var(--ink);bottom:28px}
+nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:var(--plum);border-radius:99px;padding:.42em 1em .38em;line-height:1;transition:transform .25s,background .25s}nav .cell.cta:hover .rb{transform:translateY(-2px);background:var(--ink)}nav .cell.cta:hover{color:inherit} /* Résumé reads as a button: it opens a file, it is not a section */.ab-main{position:relative}.scue.ab-cue{bottom:22px} /* pinned to the bottom of the About pane, like the other cues */
 .scue svg{width:14px;height:14px;animation:scue 1.6s ease-in-out infinite}
 @keyframes scue{0%,100%{transform:none}50%{transform:translateY(5px)}}
 @media(max-width:900px),(prefers-reduced-motion:reduce){.scue{display:none}}
@@ -460,7 +461,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
       <a class="cell" href="#create">Playground</a>
       <a class="cell" href="#story">About</a>
       <a class="cell" href="#contact">Connect</a>
-      <a class="cell" href="#">Résumé <span aria-hidden="true">↗</span></a>
+      <a class="cell cta" href="#"><span class="rb">Résumé <span aria-hidden="true">↗</span></span></a>
     </div>
   </div>
 </nav>
