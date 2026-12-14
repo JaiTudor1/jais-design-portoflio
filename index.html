@@ -362,7 +362,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 .fart g{animation:bob 6s ease-in-out infinite}.fart g:nth-of-type(2){animation-delay:-2s}.fart g:nth-of-type(3){animation-delay:-4s}.fart g:nth-of-type(4){animation-delay:-1s;animation-duration:5s}.fart g:nth-of-type(5){animation-delay:-3s;animation-duration:7s}
 /* palette fills + a plum offset "card edge" shadow, like the rest of the site */
 .fart .sh{fill:var(--plum);stroke:var(--plum);stroke-width:2.5;stroke-linejoin:round;transform:translate(6px,6px)}
-.fart .f-pink{fill:var(--pink)}.fart .f-lav{fill:var(--lav)}.fart .f-sand{fill:var(--sand)}.fart .f-coral{fill:var(--coral)}
+.fart .f-orange{fill:var(--orange)}.fart .f-lav{fill:var(--lav)}.fart .f-sand{fill:var(--sand)}.fart .f-coral{fill:var(--coral)}
 .fart .dot{fill:var(--plum);animation:typing 1.4s ease-in-out infinite}.fart .dot:nth-of-type(2){animation-delay:.2s}.fart .dot:nth-of-type(3){animation-delay:.4s}
 @keyframes typing{0%,60%,100%{transform:none}30%{transform:translateY(-7px)}} /* bounce, not fade: keeps the dots pure plum */
 @media(prefers-reduced-motion:reduce){.fart g,.fart .dot{animation:none}}
@@ -534,7 +534,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
         <svg viewBox="0 0 560 440">
           <path class="d" d="M40 360 L280 430 L540 330 L300 270 Z"/>
           <path class="d" d="M150 300v80M280 330v100M410 300v70"/>
-          <g><path class="sh" d="M60 70h220a30 30 0 0 1 30 30v90a30 30 0 0 1-30 30H150l-50 40 10-40H60a30 30 0 0 1-30-30v-90a30 30 0 0 1 30-30z"/><path class="b f-pink" d="M60 70h220a30 30 0 0 1 30 30v90a30 30 0 0 1-30 30H150l-50 40 10-40H60a30 30 0 0 1-30-30v-90a30 30 0 0 1 30-30z"/><path class="b" d="M80 125h170M80 160h120"/></g>
+          <g><path class="sh" d="M60 70h220a30 30 0 0 1 30 30v90a30 30 0 0 1-30 30H150l-50 40 10-40H60a30 30 0 0 1-30-30v-90a30 30 0 0 1 30-30z"/><path class="b f-orange" d="M60 70h220a30 30 0 0 1 30 30v90a30 30 0 0 1-30 30H150l-50 40 10-40H60a30 30 0 0 1-30-30v-90a30 30 0 0 1 30-30z"/><path class="b" d="M80 125h170M80 160h120"/></g>
           <g><path class="sh" d="M300 150h180a30 30 0 0 1 30 30v80a30 30 0 0 1-30 30h-30l10 40-50-40H300a30 30 0 0 1-30-30v-80a30 30 0 0 1 30-30z"/><path class="b f-lav" d="M300 150h180a30 30 0 0 1 30 30v80a30 30 0 0 1-30 30h-30l10 40-50-40H300a30 30 0 0 1-30-30v-80a30 30 0 0 1 30-30z"/><circle class="dot" cx="340" cy="220" r="9"/><circle class="dot" cx="380" cy="220" r="9"/><circle class="dot" cx="420" cy="220" r="9"/></g>
           <g><path class="sh" d="M470 40l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/><path class="b f-sand" d="M470 40l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/></g>
           <g class="fs1"><circle class="sh" cx="520" cy="150" r="16"/><circle class="b f-coral" cx="520" cy="150" r="16"/></g>
@@ -650,7 +650,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
     const fc=document.createElement("div");fc.className="flipcard";fc.setAttribute("aria-hidden","true");
     fc.innerHTML=[-.8,-.4,0,.4,.8].map(k=>`<b class="ly" style="--k:${k}"></b>`).join('')+'<b class="fr"></b><b class="bk"><span class="fc-in"></span></b>'; /* stacked wine layers = card thickness, like the AI deck */
     const ff=fc.querySelector(".fr");ff.innerHTML='<i class="gr"></i><i class="duo"></i>';ff.querySelectorAll("i").forEach(e=>e.style.backgroundImage=`url("${img.src}")`);
-    if(!$("#duoF"))document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duoF" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".165 .941"/><feFuncG type="table" tableValues=".063 .478"/><feFuncB type="table" tableValues=".161 .227"/></feComponentTransfer></filter></svg>'); /* duotone: plum shadows -> orange highlights, palette only */
+    if(!$("#duoF"))document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="duoF" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".165 .918"/><feFuncG type="table" tableValues=".063 .651"/><feFuncB type="table" tableValues=".161 .788"/></feComponentTransfer></filter></svg>'); /* duotone: plum shadows -> pink highlights, palette only */
     const inn=fc.querySelector(".fc-in"),cp=ft.cloneNode(true);cp.removeAttribute("id");cp.inert=true;
     cp.querySelectorAll(".rv").forEach(e=>{e.classList.add("in");e.style.transitionDelay="0ms"});
     cp.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));inn.appendChild(cp);
