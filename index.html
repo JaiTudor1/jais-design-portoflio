@@ -905,14 +905,14 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   let B=null,raf=0;
   const reset=()=>{[nameEl,sub,g,...cells].forEach(e=>e.style.transform="");mid.style.visibility="";cover.style.visibility="hidden"};
   const measure=()=>{reset();const h=hero.getBoundingClientRect(),gr=g.getBoundingClientRect();
-    run.style.height=(hero.offsetHeight+innerHeight*1.2)+"px";
+    run.style.height=(hero.offsetHeight+innerHeight*.6)+"px";
     const T=Math.min(h.width*.62,h.height*.86);
     B={W:h.width,H:h.height,gx:gr.left-h.left,gy:gr.top-h.top,gw:gr.width,T,nameR:nameEl.getBoundingClientRect().right-h.left,subR:sub.getBoundingClientRect().right-h.left,
       c:cells.map(c=>{const r=c.getBoundingClientRect();return{x:r.left-gr.left+r.width/2-gr.width/2,y:r.top-gr.top+r.height/2-gr.height/2,w:r.width}})}};
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
     const nav=document.querySelector("nav").offsetHeight,p=cl((nav-run.getBoundingClientRect().top)/(run.offsetHeight-hero.offsetHeight||1));
     if(p<=0){reset();return}
-    const a=ease(cl(p/.4)),b=ease(cl((p-.04)/.46)),c=ease(cl((p-.5)/.45));
+    const a=ease(cl(p/.35)),b=ease(cl(p/.4)),c=ease(cl((p-.3)/.62));
     nameEl.style.transform=`translateX(${-a*(B.nameR+60)}px)`;sub.style.transform=`translateX(${-a*(B.subR+60)}px)`;
     const s=lerp(1,B.T/B.gw,b),tx=(B.W/2-(B.gx+B.gw/2))*b,ty=(B.H/2-(B.gy+B.gw/2))*b;
     g.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
