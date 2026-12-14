@@ -436,6 +436,13 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   .fopen{font-size:clamp(20px,min(2.3vw,3.4svh),34px);margin:clamp(14px,2.5svh,32px) 0 clamp(14px,2.5svh,28px)}
   .fine{margin-top:clamp(20px,3svh,64px);padding-top:clamp(12px,2svh,24px)}
 }
+
+/* Scroll cue on pinned sections, so nobody misses the cards that change in place */
+.scue{position:absolute;left:50%;bottom:22px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:600 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.scue.on{opacity:.8}.create .scue{color:var(--ink)}
+.scue svg{width:14px;height:14px;animation:scue 1.6s ease-in-out infinite}
+@keyframes scue{0%,100%{transform:none}50%{transform:translateY(5px)}}
+@media(max-width:900px),(prefers-reduced-motion:reduce){.scue{display:none}}
 </style>
 </head>
 <body>
@@ -586,7 +593,7 @@ const shapes=['<circle cx="130" cy="130" r="120" fill="#2a1029"/>','<rect x="20"
 
 $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="background:${w.bg}">
   <div><span class="yr">${w.yr}</span><h3>${w.t}</h3></div>
-  <div><p>${w.d}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+  <div><p>${w.d}</p>
     <div class="impact"><span class="lbl">Impact</span>${(w.impact.length?w.impact:[{n:"__%",l:"headline metric"},{n:"__",l:"second result"}]).map(m=>`<div class="${w.impact.length?"":"todo"}"><b>${m.n}</b><span>${m.l}</span></div>`).join("")}</div></div>
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg><figure class="dev" aria-hidden="true"><div class="scr${w.img?" img":""}"${w.img?` style="background-image:url(${w.img})"`:""}>Screenshot</div>${w.phone?`<div class="ph"><div class="scr${w.phoneImg?" img":""}"${w.phoneImg?` style="background-image:url(${w.phoneImg})"`:""}>Mobile</div></div>`:""}</figure></a>`).join("");
 /* Etch-a-sketch: in the AI band and About photo panel the cursor draws a plum line (cursor width) that holds, then fades */
@@ -729,7 +736,7 @@ $("#deckAnchor").innerHTML=steps.map((s,i)=>`<div class="dcard" style="--c:${s.c
     prog+=(target()-prog)*.12;mx+=(tx-mx)*.08;my+=(ty-my)*.08;
     const h=stage.clientHeight,gap=36,peek=-55,D=1350;
     cards.forEach((c,i)=>{let o=i-prog;while(o>n/2)o-=n;while(o<-n/2)o+=n; /* wrap so a card always sits above and below */
-      const a=Math.abs(o),sg=Math.sign(o);let y,z,rot;
+      const a=Math.abs(o),sg=-Math.sign(o);let y,z,rot; /* next card waits below and rises, matching the 01-05 list order */
       if(a>1.45){c.style.visibility="hidden";return}c.style.visibility="visible";
       if(a<=1){const e=ss(a);y=-sg*e*(ch+gap);z=400+e*(220-400);rot=e*132}
       else if(a<=2){const e=ss(a-1),yS=ch+gap,yE=(h/2-peek)/(D/(D+460))-ch/2;y=-sg*(yS+e*(yE-yS));z=220+e*(-60-220);rot=132+e*(175-132)}
@@ -920,7 +927,9 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     B={W:h.width,H:h.height,gx:gr.left-h.left,gy:gr.top-h.top,gw:gr.width,T,nameR:nameEl.getBoundingClientRect().right-h.left,subR:sub.getBoundingClientRect().right-h.left,
       hx:hr.left-wr.left+hr.width/2,hy:hr.top-wr.top+hr.height/2,hw:hr.width,hh:hr.height,c:cells.map(c=>{const r=c.getBoundingClientRect();return{x:r.left-gr.left+r.width/2-gr.width/2,y:r.top-gr.top+r.height/2-gr.height/2,w:r.width}})}};
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
-    const nav=document.querySelector("nav").offsetHeight,span=run.offsetHeight-hero.offsetHeight||1,pr=(nav-run.getBoundingClientRect().top)/span,p=cl(pr);
+    const nav=document.querySelector("nav").offsetHeight,span=run.offsetHeight-hero.offsetHeight||1,tr=(nav-run.getBoundingClientRect().top)/span;
+    /* the animation eases toward the scroll position, so a fast flick still plays the whole opening */
+    sp=(sp===null||Math.abs(tr-sp)>3)?tr:sp+(tr-sp)*.16;if(Math.abs(tr-sp)<.0015)sp=tr;else q();const pr=sp,p=cl(pr);
     /* cards are tied to scroll: held low until the tile hands off, then each rises as you keep scrolling */
     const hd=cl((pr-.62)*span/(innerHeight*.28)),vh=innerHeight;
     wk.querySelectorAll(".card").forEach(el=>{const t=el.getBoundingClientRect().top-(parseFloat(el.style.getPropertyValue("--sy"))||0);
@@ -944,12 +953,20 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const lift=on=>{wk.classList.toggle("lift",!!on);if(!on){wk.style.clipPath="";return}
     const a=cover.getBoundingClientRect(),w=wk.getBoundingClientRect(),r=parseFloat(cover.style.borderRadius)||0;
     wk.style.clipPath=`inset(${a.top-w.top}px ${w.right-a.right}px ${w.bottom-a.bottom}px ${a.left-w.left}px round ${r}px)`};
-  const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};let sp=null;
   const set=()=>{const on=mq.matches;run.classList.toggle("on",on);wk.classList.toggle("scrolly",on);if(!on){reset();lift(0);run.style.height="";wk.style.marginTop="";hero.style.minHeight="";return}measure();draw()};
   addEventListener("scroll",q,{passive:true});addEventListener("resize",()=>setTimeout(set,150));mq.addEventListener("change",set);addEventListener("load",set);document.fonts&&document.fonts.ready.then(()=>setTimeout(set,200));set();
   /* re-measure whenever the grid or Work layout changes size (fonts, images, side panels) */
   let rt=0,lw=0;if(window.ResizeObserver)new ResizeObserver(()=>{const k=g.offsetWidth+"x"+wk.offsetWidth;if(k===lw)return;lw=k;clearTimeout(rt);rt=setTimeout(set,120)}).observe(document.body);
 }
+
+/* Scroll cues: shown while a pinned section still has more to reveal */
+(()=>{const arrow='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  const items=[["#deck",".deck-pin","Keep scrolling"],["#createShell","#create","Keep scrolling"]].map(([o,i,t])=>{const out=document.querySelector(o),pin=document.querySelector(i);if(!out||!pin)return null;
+    const c=document.createElement("div");c.className="scue";c.setAttribute("aria-hidden","true");c.innerHTML=t+arrow;pin.appendChild(c);return{out,pin,c}}).filter(Boolean);
+  let raf=0;const upd=()=>{raf=0;items.forEach(({out,pin,c})=>{const r=out.getBoundingClientRect(),run=r.height-pin.offsetHeight;
+    const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",k>-.02&&k<.85)})};
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
 </script>
 </body>
 </html>
