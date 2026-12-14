@@ -922,11 +922,11 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const run=document.createElement("div");run.className="hero-run";hero.parentNode.insertBefore(run,hero);run.appendChild(hero);
   const cover=document.createElement("div");cover.className="hero-cover";cover.setAttribute("aria-hidden","true");cover.innerHTML="<i></i>";hero.appendChild(cover);const wk=document.getElementById("work"),wh=wk.querySelector(".head h2"),ch=wh.cloneNode(true);ch.removeAttribute("id");ch.classList.remove("rv");cover.appendChild(ch);
   const nameEl=$("#name"),sub=hero.querySelector(".sub"),mid=cells[4];
-  let B=null,raf=0;
+  let B=null,raf=0,HD=0;
   const reset=()=>{[nameEl,sub,g,...cells].forEach(e=>e.style.transform="");mid.style.visibility="";cover.style.visibility="hidden";run.classList.remove("gone")};
   const measure=()=>{reset();hero.style.minHeight=(innerHeight-document.querySelector("nav").offsetHeight)+"px"; /* exact screen height (svh can differ inside embeds), so the pinned hero always covers the Work section beneath it */
     const h=hero.getBoundingClientRect(),gr=g.getBoundingClientRect();
-    const R=innerHeight*.95;run.style.height=(hero.offsetHeight+R)+"px";wk.style.marginTop=(-hero.offsetHeight)+"px"; /* Work sits under the pinned hero's last screen */
+    const R=innerHeight*.95;HD=innerHeight*.45;run.style.height=(hero.offsetHeight+R+HD)+"px"; /* HD: the hero rests pinned before the handoff starts */wk.style.marginTop=(-hero.offsetHeight)+"px"; /* Work sits under the pinned hero's last screen */
     const cs=getComputedStyle(wh);ch.style.font=cs.font;ch.style.letterSpacing=cs.letterSpacing;ch.style.textTransform=cs.textTransform;ch.style.color=cs.color;
     wh.closest(".rv")&&wh.closest(".rv").classList.add("in");
     const wr=wk.getBoundingClientRect(),hr=wh.getBoundingClientRect();
@@ -934,7 +934,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     B={W:h.width,H:h.height,gx:gr.left-h.left,gy:gr.top-h.top,gw:gr.width,T,nameR:nameEl.getBoundingClientRect().right-h.left,subR:sub.getBoundingClientRect().right-h.left,
       hx:hr.left-wr.left+hr.width/2,hy:hr.top-wr.top+hr.height/2,hw:hr.width,hh:hr.height,c:cells.map(c=>{const r=c.getBoundingClientRect();return{x:r.left-gr.left+r.width/2-gr.width/2,y:r.top-gr.top+r.height/2-gr.height/2,w:r.width}})}};
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
-    const nav=document.querySelector("nav").offsetHeight,span=run.offsetHeight-hero.offsetHeight||1,tr=(nav-run.getBoundingClientRect().top)/span;
+    const nav=document.querySelector("nav").offsetHeight,span=run.offsetHeight-hero.offsetHeight-HD||1,tr=(nav-run.getBoundingClientRect().top-HD)/span;
     /* the animation eases toward the scroll position, so a fast flick still plays the whole opening */
     sp=(sp===null||Math.abs(tr-sp)>3)?tr:sp+(tr-sp)*.09;if(Math.abs(tr-sp)<.0015)sp=tr;else q();const pr=sp,p=cl(pr);
     /* cards are tied to scroll: held low until the tile hands off, then each rises as you keep scrolling */
