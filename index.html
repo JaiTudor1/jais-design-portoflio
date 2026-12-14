@@ -82,6 +82,20 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .sgrid svg.glim .gl{animation:glim .9s ease-in-out}
 @keyframes glim{from{transform:translateX(-90px) rotate(22deg)}to{transform:translateX(150px) rotate(22deg)}}
 @media(prefers-reduced-motion:reduce){.sgrid svg{animation:none!important}.sgrid .gl{display:none}}
+/* Preloader: coral arc + counter, then the shapes fly into the grid (first visit per session) */
+.pre{position:fixed;inset:0;z-index:100;background:var(--plum);display:grid;place-items:center;transition:opacity .35s ease}
+.pre.out{opacity:0;pointer-events:none}
+.pre svg{width:min(42vmin,300px);height:auto;overflow:visible;transform:rotate(-90deg);transition:transform .45s cubic-bezier(.6,0,.4,1)}
+.pre .trk{fill:none;stroke:var(--wine);stroke-width:6}
+.pre .arc{fill:none;stroke:var(--coral);stroke-width:6;stroke-linecap:round}
+.pre .num{position:absolute;font:700 clamp(28px,4vw,48px)/1 var(--mono);color:var(--ink);letter-spacing:.04em;transition:opacity .25s}
+.pre.done svg{transform:rotate(270deg) scale(.08)}.pre.done .num{opacity:0}
+html.preloading .name .w,html.preloading .statement,html.preloading .ctas{animation-play-state:paused}
+html.preloading .sgrid svg{opacity:0}
+/* Scroll: the hero pins, the text slides off, the grid centres and grows, then its middle tile opens into Selected work */
+.hero-run.on>.hero{position:sticky;top:var(--navh)}
+.hero-cover{position:absolute;z-index:5;pointer-events:none;background:var(--ink);visibility:hidden;overflow:hidden}
+.hero-cover i{position:absolute;inset:0;background:var(--mauve)}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "grid" "sub";row-gap:28px}.sgrid{width:100%;gap:14px}.sub{margin-top:0}} /* mobile: grid stacks under the name, full width */
 .name{font:900 clamp(80px,15vw,290px)/.86 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block}
@@ -791,7 +805,7 @@ addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(spyTick
   let q=false;
   const tick=()=>{q=false;const nh=document.querySelector("nav").offsetHeight,y=scrollY+nh,max=document.documentElement.scrollHeight-innerHeight+nh;
     segs.forEach((sg,i)=>{const st=sg.el.getBoundingClientRect().top+scrollY,nx=segs[i+1]?segs[i+1].el.getBoundingClientRect().top+scrollY:max;
-      const end=Math.min(nx,max),p=end>st?Math.max(0,Math.min(1,(y-st)/(end-st))):(y>=st?1:0);sg.bar.style.setProperty("--p",p.toFixed(4))})};
+      const end=Math.min(nx,max),p=end>st+2?Math.max(0,Math.min(1,(y-st)/(end-st))):(y>=st-2?1:0);sg.bar.style.setProperty("--p",p.toFixed(4))})};
   addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(tick)}},{passive:true});addEventListener("resize",tick);addEventListener("load",tick);tick();
 }
 /* Creation station: pins under the nav and slides in from the right; the page only scrolls past once it's fully in */
@@ -855,6 +869,62 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     name.style.fontSize=Math.floor(.9*Math.min(97*colW/w,100*availH/h))+"px"}; /* .9: a touch under the max so it breathes */
   fit();document.fonts&&document.fonts.ready.then(fit);let ft;addEventListener("resize",()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const tick=()=>{if(!document.hidden){const el=els[Math.random()*9|0];fx(el,Math.random()<.5?"jingle":"glim")}setTimeout(tick,600+Math.random()*900)};tick()}
+}
+
+/* Hero intro: arc preloader (once per session) + scroll that opens the grid into Selected work (desktop) */
+{
+  const $=q=>document.querySelector(q);
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const g=$("#sgrid"),hero=$(".hero"),cells=[...g.children];
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>Math.max(0,Math.min(1,t)),lerp=(a,b,t)=>a+(b-a)*t;
+  /* 1. preloader */
+  let seen=false;try{seen=sessionStorage.getItem("jjPre")==="1"}catch(e){}
+  if(!still&&!seen&&scrollY<10){
+    try{sessionStorage.setItem("jjPre","1")}catch(e){}
+    document.documentElement.classList.add("preloading");
+    const pre=document.createElement("div");pre.className="pre";pre.setAttribute("aria-hidden","true");
+    pre.innerHTML='<svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="0 100"/></svg><b class="num">00</b>';
+    document.body.appendChild(pre);
+    const arc=pre.querySelector(".arc"),num=pre.querySelector(".num"),T=1500,t0=performance.now();
+    const step=now=>{const k=cl((now-t0)/T),v=Math.round(ease(k)*100);arc.setAttribute("stroke-dasharray",`${v} 100`);num.textContent=String(v).padStart(2,"0");
+      if(k<1)return requestAnimationFrame(step);
+      pre.classList.add("done");
+      setTimeout(()=>{pre.classList.add("out");document.documentElement.classList.remove("preloading");
+        const cx=innerWidth/2,cy=innerHeight/2;
+        cells.forEach((el,i)=>{const r=el.getBoundingClientRect();
+          el.animate([{transform:`translate(${cx-(r.left+r.width/2)}px,${cy-(r.top+r.height/2)}px) scale(.15) rotate(-120deg)`,opacity:0},{transform:"none",opacity:1}],
+            {duration:800,delay:60*i,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})});
+        setTimeout(()=>pre.remove(),500)},380)};
+    requestAnimationFrame(step);
+  }
+  /* 2. scroll: grid opens into the work */
+  const mq=matchMedia("(min-width:901px) and (prefers-reduced-motion: no-preference)");
+  const run=document.createElement("div");run.className="hero-run";hero.parentNode.insertBefore(run,hero);run.appendChild(hero);
+  const cover=document.createElement("div");cover.className="hero-cover";cover.setAttribute("aria-hidden","true");cover.innerHTML="<i></i>";hero.appendChild(cover);
+  const nameEl=$("#name"),sub=hero.querySelector(".sub"),mid=cells[4];
+  let B=null,raf=0;
+  const reset=()=>{[nameEl,sub,g,...cells].forEach(e=>e.style.transform="");mid.style.visibility="";cover.style.visibility="hidden"};
+  const measure=()=>{reset();const h=hero.getBoundingClientRect(),gr=g.getBoundingClientRect();
+    run.style.height=(hero.offsetHeight+innerHeight*1.2)+"px";
+    const T=Math.min(h.width*.62,h.height*.86);
+    B={W:h.width,H:h.height,gx:gr.left-h.left,gy:gr.top-h.top,gw:gr.width,T,nameR:nameEl.getBoundingClientRect().right-h.left,subR:sub.getBoundingClientRect().right-h.left,
+      c:cells.map(c=>{const r=c.getBoundingClientRect();return{x:r.left-gr.left+r.width/2-gr.width/2,y:r.top-gr.top+r.height/2-gr.height/2,w:r.width}})}};
+  const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
+    const nav=document.querySelector("nav").offsetHeight,p=cl((nav-run.getBoundingClientRect().top)/(run.offsetHeight-hero.offsetHeight||1));
+    if(p<=0){reset();return}
+    const a=ease(cl(p/.4)),b=ease(cl((p-.04)/.46)),c=ease(cl((p-.5)/.45));
+    nameEl.style.transform=`translateX(${-a*(B.nameR+60)}px)`;sub.style.transform=`translateX(${-a*(B.subR+60)}px)`;
+    const s=lerp(1,B.T/B.gw,b),tx=(B.W/2-(B.gx+B.gw/2))*b,ty=(B.H/2-(B.gy+B.gw/2))*b;
+    g.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+    cells.forEach((el,i)=>{if(i===4)return;const d=B.c[i];el.style.transform=c?`translate(${d.x*c*2.2}px,${d.y*c*2.2}px)`:""});
+    if(c<=0){cover.style.visibility="hidden";mid.style.visibility="";return}
+    mid.style.visibility="hidden";cover.style.visibility="visible";
+    const cw=B.c[4].w*s,x0=B.W/2-cw/2,y0=B.H/2-cw/2;
+    cover.style.left=lerp(x0,-1,c)+"px";cover.style.top=lerp(y0,-1,c)+"px";cover.style.width=lerp(cw,B.W+2,c)+"px";cover.style.height=lerp(cw,B.H+2,c)+"px";
+    cover.style.borderRadius=lerp(cw/2,0,c)+"px";cover.firstChild.style.opacity=String(1-cl(c/.45))};
+  const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  const set=()=>{const on=mq.matches;run.classList.toggle("on",on);if(!on){reset();run.style.height="";return}measure();draw()};
+  addEventListener("scroll",q,{passive:true});addEventListener("resize",()=>setTimeout(set,150));mq.addEventListener("change",set);addEventListener("load",set);document.fonts&&document.fonts.ready.then(()=>setTimeout(set,200));set();
 }
 </script>
 </body>
