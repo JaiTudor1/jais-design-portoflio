@@ -115,6 +115,11 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .dev::before{content:"";position:absolute;left:12px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:10px 0 0 var(--sand),20px 0 0 var(--lav)}
 .dev .scr{width:100%;height:100%;border-radius:9px;background:linear-gradient(135deg,var(--plum2),var(--lav)) center/cover;display:grid;place-items:center;font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .dev .scr.img{font-size:0}
+/* optional phone frame (work item phone:1, image via phoneImg), overlapping the laptop's lower left */
+.dev .ph{position:absolute;left:-13%;bottom:-2%;width:25%;aspect-ratio:9/19;padding:7px;border-radius:20px;background:var(--plum);box-shadow:0 24px 40px -14px rgba(42,16,41,.6);transform:rotate(7deg);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.dev .ph::before{content:"";position:absolute;top:11px;left:50%;width:22%;height:5px;margin-left:-11%;border-radius:9px;background:var(--plum);z-index:1}
+.dev .ph .scr{border-radius:14px;font-size:10px}
+.card:hover .dev .ph,.card:focus-visible .dev .ph{transform:translateY(-14%) rotate(3deg)}
 .card:hover .dev,.card:focus-visible .dev{transform:translateY(6%) rotate(-1deg) scale(1.03)}
 @media(max-width:860px){.card>div{max-width:none}.dev{position:relative;right:auto;width:88%;margin:28px -4% calc(-1*clamp(22px,3vw,36px)) auto;transform:translateY(14%) rotate(-3deg)}.card:hover .dev{transform:translateY(4%) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.dev{transition:none}}
@@ -452,7 +457,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 {
 /* ---------- Content (edit here) ---------- */
 const work=[
-  {yr:"2026",t:"Adaptive community discovery",d:"A landing page for new-construction communities that grows with the information available, from a pin on a map to move-in ready.",tags:["Lennar","Strategy","Responsive"],impact:[],bg:"var(--lav)"},
+  {yr:"2026",t:"Adaptive community discovery",d:"A landing page for new-construction communities that grows with the information available, from a pin on a map to move-in ready.",tags:["Lennar","Strategy","Responsive"],impact:[],phone:1,bg:"var(--lav)"},
   {yr:"2026",t:"Interactive home sales platform",d:"Reimagining how people buy a home in person, part of Lennar's Welcome Home Centers transformation.",tags:["Lennar","Service design"],impact:[],bg:"var(--orange)"},
   {yr:"2025",t:"Workflow automation & alerts",d:"Turning gnarly conditional logic into visual workflows anyone can set up.",tags:["Enterprise","Systems"],impact:[],bg:"var(--pink)"},
   {yr:"2024–25",t:"Enterprise dashboard redesign",d:"Helping real estate managers find the insight and act on it fast.",tags:["Enterprise","IA"],impact:[],bg:"var(--sand)"},
@@ -482,7 +487,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   <div><span class="yr">${w.yr}</span><h3>${w.t}</h3></div>
   <div><p>${w.d}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join("")}</div>
     <div class="impact"><span class="lbl">Impact</span>${(w.impact.length?w.impact:[{n:"__%",l:"headline metric"},{n:"__",l:"second result"}]).map(m=>`<div class="${w.impact.length?"":"todo"}"><b>${m.n}</b><span>${m.l}</span></div>`).join("")}</div></div>
-  <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg><figure class="dev" aria-hidden="true"><div class="scr${w.img?" img":""}"${w.img?` style="background-image:url(${w.img})"`:""}>Screenshot</div></figure></a>`).join("");
+  <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg><figure class="dev" aria-hidden="true"><div class="scr${w.img?" img":""}"${w.img?` style="background-image:url(${w.img})"`:""}>Screenshot</div>${w.phone?`<div class="ph"><div class="scr${w.phoneImg?" img":""}"${w.phoneImg?` style="background-image:url(${w.phoneImg})"`:""}>Mobile</div></div>`:""}</figure></a>`).join("");
 /* Etch-a-sketch: in the AI band and About photo panel the cursor draws a plum line (cursor width) that holds, then fades */
 {
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
