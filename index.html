@@ -350,7 +350,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   .deck-pin{--pinh:max(600px,calc(100svh - var(--navh)))}
 }
 @media(max-width:899px){
-  .hero{padding-bottom:170px} /* floor strip for the shape pile under the buttons */ /* lavender band fills the whole screen while pinned */
+  .hero{padding-bottom:120px} /* floor strip for the shape pile under the buttons */ /* lavender band fills the whole screen while pinned */
 }
 </style>
 </head>
@@ -731,13 +731,13 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   /* wide screens: the whole copy column is off limits, so shapes pile to its right; narrow screens: no wall, shapes fall behind the copy and settle in the strip under the buttons */
   let minX=0;const measure=()=>{const r=hero.getBoundingClientRect(),s=hero.querySelector(".sub>div");if(s&&r.width>=900){const q=s.getBoundingClientRect();minX=q.right-r.left+24;box={x:-2000,y:-5000,w:minX+2000,h:10000}}else{minX=0;box=null}};
   const size=()=>{const r=hero.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;measure()};
-  const make=i=>{const k=W<900?.5:1,r=(26+Math.random()*40)*k*(W>1500?1.15:1);
+  const make=i=>{const k=W<900?.5:1,r=(44+Math.random()*34)*k*(W>1500?1.15:1);
     return{x:minX+r+(W-minX-2*r)*Math.random(),y:-r-Math.random()*H*.6,vx:(Math.random()-.5)*120,vy:0,r,a:Math.random()*6.28,va:0,t:i%3,c:COLS[i%COLS.length]}};
-  const count=()=>W<900?10:Math.round(Math.min(28,Math.max(12,(W-minX)*H/30000)));
+  const count=()=>W<900?6:Math.round(Math.min(11,Math.max(7,(W-minX)*H/80000)));
   const reset=()=>{size();bodies=[];spawned=0};
-  const G=2200,REST=.25,FR=.992;
+  const G=2000,REST=.12,FR=.985;
   const step=dt=>{
-    const n=count();if(spawned<n&&Math.random()<.35){bodies.push(make(spawned++))}
+    const n=count();if(spawned<n&&Math.random()<.12){bodies.push(make(spawned++))}
     for(const b of bodies){b.vy+=G*dt;b.vx*=FR;b.vy*=FR;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;b.va*=.985}
     for(let it=0;it<3;it++){
       for(let i=0;i<bodies.length;i++){const a=bodies[i];
@@ -752,7 +752,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
         if(box){const cx=Math.max(box.x,Math.min(a.x,box.x+box.w)),cy=Math.max(box.y,Math.min(a.y,box.y+box.h)),dx=a.x-cx,dy=a.y-cy,d=Math.hypot(dx,dy);
           if(d<a.r){let nx,ny,p;if(d>0){nx=dx/d;ny=dy/d;p=a.r-d}else{nx=0;ny=-1;p=a.r+(a.y-box.y)}a.x+=nx*p;a.y+=ny*p;const vn=a.vx*nx+a.vy*ny;if(vn<0){a.vx-=(1+REST)*vn*nx;a.vy-=(1+REST)*vn*ny}}}
         /* cursor shoves and flings */
-        if(ptr.on){const dx=a.x-ptr.x,dy=a.y-ptr.y,d=Math.hypot(dx,dy),m=a.r+34;if(d>0&&d<m){const nx=dx/d,ny=dy/d;a.x+=nx*(m-d);a.y+=ny*(m-d);a.vx+=nx*240+ptr.vx*.5;a.vy+=ny*240+ptr.vy*.5}}
+        if(ptr.on){const dx=a.x-ptr.x,dy=a.y-ptr.y,d=Math.hypot(dx,dy),m=a.r+34;if(d>0&&d<m){const nx=dx/d,ny=dy/d;a.x+=nx*(m-d);a.y+=ny*(m-d);a.vx+=nx*90+ptr.vx*.22;a.vy+=ny*90+ptr.vy*.22}}
       }}
   };
   const draw=()=>{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
