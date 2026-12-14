@@ -95,7 +95,8 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 @media(max-width:860px){.card,.card:first-child,.card:nth-child(2),.card:nth-child(3),.card:nth-child(n+3){grid-column:span 6;min-height:320px}}
 .card:hover{transform:translateY(-8px) rotate(-.6deg)}
 .card .yr{font:700 14px var(--sans);opacity:.7}
-.card h3{font:900 clamp(30px,3.6vw,52px)/.95 var(--display);text-transform:uppercase;max-width:14ch}
+.card h3{font:900 clamp(30px,3.6vw,52px)/.95 var(--display);text-transform:uppercase;max-width:none;text-wrap:balance} /* max 2 lines */
+@media(max-width:360px){.card h3{font-size:26px}}
 
 .card p{margin:12px 0 0;max-width:46ch;font-size:16px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
