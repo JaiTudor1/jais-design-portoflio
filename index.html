@@ -67,7 +67,7 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .hero{overflow-x:clip} /* a jingling edge shape must never cause sideways scroll */
 .hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name grid" "sub grid";column-gap:clamp(24px,5vw,96px);align-content:center}
 .top{display:contents}
-.name{grid-area:name;align-self:end}
+.name{grid-area:name;align-self:start}
 .sgrid{grid-area:grid;align-self:start} /* top of the grid lines up with the top of the name */
 /* 3x3 shape grid: palette shapes that randomly jingle or glimmer */
 .sgrid{width:clamp(240px,min(38vw,72svh),680px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
