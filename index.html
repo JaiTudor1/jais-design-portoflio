@@ -42,7 +42,11 @@ nav .bar{display:block}
 .links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 nav .cell{display:flex;align-items:center;gap:8px;padding:0 clamp(20px,2.4vw,40px);min-height:88px;border-left:2px solid var(--pink);text-decoration:none;font:800 clamp(20px,1.8vw,28px)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:background .18s,color .18s}
 .links .cell:first-child{border-left:0}
-nav .cell:hover,nav .cell:focus-visible,nav .cell.on{background:var(--pink);color:var(--plum)}
+nav .cell:hover,nav .cell:focus-visible{color:var(--pink)}
+nav .cell{border-left:0!important;position:relative}
+/* scroll progress: a coral bar under each section's link fills as you read that section */
+nav .cell .pg{position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+@media(max-width:760px){nav .cell .pg{display:none}}
 nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 @media(max-width:900px){nav .cell{min-height:60px;padding-inline:12px;justify-content:center;font-size:19px}}
 .burger{display:none}
@@ -780,6 +784,16 @@ const spyTick=()=>{spyQ=false;const line=innerHeight*.4;let k="work";
   if(k===spyOn)return;spyOn=k;
   navLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+k;a.classList.toggle("on",on);if(on&&linksRow.scrollWidth>linksRow.clientWidth)linksRow.scrollLeft=a.offsetLeft-16})};
 addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(spyTick)}},{passive:true});addEventListener("resize",spyTick);spyTick();
+{ /* nav progress bars */
+  const segs=[["work","work"],["ai","ai"],["create","createShell"],["story","story"],["contact","contact"]].map(([k,id])=>{
+    const a=navLinks.find(x=>x.getAttribute("href")==="#"+k),el=document.getElementById(id);if(!a||!el)return null;
+    const bar=document.createElement("i");bar.className="pg";bar.setAttribute("aria-hidden","true");a.appendChild(bar);return{bar,el}}).filter(Boolean);
+  let q=false;
+  const tick=()=>{q=false;const nh=document.querySelector("nav").offsetHeight,y=scrollY+nh,max=document.documentElement.scrollHeight-innerHeight+nh;
+    segs.forEach((sg,i)=>{const st=sg.el.getBoundingClientRect().top+scrollY,nx=segs[i+1]?segs[i+1].el.getBoundingClientRect().top+scrollY:max;
+      const end=Math.min(nx,max),p=end>st?Math.max(0,Math.min(1,(y-st)/(end-st))):(y>=st?1:0);sg.bar.style.setProperty("--p",p.toFixed(4))})};
+  addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(tick)}},{passive:true});addEventListener("resize",tick);addEventListener("load",tick);tick();
+}
 /* Creation station: pins under the nav and slides in from the right; the page only scrolls past once it's fully in */
 {
   const shell=$("#createShell"),panel=$("#create");
