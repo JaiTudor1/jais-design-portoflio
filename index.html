@@ -414,7 +414,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   /* About + footer: exactly one screen on laptops, so type and spacing also scale with screen height */
   #story .ab{height:calc(100svh - var(--navh));min-height:640px}
   /* About -> Let's talk flip: About pins while the photo card flips to mauve and grows to fill the screen */
-  #story.flipping{height:calc(3*max(640px,100svh - var(--navh)));position:relative;z-index:2;background:transparent}
+  #story.flipping{height:calc(3*max(640px,100svh - var(--navh)));position:relative;z-index:2;background:transparent}#story.flipping{pointer-events:none}#story.flipping .ab{pointer-events:auto} /* the empty runway must not block clicks on Connect beneath it */
   #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px;background:var(--lav);z-index:2}
   #story.flipping .ab-main{background:var(--ink);position:relative;z-index:3} /* the whole blush pane slides out with its text */
   #story.flipping .ab.gone{visibility:hidden}
@@ -444,7 +444,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 /* Scroll cue on pinned sections, so nobody misses the cards that change in place */
 .scue{position:absolute;left:50%;bottom:22px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:600 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 .scue.on{opacity:.8}.create .scue{color:var(--ink)}.hero .scue{color:var(--ink);bottom:28px}
-nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:var(--plum);border-radius:99px;padding:.42em 1em .38em;line-height:1;transition:transform .25s,background .25s}nav .cell.cta:hover .rb{transform:translateY(-2px);background:var(--ink)}nav .cell.cta:hover{color:inherit} /* Résumé reads as a button: it opens a file, it is not a section */.ab-main{position:relative}.scue.ab-cue{bottom:22px} /* pinned to the bottom of the About pane, like the other cues */
+nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(--pink);color:var(--plum);border-radius:99px;padding:.42em 1em .38em;line-height:1;transition:transform .25s,background .25s}nav .cell.cta:hover .rb{transform:translateY(-2px);background:var(--ink)}nav .cell.cta:hover{color:inherit}.copy-mail.copied{background:var(--coral);color:var(--ink)}.copy-mail.copied i{background:var(--ink)} /* Résumé reads as a button: it opens a file, it is not a section */.ab-main{position:relative}.scue.ab-cue{bottom:22px} /* pinned to the bottom of the About pane, like the other cues */
 .scue svg{width:14px;height:14px;animation:scue 1.6s ease-in-out infinite}
 @keyframes scue{0%,100%{transform:none}50%{transform:translateY(5px)}}
 @media(max-width:900px),(prefers-reduced-motion:reduce){.scue{display:none}}
@@ -558,7 +558,7 @@ nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(
     <p class="fopen">Open to senior product design roles.</p>
     <div class="contact">
       <a class="pill" href="https://www.linkedin.com/in/jaitudor">LinkedIn <i></i></a>
-      <a class="pill" href="mailto:jai_tudor@yahoo.com">jai_tudor@yahoo.com <i></i></a>
+      <a class="pill copy-mail" href="mailto:jai_tudor@yahoo.com" data-email="jai_tudor@yahoo.com"><span class="cm-t">Copy email</span> <i></i></a><span class="cm-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
     </div>
     <div class="fine"><span>© 2026 Jai Jones</span><span class="avail"><i></i>Available for work · Los Angeles or Remote</span><a href="#top">Back to top ↑</a></div>
   </div>
@@ -979,6 +979,12 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 (()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ai=document.getElementById("ai");if(!ai)return;
   let raf=0;const upd=()=>{raf=0;const t=ai.getBoundingClientRect().top,h=innerHeight;ai.style.setProperty("--aiin",Math.max(0,Math.min(1,(h*.95-t)/(h*.55))).toFixed(3));ai.style.setProperty("--veil",Math.max(0,Math.min(1,(t-document.querySelector("nav").offsetHeight)/(h*.35))).toFixed(3))}; /* the blush veil lifts before the section pins */
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
+
+/* Copy email: copies the address and confirms in the button (also works in the flip-card clone) */
+document.addEventListener("click",e=>{const a=e.target.closest(".copy-mail");if(!a)return;e.preventDefault();const em=a.dataset.email,t=a.querySelector(".cm-t");
+  const done=()=>{t.textContent="Email copied ✓";a.classList.add("copied");const l=document.querySelector(".cm-live");if(l)l.textContent="Email address copied to clipboard";clearTimeout(a._t);a._t=setTimeout(()=>{t.textContent="Copy email";a.classList.remove("copied")},2200)};
+  const fallback=()=>{const x=document.createElement("textarea");x.value=em;x.setAttribute("readonly","");x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();ok?done():(location.href="mailto:"+em)};
+  navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(em).then(done,fallback):fallback()});
 </script>
 </body>
 </html>
