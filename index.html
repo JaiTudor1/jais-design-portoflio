@@ -130,8 +130,8 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- Work ---------- */
 #work{background:var(--ink);color:var(--plum)} /* flat blush, no texture */
-#work{position:relative}#work{padding-bottom:calc(clamp(72px,10vw,140px) + clamp(120px,16vh,200px))}#work::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(180px,26vh,280px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px,radial-gradient(circle,rgba(42,16,41,.16) 1.2px,transparent 1.7px) 0 0/24px 24px,var(--lav);-webkit-mask-image:linear-gradient(transparent,#000 92%);mask-image:linear-gradient(transparent,#000 92%);opacity:.999;pointer-events:none}@media(max-width:760px){#work{padding-bottom:calc(var(--mgap) + 80px)}#work::after{height:140px}} /* soft blush-to-lavender seam in the bottom padding, under no cards */
-.ai{position:relative}.ai::before{content:"";position:absolute;left:0;right:0;top:-90px;height:180px;z-index:3;pointer-events:none;background:var(--lav);-webkit-mask-image:linear-gradient(transparent,#000 45%,#000 55%,transparent);mask-image:linear-gradient(transparent,#000 45%,#000 55%,transparent)} /* a soft lavender band straddles the seam so no line shows */
+#work{position:relative}#work{padding-bottom:calc(clamp(72px,10vw,140px) + clamp(120px,16vh,200px))}@media(max-width:760px){#work{padding-bottom:calc(var(--mgap) + 80px)}} /* soft blush-to-lavender seam in the bottom padding, under no cards */
+.ai{position:relative}.ai::before{content:"";position:absolute;left:0;right:0;top:-1px;height:clamp(200px,32vh,320px);z-index:3;pointer-events:none;background:linear-gradient(var(--ink),rgba(248,236,243,.85) 25%,rgba(248,236,243,0));opacity:var(--veil,1)} /* blush melts over the one lavender texture: no second texture, so no seam line */
 .ai .deck-copy,.ai .deck-stage{opacity:var(--aiin,1)} /* Process content fades in as the section arrives */
 #work h2{color:var(--plum)}
 #work .note{color:var(--wine);opacity:1}
@@ -974,7 +974,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* Work -> Process: the AI section's content fades in as it arrives */
 (()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const ai=document.getElementById("ai");if(!ai)return;
-  let raf=0;const upd=()=>{raf=0;const t=ai.getBoundingClientRect().top,h=innerHeight;ai.style.setProperty("--aiin",Math.max(0,Math.min(1,(h*.95-t)/(h*.55))).toFixed(3))};
+  let raf=0;const upd=()=>{raf=0;const t=ai.getBoundingClientRect().top,h=innerHeight;ai.style.setProperty("--aiin",Math.max(0,Math.min(1,(h*.95-t)/(h*.55))).toFixed(3));ai.style.setProperty("--veil",Math.max(0,Math.min(1,(t-document.querySelector("nav").offsetHeight)/(h*.35))).toFixed(3))}; /* the blush veil lifts before the section pins */
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
 </script>
 </body>
