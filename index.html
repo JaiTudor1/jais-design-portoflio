@@ -99,7 +99,7 @@ html.preloading .sgrid svg{opacity:0}
 .hero-cover h2{position:absolute;left:0;top:0;margin:0;white-space:nowrap;transform-origin:50% 50%;will-change:transform}
 #work .head{justify-content:center;text-align:center} /* centred title: the hero tile grows into it */
 .hero-run.on{position:relative;z-index:2}
-.hero-run.on.gone>.hero{visibility:hidden}
+.hero-run.on.gone>.hero{visibility:hidden}.hero-run.on.gone{pointer-events:none}
 .hero-run.on+#work{position:relative;z-index:1}
 @media(max-width:760px){.hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "grid" "sub";row-gap:28px}.sgrid{width:100%;gap:14px}.sub{margin-top:0}} /* mobile: grid stacks under the name, full width */
 .name{font:900 clamp(80px,15vw,290px)/.86 var(--display);text-transform:uppercase;margin:0;user-select:none}
@@ -921,7 +921,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
     const nav=document.querySelector("nav").offsetHeight,p=cl((nav-run.getBoundingClientRect().top)/(run.offsetHeight-hero.offsetHeight||1));
     if(p<=0){reset();return}
-    const a=ease(cl(p/.35)),b=ease(cl(p/.4)),c=ease(cl((p-.3)/.62));
+    const a=ease(cl(p/.35)),b=ease(cl(p/.4)),c=ease(cl((p-.3)/.69)); /* tile is full-screen right at the handoff, no blank hold */
     nameEl.style.transform=`translateX(${-a*(B.nameR+60)}px)`;sub.style.transform=`translateX(${-a*(B.subR+60)}px)`;
     const s=lerp(1,B.T/B.gw,b),tx=(B.W/2-(B.gx+B.gw/2))*b,ty=(B.H/2-(B.gy+B.gw/2))*b;
     g.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
@@ -935,7 +935,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     const L=lerp(x0,-1,c),Tp=lerp(y0,-1,c),Wc=lerp(cw,B.W+2,c),Hc=lerp(cw,B.H+2,c);
     const cx=lerp(L+Wc/2,B.hx,c)-L,cy=lerp(Tp+Hc/2,B.hy,c)-Tp,k=lerp(.45,1,ease(cl(c)));
     ch.style.transform=`translate(${cx-B.hw/2}px,${cy-B.hh/2}px) scale(${k})`;ch.style.opacity=String(cl((c-.02)/.12));
-    run.classList.toggle("gone",p>=.995)};
+    const done=p>=.995;run.classList.toggle("gone",done);if(done)cover.style.visibility="hidden"}; /* hide the cover too: its own inline visibility would otherwise keep it painted over the cards */
   const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   const set=()=>{const on=mq.matches;run.classList.toggle("on",on);if(!on){reset();run.style.height="";wk.style.marginTop="";hero.style.minHeight="";return}measure();draw()};
   addEventListener("scroll",q,{passive:true});addEventListener("resize",()=>setTimeout(set,150));mq.addEventListener("change",set);addEventListener("load",set);document.fonts&&document.fonts.ready.then(()=>setTimeout(set,200));set();
