@@ -311,7 +311,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .flipcard .fr{background:var(--plum) center/cover;transform:translateZ(var(--t,1.5px));box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
 .flipcard .ly{background:var(--wine);backface-visibility:visible;-webkit-backface-visibility:visible;transform:translateZ(calc(var(--t,1.5px)*var(--k)));overflow:visible!important}
 .flipcard .fr::after{content:"";position:absolute;inset:0;background:var(--mauve);opacity:var(--tint,0)}
-.flipcard .bk{background:var(--mauve);transform:rotateY(180deg) translateZ(var(--t,1.5px));overflow:visible;box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
+.flipcard .bk{background:var(--mauve);transform:rotateY(180deg) translateZ(var(--t,1.5px));overflow:hidden;box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
 .flipcard .fc-in{position:absolute;left:0;top:0;transform-origin:0 0;overflow:visible}
 .flipcard .fc-in footer{margin:0;overflow:visible;background:none}
 .flipcard .fc-in h2{transform-origin:0 100%;will-change:transform}
@@ -634,7 +634,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
       /* mini footer: fit to card width, centred vertically */
       const k=cw/base.W;inn.style.transform=`translate(0px,${(ch-base.H*k)/2}px) scale(${k})`;
       /* headline breaks out of the small card, then settles into its real spot */
-      const b=1-eo(cl((pp-.2)/.65)),hs=1+1.9*b;h.style.transform=`translate(${-22*b}%,${-75*b}%) scale(${hs})`;h.style.opacity=String(cl((pp-.18)/.12));};
+      const b=1-eo(cl((pp-.2)/.65)),hs=1+.3*b;h.style.transform=`scale(${hs})`;h.style.opacity=String(cl((pp-.18)/.12));};
     const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
     const set=()=>{const on=mq.matches;st.classList.toggle("flipping",on);ft.classList.toggle("under",on);
       if(!on){mn.style.transform="";fc.style.visibility="hidden";fr.style.visibility="";ab.classList.remove("gone");return}measure();draw()};
