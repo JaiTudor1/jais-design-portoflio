@@ -306,6 +306,11 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:grayscale(1);border-radius:14px} /* cropped and centered on Jai */
 .frame span{font:600 15px var(--sans);color:var(--plum);border:2px dashed var(--plum);border-radius:99px;padding:10px 18px}
 .ab-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ab-cols>div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent);margin-top:8px}.ab-cols>div:nth-child(3) ul{grid-template-columns:repeat(2,max-content);column-gap:clamp(24px,4vw,64px)} /* Practice + Experience share the top row; Outside work runs full width below (all sizes) */
+.flipcard{position:absolute;z-index:6;pointer-events:none;transform-style:preserve-3d;visibility:hidden;will-change:transform,left,top,width,height}
+.flipcard>b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:inherit;overflow:hidden}
+.flipcard .fr{background:var(--plum) center/cover}
+.flipcard .fr::after{content:"";position:absolute;inset:0;background:var(--mauve);opacity:var(--tint,0)}
+.flipcard .bk{background:var(--mauve);transform:rotateY(180deg)}
 @media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr);min-height:0}.ab-photo{order:-1}.frame{width:min(100%,340px)}}
 @media(max-width:560px){.ab-cols>div:nth-child(3) ul{grid-template-columns:minmax(0,1fr)}.ab-cols>div{padding:22px 0 26px}.ab-cols>div:last-child{padding-bottom:0}.ab-cols>div:nth-child(3){margin-top:0}.ab-cols{grid-template-columns:minmax(0,1fr)}.ab-cols>div+div{border-left:0;padding-left:0;border-top:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent)}}
 
@@ -370,6 +375,9 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   .deck-pin{--pinh:max(600px,calc(100svh - var(--navh)))} /* lavender band fills the whole screen while pinned */
   /* About + footer: exactly one screen on laptops, so type and spacing also scale with screen height */
   #story .ab{height:calc(100svh - var(--navh));min-height:640px}
+  /* About -> Let's talk flip: About pins while the photo card flips to mauve and grows to fill the screen */
+  #story.flipping{height:calc(2*(100svh - var(--navh)))}
+  #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px}
   .ab-main{padding-block:clamp(32px,6svh,104px);gap:clamp(20px,3.5svh,56px)}
   .ab h2{font-size:clamp(64px,min(10vw,14svh),160px);margin-bottom:clamp(16px,2.5svh,40px)}
   .ab-lede{font-size:clamp(20px,min(2.3vw,3.4svh),34px)}
@@ -586,6 +594,30 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
       for(let i=0;i<3;i++){const g=Math.min(innerWidth*.1,Math.max(24,(ph.clientHeight-fr.offsetHeight)/2)); /* capped so the text column keeps room */ab.style.setProperty("--php",g.toFixed(1)+"px")}
     };
     fit();addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit);
+  }
+}
+/* About -> Let's talk: card flip takeover (desktop, motion allowed) */
+{
+  const st=$("#story"),ab=$("#story .ab"),fr=$(".ab-photo .frame"),img=fr&&fr.querySelector("img"),sg=$(".sig");
+  const mq=matchMedia("(min-width:861px) and (prefers-reduced-motion: no-preference)");
+  if(st&&ab&&fr&&img){
+    const fc=document.createElement("div");fc.className="flipcard";fc.setAttribute("aria-hidden","true");
+    fc.innerHTML='<b class="fr"></b><b class="bk"></b>';fc.firstChild.style.backgroundImage=`url("${img.src}")`;fc.firstChild.style.filter="grayscale(1)";
+    ab.appendChild(fc);
+    let base=null,raf=0;
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>Math.max(0,Math.min(1,t)),lerp=(a,b,t)=>a+(b-a)*t;
+    const measure=()=>{fc.style.visibility="hidden";fr.style.visibility="";const a=ab.getBoundingClientRect(),f=fr.getBoundingClientRect();base={x:f.left-a.left,y:f.top-a.top,w:f.width,h:f.height,W:a.width,H:a.height}};
+    const draw=()=>{raf=0;if(!st.classList.contains("flipping"))return;
+      const r=st.getBoundingClientRect(),run=st.offsetHeight-ab.offsetHeight;
+      const nav=parseFloat(getComputedStyle(ab).top)||0,pp=cl((nav-r.top)/(run||1));
+      if(pp<=0){fc.style.visibility="hidden";fr.style.visibility="";sg&&(sg.style.opacity="");return}
+      fc.style.visibility="visible";fr.style.visibility="hidden";sg&&(sg.style.opacity=String(1-cl(pp/.12)));
+      const rot=ease(cl(pp/.5))*180,g=ease(cl((pp-.3)/.6));
+      fc.style.left=Math.floor(lerp(base.x,-1,g))+"px";fc.style.top=Math.floor(lerp(base.y,-1,g))+"px";fc.style.width=Math.ceil(lerp(base.w,base.W+2,g))+"px";fc.style.height=Math.ceil(lerp(base.h,base.H+2,g))+"px";
+      fc.style.borderRadius=lerp(14,0,g)+"px";fc.style.transform=`rotateY(${rot}deg)`;fc.style.setProperty("--tint",cl(pp/.25).toFixed(3));};
+    const q=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+    const set=()=>{const on=mq.matches;st.classList.toggle("flipping",on);if(!on){fc.style.visibility="hidden";fr.style.visibility="";return}measure();draw()};
+    addEventListener("scroll",q,{passive:true});addEventListener("resize",set);mq.addEventListener("change",set);addEventListener("load",set);set();
   }
 }
 /* signature loops: write (~3.9s), hold, fade, rewrite; runs only while on screen */
