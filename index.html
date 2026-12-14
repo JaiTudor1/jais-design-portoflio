@@ -440,7 +440,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
 
 /* Scroll cue on pinned sections, so nobody misses the cards that change in place */
 .scue{position:absolute;left:50%;bottom:22px;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font:600 12px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
-.scue.on{opacity:.8}.create .scue{color:var(--ink)}
+.scue.on{opacity:.8}.create .scue{color:var(--ink)}.hero .scue{color:var(--ink);bottom:28px}
 .scue svg{width:14px;height:14px;animation:scue 1.6s ease-in-out infinite}
 @keyframes scue{0%,100%{transform:none}50%{transform:translateY(5px)}}
 @media(max-width:900px),(prefers-reduced-motion:reduce){.scue{display:none}}
@@ -920,7 +920,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const reset=()=>{[nameEl,sub,g,...cells].forEach(e=>e.style.transform="");mid.style.visibility="";cover.style.visibility="hidden";run.classList.remove("gone")};
   const measure=()=>{reset();hero.style.minHeight=(innerHeight-document.querySelector("nav").offsetHeight)+"px"; /* exact screen height (svh can differ inside embeds), so the pinned hero always covers the Work section beneath it */
     const h=hero.getBoundingClientRect(),gr=g.getBoundingClientRect();
-    const R=innerHeight*.6;run.style.height=(hero.offsetHeight+R)+"px";wk.style.marginTop=(-hero.offsetHeight)+"px"; /* Work sits under the pinned hero's last screen */
+    const R=innerHeight*.95;run.style.height=(hero.offsetHeight+R)+"px";wk.style.marginTop=(-hero.offsetHeight)+"px"; /* Work sits under the pinned hero's last screen */
     const cs=getComputedStyle(wh);ch.style.font=cs.font;ch.style.letterSpacing=cs.letterSpacing;ch.style.textTransform=cs.textTransform;ch.style.color=cs.color;
     wh.closest(".rv")&&wh.closest(".rv").classList.add("in");
     const wr=wk.getBoundingClientRect(),hr=wh.getBoundingClientRect();
@@ -930,7 +930,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   const draw=()=>{raf=0;if(!run.classList.contains("on")||!B)return;
     const nav=document.querySelector("nav").offsetHeight,span=run.offsetHeight-hero.offsetHeight||1,tr=(nav-run.getBoundingClientRect().top)/span;
     /* the animation eases toward the scroll position, so a fast flick still plays the whole opening */
-    sp=(sp===null||Math.abs(tr-sp)>3)?tr:sp+(tr-sp)*.16;if(Math.abs(tr-sp)<.0015)sp=tr;else q();const pr=sp,p=cl(pr);
+    sp=(sp===null||Math.abs(tr-sp)>3)?tr:sp+(tr-sp)*.09;if(Math.abs(tr-sp)<.0015)sp=tr;else q();const pr=sp,p=cl(pr);
     /* cards are tied to scroll: held low until the tile hands off, then each rises as you keep scrolling */
     const hd=cl((pr-.62)*span/(innerHeight*.28)),vh=innerHeight;
     wk.querySelectorAll(".card").forEach(el=>{const t=el.getBoundingClientRect().top-(parseFloat(el.style.getPropertyValue("--sy"))||0);
@@ -963,7 +963,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* Scroll cues: shown while a pinned section still has more to reveal */
 (()=>{const arrow='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  const items=[["#deck",".deck-pin","Playground",()=>!!document.querySelector("#deckIdx li:last-child.on")],["#createShell","#create","About me"]].map(([o,i,t,w])=>{const out=document.querySelector(o),pin=document.querySelector(i);if(!out||!pin)return null;
+  const items=[["#deck",".deck-pin","Playground",()=>!!document.querySelector("#deckIdx li:last-child.on")],["#createShell","#create","About me"],[".hero-run",".hero","Selected work",()=>document.querySelector(".hero-run.on")&&scrollY<40]].map(([o,i,t,w])=>{const out=document.querySelector(o),pin=document.querySelector(i);if(!out||!pin)return null;
     const c=document.createElement("div");c.className="scue";c.setAttribute("aria-hidden","true");c.innerHTML=t+arrow;pin.appendChild(c);return{out,pin,c,w}}).filter(Boolean);
   let raf=0;const upd=()=>{raf=0;items.forEach(({out,pin,c,w})=>{const r=out.getBoundingClientRect(),run=r.height-pin.offsetHeight;
     const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",w?(w()&&k>-.02&&k<1.02):(k>-.02&&k<.85))})};
