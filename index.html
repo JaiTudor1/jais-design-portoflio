@@ -130,6 +130,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- Work ---------- */
 #work{background:var(--ink);color:var(--plum)} /* flat blush, no texture */
+#work{position:relative}#work::before{content:"";position:absolute;inset:0;background:var(--lav);opacity:var(--wash,0);pointer-events:none}#work>*{position:relative} /* blush washes into lavender as Work ends, so Process grows out of it */
 #work h2{color:var(--plum)}
 #work .note{color:var(--wine);opacity:1}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
@@ -968,6 +969,12 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
   let raf=0;const upd=()=>{raf=0;items.forEach(({out,pin,c,w})=>{const r=out.getBoundingClientRect(),run=r.height-pin.offsetHeight;
     const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",w?(w()&&k>-.02&&k<1.02):(k>-.02&&k<.85))})};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);const di=document.getElementById("deckIdx");if(di)new MutationObserver(upd).observe(di,{subtree:true,attributes:true,attributeFilter:["class"]});upd()})();
+
+/* Work -> Process: the blush page washes into lavender as the last card leaves */
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const wk=document.getElementById("work");if(!wk)return;
+  const e=t=>t*t*(3-2*t);let raf=0;const upd=()=>{raf=0;const b=wk.getBoundingClientRect().bottom,h=innerHeight;
+    wk.style.setProperty("--wash",e(Math.max(0,Math.min(1,(h*1.45-b)/(h*.75)))).toFixed(3))};
+  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
 </script>
 </body>
 </html>
