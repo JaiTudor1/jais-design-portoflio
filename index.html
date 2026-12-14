@@ -384,6 +384,11 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   #story.flipping .ab{position:sticky;top:var(--navh);perspective:1600px;background:var(--lav);z-index:2}
   #story.flipping .ab-main{background:var(--ink);position:relative;z-index:3} /* the whole blush pane slides out with its text */
   #story.flipping .ab.gone{visibility:hidden}
+  /* texture lives on the whole About band while flipping, so it continues behind the white pane as it slides out */
+  #story.flipping .ab{isolation:isolate}
+  #story.flipping .ab{overflow:hidden}#story.flipping .ab-photo{background:transparent;overflow:visible}#story.flipping .ab-photo::before,#story.flipping .ab-photo::after{display:none}
+  #story.flipping .ab::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(42,16,41,.16) 1.2px,transparent 1.7px);background-size:24px 24px;animation:dotDrift 48s linear infinite}
+  #story.flipping .ab::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   footer.under{position:relative;z-index:1;margin-top:calc(-1*max(640px,100svh - var(--navh)));height:max(640px,100svh - var(--navh))}
   .ab-main{padding-block:clamp(32px,6svh,104px);gap:clamp(20px,3.5svh,56px)}
   .ab h2{font-size:clamp(64px,min(10vw,14svh),160px);margin-bottom:clamp(16px,2.5svh,40px)}
