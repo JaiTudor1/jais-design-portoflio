@@ -680,7 +680,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
       const rot=ease(cl(pp/.4))*180,g=ease(cl((pp-.15)/.7));
       const cw=lerp(base.w,base.W,g),ch=lerp(base.h,base.H,g);
       const cx=lerp(base.x,0,g);fc.style.left=cx+"px";mn.style.transform=`translateX(${Math.min(0,cx-base.px)}px)`; /* card edge pushes About out of frame */fc.style.top=lerp(base.y,0,g)+"px";fc.style.width=cw+"px";fc.style.height=ch+"px";
-      fc.style.borderRadius=lerp(14,0,g)+"px";fc.style.transform=`rotateY(${rot}deg)`;fc.style.setProperty("--t",(1.5*(1-g)).toFixed(2)+"px");fc.style.setProperty("--tint",cl(pp/.2).toFixed(3));
+      cp.inert=g<.98;fc.style.pointerEvents=g<.98?"none":"auto"; /* once the card is full size its footer is live, so Copy email and links work before the real footer takes over */fc.style.borderRadius=lerp(14,0,g)+"px";fc.style.transform=`rotateY(${rot}deg)`;fc.style.setProperty("--t",(1.5*(1-g)).toFixed(2)+"px");fc.style.setProperty("--tint",cl(pp/.2).toFixed(3));
       /* mini footer: fit to card width, centred vertically */
       const k=cw/base.W;inn.style.transform=`translate(0px,${(ch-base.H*k)/2}px) scale(${k})`;
       /* headline breaks out of the small card, then settles into its real spot */
