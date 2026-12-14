@@ -73,6 +73,7 @@ nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 .sgrid svg.glim .gl{animation:glim .9s ease-in-out}
 @keyframes glim{from{transform:translateX(-90px) rotate(22deg)}to{transform:translateX(150px) rotate(22deg)}}
 @media(prefers-reduced-motion:reduce){.sgrid svg{animation:none!important}.sgrid .gl{display:none}}
+@media(max-width:760px){.top{flex-direction:column;align-items:flex-start;gap:28px}.sgrid{width:100%;gap:14px}} /* mobile: grid stacks under the name, full width */
 .name{font:900 clamp(80px,15vw,290px)/.9 var(--display);text-transform:uppercase;margin:0;user-select:none}
 .name .w{display:block}
 .sub{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);padding-top:28px;border-top:1px solid var(--wine);align-items:start}
