@@ -268,7 +268,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 
 /* ---------- About: statement + three columns, photo panel on the right ---------- */
 #story{background:var(--ink);color:var(--plum);padding:0} /* flat blush, matches Selected work */
-.ab{display:grid;grid-template-columns:minmax(0,1fr) calc(min(460px,34vw) + 2*var(--php,clamp(24px,3vw,40px))); /* photo column hugs the frame */align-items:stretch}
+.ab{--pp:clamp(20px,2.2vw,36px);--pw:clamp(280px,30vw,520px);display:grid;grid-template-columns:minmax(0,1fr) var(--pw);column-gap:0;align-items:center;padding-right:clamp(24px,5vw,80px)} /* purple panel = 7:9 photo + even padding --pp on all sides */
 .ab-main{padding:clamp(64px,7vw,104px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,4vw,56px)}
 .eyebrow{font:500 14px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:0 0 10px}
 .ab h2{font:900 clamp(72px,10vw,160px)/.9 var(--display);text-transform:uppercase;color:var(--plum);margin:0 0 clamp(24px,3vw,40px)}
@@ -285,8 +285,8 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .emo{font-style:normal;flex:none;width:1.3em;font-size:.9em;text-align:center}.ab-cols ol li{display:flex;gap:10px;align-items:baseline}
 .ab-cols ol li::before{counter-increment:p;content:"0" counter(p);font:400 15px/1.55 var(--sans);letter-spacing:0;color:var(--wine);font-variant-numeric:tabular-nums;flex:none;min-width:1.4em} /* matches the job-title style */
 .ab-cols li span{display:block;font:400 15px var(--sans);color:var(--wine);margin-top:2px}
-.ab-photo{position:relative;isolation:isolate;overflow:hidden;background:var(--lav);display:flex;padding:clamp(24px,3vw,40px);padding-inline:var(--php,clamp(24px,3vw,40px))}
-.frame{position:relative;width:100%;max-width:460px;aspect-ratio:7/9;margin:auto;background:rgba(255,255,255,.18);display:grid;place-items:center;border-radius:14px} /* no outline stroke */
+.ab-photo{position:relative;isolation:isolate;overflow:hidden;background:var(--lav);display:flex;padding:var(--pp);border-radius:22px}
+.frame{position:relative;width:100%;aspect-ratio:7/9;margin:auto;background:rgba(255,255,255,.18);display:grid;place-items:center;border-radius:14px} /* no outline stroke */
 .frame::before,.frame::after,.frame i::before,.frame i::after{content:"";position:absolute;width:30px;height:30px;border:3px solid var(--ink)}
 .frame::before{top:-8px;left:-8px;border-right:0;border-bottom:0;border-top-left-radius:22px}.frame::after{top:-8px;right:-8px;border-left:0;border-bottom:0;border-top-right-radius:22px}
 .frame i::before{bottom:-8px;left:-8px;border-right:0;border-top:0;border-bottom-left-radius:22px}.frame i::after{bottom:-8px;right:-8px;border-left:0;border-top:0;border-bottom-right-radius:22px}
@@ -306,7 +306,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:grayscale(1);border-radius:14px} /* cropped and centered on Jai */
 .frame span{font:600 15px var(--sans);color:var(--plum);border:2px dashed var(--plum);border-radius:99px;padding:10px 18px}
 @media(max-width:1100px){.ab-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ab-cols>div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent);margin-top:8px}}
-@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr);min-height:0}.ab-photo{order:-1}.frame{width:min(100%,340px)}}
+@media(max-width:860px){.ab{grid-template-columns:minmax(0,1fr);min-height:0;padding-right:0}.ab-photo{border-radius:0}.ab-photo{order:-1}.frame{width:min(100%,340px)}}
 @media(max-width:560px){.ab-cols>div{padding:22px 0 26px}.ab-cols>div:last-child{padding-bottom:0}.ab-cols>div:nth-child(3){margin-top:0}.ab-cols{grid-template-columns:minmax(0,1fr)}.ab-cols>div+div{border-left:0;padding-left:0;border-top:1.5px solid color-mix(in srgb,var(--plum) 30%,transparent)}}
 
 /* ---------- Contact: poster footer ---------- */
@@ -375,7 +375,7 @@ footer h2{font:900 clamp(96px,17vw,250px)/.82 var(--display);text-transform:uppe
   .ab-lede{font-size:clamp(20px,min(2.3vw,3.4svh),34px)}
   .ab-cols li{font-size:clamp(15px,min(1.35vw,2.2svh),22px)}
   .ab-cols ol,.ab-cols ul{gap:clamp(6px,1svh,10px)}
-  .frame{max-width:min(460px,calc((100svh - var(--navh) - 2*clamp(24px,3vw,40px) - 24px)*7/9))} /* photo frame never taller than the screen */
+  .ab{--pw:min(clamp(280px,30vw,520px),calc((100svh - var(--navh) - 96px - 2*var(--pp))*7/9 + 2*var(--pp)))} /* panel never taller than the screen */
   footer{min-height:0;height:calc(100svh - var(--navh));padding-top:clamp(28px,5svh,80px);padding-bottom:clamp(16px,2.5svh,28px);display:flex;flex-direction:column}
   footer>.wrap{flex:1;display:flex;flex-direction:column}
   footer .fgrid{flex:1;align-content:center}
@@ -582,7 +582,7 @@ $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="#" style="backgr
   const ab=$(".ab"),ph=$(".ab-photo"),fr=$(".ab-photo .frame");
   if(ab&&ph&&fr){
     const fit=()=>{
-      if(innerWidth<=860){ab.style.removeProperty("--php");return}
+      ab.style.removeProperty("--php");return; /* retired: panel now sized in CSS */
       for(let i=0;i<3;i++){const g=Math.min(innerWidth*.1,Math.max(24,(ph.clientHeight-fr.offsetHeight)/2)); /* capped so the text column keeps room */ab.style.setProperty("--php",g.toFixed(1)+"px")}
     };
     fit();addEventListener("resize",fit);addEventListener("load",fit);document.fonts&&document.fonts.ready.then(fit);
