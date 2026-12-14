@@ -744,7 +744,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
     const navh=document.querySelector("nav").offsetHeight,screenH=innerWidth>900?innerHeight-navh:0;
     const availH=screenH?Math.max(screenH-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-sub.offsetHeight-parseFloat(ss.marginTop)-8,h*.8):1e9;
     const colW=top.parentElement.clientWidth-(innerWidth>760?g.offsetWidth+gap:0)-2;
-    name.style.fontSize=Math.floor(Math.min(97*colW/w,100*availH/h))+"px"};
+    name.style.fontSize=Math.floor(.9*Math.min(97*colW/w,100*availH/h))+"px"}; /* .9: a touch under the max so it breathes */
   fit();document.fonts&&document.fonts.ready.then(fit);let ft;addEventListener("resize",()=>{clearTimeout(ft);ft=setTimeout(fit,120)});
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const tick=()=>{if(!document.hidden){const el=els[Math.random()*9|0];fx(el,Math.random()<.5?"jingle":"glim")}setTimeout(tick,600+Math.random()*900)};tick()}
 }
