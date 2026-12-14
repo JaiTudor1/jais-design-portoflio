@@ -37,7 +37,7 @@ section{padding:clamp(72px,10vw,140px) 0}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 
 /* ---------- Nav: full-bleed segmented bar, equal cells split by rules ---------- */
-nav{position:sticky;top:0;z-index:20;background:var(--plum);border-bottom:2px solid var(--pink)}
+nav{position:sticky;top:0;z-index:20;background:var(--plum)}
 nav .bar{display:block}
 .links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 nav .cell{display:flex;align-items:center;gap:8px;padding:0 clamp(20px,2.4vw,40px);min-height:88px;border-left:2px solid var(--pink);text-decoration:none;font:800 clamp(20px,1.8vw,28px)/1 var(--display);letter-spacing:.01em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:background .18s,color .18s}
@@ -45,7 +45,7 @@ nav .cell{display:flex;align-items:center;gap:8px;padding:0 clamp(20px,2.4vw,40p
 nav .cell:hover,nav .cell:focus-visible{color:var(--pink)}
 nav .cell{border-left:0!important;position:relative}
 /* scroll progress: a coral bar under each section's link fills as you read that section */
-nav .cell .pg{position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+nav .cell .pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
 @media(max-width:760px){nav .cell .pg{display:none}}
 nav .cell:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
 @media(max-width:900px){nav .cell{min-height:60px;padding-inline:12px;justify-content:center;font-size:19px}}
