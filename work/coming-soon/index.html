@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capturing homebuyer demand before the homes exist · Jai Jones</title>
+<meta name="description" content="Case study: an adaptive landing page for Lennar's new-construction communities that grows with the information available, from a pin on a map to move-in ready.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@view-transition{navigation:auto}
+:root{
+  --plum:#2a1029;--plum2:#3d1538;--wine:#55204d;--mauve:#b86a9d;--pink:#eaa6c9;--lav:#c9b6ea;
+  --coral:#e8456e;--orange:#f07a3a;--sand:#e2b26b;--ink:#f8ecf3;
+  --key:var(--sand); /* this project's key color */
+  --display:"Big Shoulders Display",Impact,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --navh:72px;--pad:clamp(20px,4vw,56px);--e:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 16px)}
+body{background:var(--ink);color:var(--plum);font:400 18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+.mono{font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* nav: same bar as the homepage */
+nav{position:sticky;top:0;z-index:20;background:var(--plum);display:flex;align-items:stretch;justify-content:space-between;min-height:var(--navh)}
+nav a{display:flex;align-items:center;gap:10px;padding:0 var(--pad);text-decoration:none;font:800 clamp(18px,1.6vw,24px)/1 var(--display);text-transform:uppercase;color:var(--ink);letter-spacing:.01em;position:relative}
+nav a:hover{color:var(--pink)}
+nav .pg{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--coral);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+nav .r{display:flex;gap:clamp(20px,2.2vw,32px);padding-right:var(--pad)}nav .r a{padding:0}
+nav .rb{background:var(--pink);color:var(--plum);border-radius:99px;padding:.42em 1em .38em}
+@media(max-width:620px){nav .hide-s{display:none}}
+
+/* textures shared with the homepage: grain + dot grid */
+.tex{position:relative;isolation:isolate}
+.tex::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(42,16,41,.22) 1.1px,transparent 1.3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .165 0 0 0 0 .063 0 0 0 0 .161 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:22px 22px,160px 160px}
+
+/* ---------- cover ---------- */
+.cover{background:var(--key);min-height:calc(86svh - var(--navh));display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,80px) var(--pad);overflow:hidden;view-transition-name:case-cover}
+.cover .meta{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.cover h1{font:900 clamp(44px,5.6vw,96px)/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em;max-width:13ch}
+.cover .dek{font:400 clamp(22px,2.2vw,32px)/1.25 var(--serif);max-width:30ch;margin-top:28px}
+.cover .cue{margin-top:40px;display:inline-flex;gap:10px;align-items:center}
+.cover .cue i{font-style:normal;animation:bob 1.6s var(--e) infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.seal{position:absolute;right:-70px;top:-70px;width:260px;opacity:.9;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cover-art{position:relative;justify-self:center}
+.rise{opacity:0;transform:translateY(28px);animation:rise .9s var(--e) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* phone mock used on the cover and in the signature moment */
+.phone{width:300px;aspect-ratio:9/19;min-height:0;overflow:hidden;border-radius:28px;background:var(--plum);padding:10px;box-shadow:0 40px 80px -30px rgba(42,16,41,.55)}
+.screen{height:100%;border-radius:18px;background:#fff;color:var(--plum);font:400 11px/1.4 var(--sans);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column;position:relative}.screen::-webkit-scrollbar{display:none}
+.screen>*{flex:none}.screen .mp-top{padding-top:16px}.screen .g-cta{margin-top:auto}
+.g-hero{position:relative;height:120px;overflow:hidden}.g-hero .mp-hero{height:100%}
+.g-lbl{position:absolute;left:10px;bottom:10px;font:700 8px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:99px;background:var(--sand);color:var(--plum)}
+.g-photos{position:absolute;inset:0;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#fff;opacity:0;transition:opacity .6s}
+.g-photos i:first-child{grid-row:1/3;background:linear-gradient(160deg,var(--sand),var(--orange))}.g-photos i:nth-child(2){background:linear-gradient(var(--lav),var(--mauve))}.g-photos i:nth-child(3){background:linear-gradient(200deg,var(--pink),var(--wine))}
+.g-photos .g-lbl{background:#fff}
+.phone[data-s="3"] .g-photos{opacity:1}
+.phone[data-s="1"] [data-from]{display:none}.phone[data-s="2"] [data-from="3"]{display:none}.phone:not([data-s="1"]) [data-only="1"]{display:none}
+.scr-top{display:flex;justify-content:space-between;align-items:center}
+.scr-top b{font:900 20px/1 var(--display);text-transform:uppercase}
+.tag{display:inline-block;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:99px;background:var(--plum);color:var(--ink)}
+.mod{display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s var(--e),opacity .5s}
+.mod>div{overflow:hidden;min-height:0}
+.phone[data-s] .mod[data-in]{grid-template-rows:0fr;opacity:0}
+.phone[data-s="1"] .mod[data-in="1"],.phone[data-s="2"] .mod:is([data-in="1"],[data-in="2"]),.phone[data-s="3"] .mod[data-in]{grid-template-rows:1fr;opacity:1}
+.map{height:120px;border-radius:16px;background:var(--lav);position:relative;overflow:hidden;transition:height .7s var(--e)}
+.map::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(42,16,41,.12) 38px 40px),repeating-linear-gradient(0deg,transparent 0 38px,rgba(42,16,41,.12) 38px 40px)}
+.map svg{position:absolute;left:50%;top:50%;width:34px;transform:translate(-50%,-60%)}
+.render{height:130px;border-radius:16px;background:radial-gradient(120% 100% at 20% 90%,var(--wine),var(--plum2) 40%,var(--plum));display:flex;align-items:flex-end;padding:12px}
+.render .tag{background:var(--sand);color:var(--plum)}
+.btn{display:block;text-align:center;font:700 13px/1 var(--sans);padding:12px;border-radius:99px;background:var(--coral);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.plans i{height:58px;border-radius:10px;background:var(--pink)}
+.plans i:nth-child(2){background:var(--mauve)}.plans i:nth-child(3){background:var(--orange)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.facts span{background:#fff;border-radius:10px;padding:7px 8px;font:400 15px/1 var(--serif)}.facts i{display:block;font:700 8px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--mauve);margin-bottom:4px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:4px}.gal i{height:34px;border-radius:8px;background:var(--sand)}.gal i:nth-child(2){background:var(--lav)}.gal i:nth-child(3){background:var(--pink)}.gal i:nth-child(4){background:var(--mauve)}.gal i:nth-child(5){background:var(--orange)}
+.fp{display:flex;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:6px 8px}.fp svg{width:46px;flex:none}.fp span{font:500 10px/1.3 var(--sans)}.fp b{display:block;font:400 15px/1 var(--serif)}
+.rows span{display:flex;justify-content:space-between;font:500 10px/1 var(--sans);padding:6px 2px;border-top:1px solid rgba(42,16,41,.14)}.rows em{font-style:normal;font-weight:700}
+.line{height:10px;border-radius:5px;background:rgba(42,16,41,.14)}
+.line.s{width:60%}
+.ready{display:flex;gap:6px}
+.ready span{flex:1;min-height:60px;border-radius:10px;background:var(--plum);color:var(--ink);font:700 9px/1.2 var(--mono);text-transform:uppercase;padding:8px}
+
+/* ---------- brief strip (overview) ---------- */
+.brief{background:var(--plum);color:var(--ink);padding:clamp(48px,6vw,88px) var(--pad)}
+.brief .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 24px;border-top:2px solid var(--pink);padding-top:28px}
+.brief dt{color:var(--pink);margin-bottom:10px}
+.brief dd{font:500 17px/1.35 var(--sans)}
+.brief .short{display:grid;grid-template-columns:auto 1fr;gap:24px 48px;margin-top:56px;align-items:start}
+.brief .short p{font:400 clamp(24px,2.4vw,36px)/1.25 var(--serif);max-width:42ch}
+@media(max-width:1000px){.brief .grid{grid-template-columns:repeat(2,1fr)}.brief .short{grid-template-columns:1fr}}
+
+/* honesty chips and placeholders */
+.chip{display:inline-block;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:99px;border:1.5px solid currentColor;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tbd{background:rgba(234,166,201,.28);border-bottom:2px dashed var(--coral);padding:0 .15em;border-radius:3px}
+.brief .tbd{background:rgba(234,166,201,.16);border-color:var(--pink)}
+
+/* ---------- body layout: chapter rail + content ---------- */
+.body{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,4vw,64px);padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.rail{position:sticky;top:calc(var(--navh) + 40px);align-self:start;padding-top:96px}
+.rail ol{list-style:none;padding:0;display:grid;gap:0}
+.rail a{display:block;text-decoration:none;padding:12px 0 12px 22px;position:relative}
+.rail a>span{opacity:.55;transition:opacity .3s}.rail a.on>span,.rail a:hover>span{opacity:1}
+.rail a span{display:block;font:800 20px/1 var(--display);text-transform:uppercase;margin-top:4px}
+.rail a i{position:absolute;left:0;top:0;bottom:0;width:3px;background:rgba(42,16,41,.12)}
+.rail a i::after{content:"";position:absolute;inset:0;background:var(--coral);transform-origin:50% 0;transform:scaleY(var(--p,0))}
+.rail .back{margin-top:28px;opacity:1}
+@media(max-width:900px){.body{grid-template-columns:1fr}.rail{display:none}}
+
+.ch{padding:96px 0 40px;border-bottom:1px solid rgba(42,16,41,.12)}
+.ch:last-child{border-bottom:0}
+.ch>.mono,.sub>.mono{color:var(--mauve)}
+.ch h2{font:900 clamp(44px,6vw,96px)/.9 var(--display);text-transform:uppercase;margin:14px 0 28px;max-width:14ch}
+.ch p.lede{font:400 clamp(22px,2vw,30px)/1.3 var(--serif);max-width:50ch}
+.ch p{max-width:60ch}
+.ch p+p{margin-top:14px}
+
+/* pull quote */
+.quote{margin:72px 0 24px;padding:8px 0 8px clamp(28px,4vw,56px);border-left:3px solid var(--coral);position:relative;max-width:900px}
+.quote::before{content:"\201C";position:absolute;left:clamp(20px,3.4vw,48px);top:0;font:400 clamp(150px,15vw,240px)/.75 var(--serif);color:var(--coral)}
+.quote blockquote{margin:0;padding-top:clamp(44px,5vw,76px);font:italic 400 clamp(34px,4.4vw,64px)/1.08 var(--serif);color:var(--plum);max-width:22ch}
+.quote figcaption{margin-top:24px;color:var(--mauve)}
+
+/* insight cards */
+.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
+.insight{border-radius:24px;padding:32px;background:var(--lav);min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.insight:nth-child(2){background:var(--pink)}
+.insight b{font:900 clamp(56px,6vw,96px)/.85 var(--display)}
+.insight p{font:500 19px/1.35 var(--sans);margin-top:18px}
+@media(max-width:760px){.insights{grid-template-columns:1fr}}
+
+/* the turn: decision card */
+.turn{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{border-radius:22px;padding:26px;border:2px solid rgba(42,16,41,.16);display:flex;flex-direction:column;gap:12px;min-height:250px}
+.opt h3{font:800 28px/1 var(--display);text-transform:uppercase}
+.opt .v{margin-top:auto;font:500 15px/1.4 var(--sans)}
+.opt.pick{background:var(--plum);color:var(--ink);border-color:var(--plum);transform:translateY(-10px)}
+.opt.pick .mono{color:var(--sand)}
+.opt{position:relative}.opt.pick{box-shadow:0 0 0 4px var(--coral),0 30px 60px -30px rgba(42,16,41,.6)}.opt.pick .v b{color:var(--pink)}
+.opt .badge{position:absolute;top:-14px;right:22px;display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff!important;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px 7px 10px;border-radius:99px}.opt .badge svg{width:14px;height:14px}
+.opt.alt{opacity:.72}
+.cost{margin-top:24px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.cost .mono{color:var(--coral)}
+@media(max-width:860px){.turn{grid-template-columns:1fr}.opt.pick{transform:none}}
+
+details{margin-top:28px;border-top:2px solid var(--plum);padding-top:16px;max-width:60ch}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 28px/1 var(--display);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:14px}
+
+/* signature: the page that grows (sticky phone + steps) */
+.grow{position:relative;margin-top:8px;height:calc(100svh - var(--navh) + 90vh)}
+.g-pin{position:sticky;top:var(--navh);height:calc(100svh - var(--navh));display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(16px,3vh,32px);box-sizing:border-box;gap:clamp(16px,2.4vw,28px)}
+.g-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center}
+.g-copy{position:relative;min-height:380px}
+.grow .stage{display:flex;align-items:center;justify-content:center}
+
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.grow .stage{flex-direction:column;gap:14px}.grow .stage .phone{height:auto;width:300px;flex:none}
+.g-bar{display:flex;gap:10px;width:100%}.g-bar button{all:unset;cursor:pointer;flex:1;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(42,16,41,.45);transition:color .4s}
+.g-bar button:hover{color:var(--plum)}.g-bar button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}.g-bar i{display:block;height:4px;border-radius:2px;background:rgba(42,16,41,.14);margin-bottom:6px;position:relative;overflow:hidden}
+.g-bar i::after{content:"";position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--e)}
+.grow[data-s="1"] [data-b="1"] i::after,.grow[data-s="2"] :is([data-b="1"],[data-b="2"]) i::after,.grow[data-s="3"] [data-b] i::after{transform:none}
+.grow[data-s="1"] [data-b="1"],.grow[data-s="2"] :is([data-b="1"],[data-b="2"]),.grow[data-s="3"] [data-b]{color:var(--plum)}
+@media (max-height:880px){.g-cap{display:none}}
+@media (min-width:901px){.g-pin{height:auto}}
+@media (min-width:901px) and (max-height:760px){.cover-ph,.mob figure,.grow .stage .phone{zoom:.85}}
+.grow .g-cap{max-width:300px}.g-cap{font-size:11px;letter-spacing:.04em;text-transform:uppercase;text-align:center;max-width:300px;min-height:2.6em;margin:0;color:var(--plum)}.g-cap b{color:var(--coral)}
+/* what's new at this stage stays marked */
+.phone[data-s="2"] :is([data-in="2"]>div,.mp-pill),.phone[data-s="3"] :is([data-in="3"]>div,.g-hero){position:relative;box-shadow:inset 0 0 0 2px var(--coral)}
+.phone[data-s="2"] [data-in="2"]>div::after,.phone[data-s="3"] :is([data-in="3"]>div,.g-hero)::after{content:"New";position:absolute;top:6px;right:6px;z-index:2;font:700 8px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:99px;background:var(--coral);color:var(--ink)}
+.phone[data-s="2"] .mp-tabs [data-from="2"],.phone[data-s="3"] .mp-tabs [data-from="3"]{color:var(--pink)}
+.phone[data-s="2"] .mp-tabs [data-from="2"]::before,.phone[data-s="3"] .mp-tabs [data-from="3"]::before{content:"+ "}
+.pop{animation:pop 1.2s var(--e)}
+@keyframes pop{0%,100%{box-shadow:inset 0 0 0 0 rgba(232,69,110,0)}25%,70%{box-shadow:inset 0 0 0 3px var(--coral)}}
+.mp-tabs span.pop{animation:popt 1.2s var(--e)}@keyframes popt{25%{color:var(--pink)}}
+
+.step .n{font:900 120px/.8 var(--display);color:var(--key);-webkit-text-stroke:2px var(--plum)}
+.step h3{font:900 clamp(40px,4.4vw,64px)/.92 var(--display);text-transform:uppercase;margin:16px 0 14px}
+.step p{max-width:40ch}
+.step ul{margin-top:16px;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}
+.step li{font:700 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-radius:99px;background:rgba(42,16,41,.08)}
+@media(max-width:900px){
+  .grow{height:calc(100svh - var(--navh) + 110vh)}.g-row{grid-template-columns:1fr;gap:10px;justify-items:center}.g-copy{min-height:230px;width:100%}.g-pin{justify-content:flex-start;padding-top:12px;gap:10px}
+  .g-cap{display:none}.grow .stage{gap:8px}
+  .grow .stage .phone{height:auto;width:300px;zoom:.55} /* the whole phone scales down, so its layout matches desktop */
+  .step{justify-content:flex-start}
+  .step .n{font-size:44px}.step h3{font-size:30px;margin:8px 0}.step ul{display:none}
+}
+
+/* impact panel */
+.impact{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
+.metric{border-radius:24px;padding:32px;background:var(--key)}
+.metric:nth-child(2){background:var(--lav)}
+.metric b{display:block;font:900 clamp(64px,7vw,112px)/.85 var(--display)}
+.metric{display:flex;flex-direction:column;align-items:flex-start}.metric p{margin-top:16px;font:500 17px/1.35 var(--sans)}.metric .chip{margin:auto 0 0}.metric p{margin-bottom:24px}
+@media(max-width:860px){.impact{grid-template-columns:1fr}}
+
+/* next project handoff */
+.more{margin-top:96px;padding:clamp(56px,7vw,96px) 0 clamp(48px,6vw,80px);background:var(--plum);color:var(--ink);overflow:hidden}
+.more-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad);margin-bottom:32px}
+.more-head .mono{color:var(--pink)}.more-head h2{font:900 clamp(44px,6vw,96px)/.9 var(--display);text-transform:uppercase;margin-top:12px}
+.more-nav{display:flex;gap:10px}.more-nav button{all:unset;cursor:pointer;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 20px/1 var(--sans);transition:background .3s,color .3s}
+.more-nav button:hover{background:var(--ink);color:var(--plum)}.more-nav button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}.more-nav button:disabled{opacity:.3;cursor:default;background:none;color:var(--ink)}
+.more-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:0 var(--pad) 8px;scrollbar-width:none;scroll-behavior:smooth}.more-track::-webkit-scrollbar{display:none}
+.more-card{flex:0 0 min(420px,82vw);scroll-snap-align:start;position:relative;overflow:hidden;min-height:440px;border-radius:28px;padding:32px;color:var(--plum);text-decoration:none;display:flex;flex-direction:column}
+.more-card h3{font:900 clamp(36px,3.4vw,52px)/.9 var(--display);text-transform:uppercase;margin:14px 0 14px;max-width:11ch;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.more-card p{max-width:30ch}.more-card .tg{margin-top:auto;position:relative;z-index:1;max-width:62%}
+.more-card svg{position:absolute;right:-60px;bottom:-60px;width:220px;opacity:.35;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.more-card:hover h3{transform:translateX(10px)}.more-card:hover svg{transform:rotate(25deg) scale(1.05)}.more-card:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.next{display:block;text-decoration:none;background:var(--orange);color:var(--plum);padding:clamp(56px,8vw,120px) var(--pad);margin-top:96px;position:relative;overflow:hidden}
+.next h2{font:900 clamp(56px,9vw,150px)/.86 var(--display);text-transform:uppercase;max-width:12ch;margin-top:16px;transition:transform .5s var(--e)}
+.next:hover h2{transform:translateX(16px)}
+.next svg{position:absolute;right:-60px;bottom:-80px;width:clamp(220px,28vw,420px);transition:transform 1s var(--e)}
+.next:hover svg{transform:rotate(25deg)}
+.foot{background:var(--plum);color:var(--ink);padding:32px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--pink)}
+
+/* real work imagery */
+.shot{margin:40px 0 0;border-radius:20px;overflow:hidden;background:var(--lav)}
+.shot img{width:100%;height:auto}
+.shot figcaption,.screens figcaption{padding:14px 18px;background:var(--plum);color:var(--ink)}
+.refl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:12px}.refl>div{border-top:2px solid var(--plum);padding-top:18px}.refl .mono{color:var(--mauve)}.refl h3{font:900 clamp(28px,2.6vw,40px)/.95 var(--display);text-transform:uppercase;margin:10px 0 12px}
+@media(max-width:860px){.refl{grid-template-columns:1fr}}
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.gap{border-radius:20px;padding:24px;background:var(--plum);color:var(--ink);min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.gap .mono{color:var(--sand)}
+.gap h3{font:800 clamp(24px,2.2vw,32px)/1 var(--display);text-transform:uppercase}
+.qs{list-style:none;padding:0;counter-reset:q;display:grid;gap:0}
+.qs li{counter-increment:q;display:grid;grid-template-columns:80px 1fr;gap:16px;padding:26px 0;border-top:2px solid var(--plum);font:400 clamp(26px,2.8vw,40px)/1.15 var(--serif)}
+.qs li::before{content:"0" counter(q);font:900 40px/1 var(--display);color:var(--mauve)}
+.turn.two{grid-template-columns:1fr 1fr}
+.mini{margin:6px 0 0;border-radius:14px;overflow:hidden;background:rgba(42,16,41,.08);aspect-ratio:16/10}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.pair .shot{margin-top:0}
+.shot video,.mini video{display:block;width:100%;height:auto}
+.mini video{height:100%;object-fit:cover;object-position:top}
+.sub{margin-top:clamp(56px,8vw,120px);padding-top:clamp(40px,5vw,64px);border-top:2px solid rgba(42,16,41,.12)}.sub-h{font:900 clamp(40px,5vw,72px)/.92 var(--display);text-transform:uppercase;margin:12px 0 18px}
+.mob{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,64px);align-items:center;margin-top:40px}
+.mob figure,.cover-ph{width:300px;margin:0;border-radius:28px;overflow:hidden;border:10px solid var(--plum);background:var(--plum)}.cover-ph{width:300px;box-shadow:0 40px 80px -30px rgba(42,16,41,.55)}
+.mob img{width:100%;height:auto}
+.scroller{aspect-ratio:9/19;position:relative}
+.dec{list-style:none;padding:0;counter-reset:d;display:grid;gap:0;max-width:52ch}
+.dec li:first-child{border-top:0}.dec li{counter-increment:d;display:grid;grid-template-columns:48px 1fr;column-gap:12px;padding:18px 0;border-top:2px solid rgba(42,16,41,.14);font:400 16px/1.45 var(--sans)}
+.dec li::before{content:"0" counter(d);grid-row:span 2;font:900 30px/1 var(--display);color:var(--mauve)}
+.dec b{display:block;font:800 24px/1.05 var(--display);text-transform:uppercase;margin-bottom:6px}
+.metric b{font-size:clamp(44px,4.4vw,72px)}
+@media(max-width:860px){.gaps{grid-template-columns:1fr 1fr}.mob{grid-template-columns:1fr}.mob figure{max-width:300px}.turn.two,.pair{grid-template-columns:1fr}}
+
+/* illustrative mobile page (fictional data) that mirrors the real layout */
+.mp-vp{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#fff}.mp-vp::-webkit-scrollbar{display:none}
+.scroller .mp{background:#fff;color:var(--plum);font:400 11px/1.4 var(--sans)}
+.mp h4{font:400 34px/1 var(--serif);margin:10px 0 8px}
+.mp h5{font:400 22px/1.05 var(--serif);margin:18px 0 8px}
+.mp em{color:var(--mauve)}
+.mp p{margin:0 0 8px}
+.mp-top{display:flex;align-items:center;gap:8px;padding:10px 12px}.mp-top i{width:16px;height:10px;border-top:2px solid;border-bottom:2px solid}.mp-top b{flex:1;font:800 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}.mp-top .o{width:14px;height:14px;border:2px solid;border-radius:50%}
+.mp-search{margin:0 12px 10px;padding:9px 12px;border:1px solid rgba(42,16,41,.2);border-radius:99px;color:rgba(42,16,41,.5)}
+.mp-tabs{position:sticky;top:0;z-index:3;display:flex;gap:14px;padding:10px 12px;background:var(--plum);color:var(--ink);white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-weight:700}.mp-tabs::-webkit-scrollbar{display:none}.mp-tabs span{cursor:pointer;border-bottom:2px solid transparent;padding-bottom:2px;transition:border-color .3s,color .3s}.mp-tabs .on{border-color:var(--pink);color:var(--pink)}
+.mp-hero{height:150px;background:radial-gradient(120% 100% at 20% 90%,var(--wine),var(--plum2) 45%,var(--plum));position:relative;overflow:hidden}.mp-hero svg{position:absolute;right:-20px;bottom:-30px;width:120px}
+.mp-pad{padding:12px}
+.mp-pill{display:inline-block;padding:5px 9px;border-radius:99px;background:rgba(42,16,41,.08);font:700 9px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}.mp-pill.sm{background:var(--lav)}
+.mp-addr{background:rgba(201,182,234,.35);padding:8px;border-radius:6px;font-weight:700;margin:8px 0 12px}
+.mp-call{background:var(--plum);color:var(--ink);border-radius:10px;padding:12px;margin-bottom:10px}.mp-call .mono{font-size:9px;color:var(--pink)}.mp-call p{margin:6px 0 10px}
+.mp-btn{display:block;text-align:center;padding:9px;border-radius:99px;background:var(--coral);color:var(--ink);font-weight:700}.mp-btn.dk{background:var(--plum)}
+.mp-facts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mp-facts div{border:1px solid rgba(42,16,41,.18);border-radius:8px;padding:8px}.mp-facts span{display:block;font:700 8px/1.2 var(--mono);text-transform:uppercase;color:var(--mauve);margin-bottom:4px}.mp-facts b{font:400 18px/1.05 var(--serif)}
+.mp-band{background:var(--ink);padding:14px 12px}
+.mp-map{height:150px;border-radius:10px;background:var(--lav);position:relative;overflow:hidden;margin:8px 0}.mp-map::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(35deg,transparent 0 30px,rgba(42,16,41,.14) 30px 33px)}.mp-map b{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--coral)}.mp-map svg{position:absolute;left:46%;top:36%;width:24px}
+.mp-card{background:#fff;border-radius:8px;padding:10px}.mp-card b{display:block;margin-bottom:4px}
+.mp-lbl{display:block;font:700 9px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 8px}
+.mp-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mp-img{height:90px;border-radius:8px;background:var(--pink)}.mp-img.b{background:var(--sand)}.mp-img.c{height:110px;background:linear-gradient(var(--lav),var(--mauve));margin-bottom:8px}.mp-img.d{height:120px;background:linear-gradient(135deg,var(--orange),var(--sand))}
+.mp-school{border:1px solid rgba(42,16,41,.18);border-radius:8px;padding:10px}.mp-school b{display:block;margin:6px 0 2px}
+.mp-plans{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:12px;scrollbar-width:none;margin:0 -12px;padding:0 12px}.mp-plans::-webkit-scrollbar{display:none}
+.mp-plan{flex:0 0 86%;scroll-snap-align:start;border:1px solid rgba(42,16,41,.18);border-radius:10px;padding:10px}.mp-plan>b{font:400 18px/1 var(--serif)}.mp-plan .pr{font:700 13px/1.2 var(--sans);margin:6px 0 2px}.mp-plan .sp{font-size:9px;color:rgba(42,16,41,.7)}
+.mp-sel{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.mp-sel .mp-lbl{margin:0}.mp-sel .box{border:1px solid rgba(42,16,41,.25);border-radius:6px;padding:8px;display:flex;justify-content:space-between}
+.mp-fh{display:flex;justify-content:space-between}
+.mp-car{position:relative;overflow:hidden;border-radius:8px;height:110px}.mp-car .tr{display:flex;height:100%;transition:transform .6s var(--e)}.mp-car .tr i{flex:0 0 100%;height:100%}
+.mp-ex.c{background:linear-gradient(var(--lav),var(--mauve))}.mp-ex.e{background:linear-gradient(160deg,var(--sand),var(--orange))}.mp-ex.f{background:linear-gradient(200deg,var(--pink),var(--wine))}
+.mp-car .zm{position:absolute;right:6px;bottom:6px;z-index:1;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px}
+.mp-car .flr{position:absolute;left:6px;top:6px;z-index:1;background:rgba(42,16,41,.08);padding:3px 7px;border-radius:99px;font:700 8px/1.3 var(--mono);text-transform:uppercase}
+.mp-car.fp{background:#fbf6f9;border:1px solid rgba(42,16,41,.12)}.mp-car.fp .mp-fp{margin:0;height:100%;border-radius:0}.mp-fp.b{background-size:18px 18px,30px 30px}
+.mp-nav{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px}.mp-nav .dots{display:flex;gap:4px}.mp-nav .dots i{width:5px;height:5px;border-radius:50%;border:1px solid var(--plum);transition:background .3s}.mp-nav .dots i.on{background:var(--plum)}.mp-nav .arr{display:flex;gap:4px}.mp-nav .arr b{width:20px;height:20px;border-radius:50%;border:1px solid rgba(42,16,41,.2);display:grid;place-items:center;cursor:pointer;font-size:12px;background:#fff}
+.mp-plan .mp-btn{margin-top:8px}.mp-fp{height:90px;margin:8px 0;border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 24px,rgba(42,16,41,.25) 24px 25px),repeating-linear-gradient(0deg,transparent 0 24px,rgba(42,16,41,.25) 24px 25px)}
+.mp-am{list-style:none;padding:0;margin:0}.mp-am li{padding:8px 0;border-bottom:1px solid rgba(42,16,41,.12)}.mp-am li{display:flex;align-items:center;gap:8px}.mp-am svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--mauve);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mp-faq span{display:block;padding:9px 0;border-bottom:1px solid rgba(42,16,41,.12)}.mp-faq span::after{content:"+";float:right}
+.mp-sticky{position:sticky;bottom:0;z-index:3;padding:10px 12px 12px;background:rgba(255,255,255,.94);border-top:1px solid rgba(42,16,41,.1);box-shadow:0 -6px 16px -10px rgba(42,16,41,.3)}
+.mp-sticky{transform:translateY(110%);opacity:0;transition:transform .45s var(--e),opacity .3s}.mp-sticky.show{transform:none;opacity:1}
+.mp-foot{background:var(--plum);color:var(--ink);padding:16px 12px}.mp-foot b{font:800 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+
+/* desktop page recreations (fictional content), sized in container units so they scale with their frame */
+.dm{aspect-ratio:16/10;container-type:size;position:relative;overflow:hidden;background:#fff;color:var(--plum);font-family:var(--sans)}
+.mini .dm{aspect-ratio:auto;height:100%}
+.dm-bar{position:absolute;inset:0 0 auto;height:4cqw;background:var(--ink);display:flex;gap:.8cqw;align-items:center;padding:0 1.6cqw;z-index:2;border-bottom:1px solid rgba(42,16,41,.1)}.dm-bar i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:rgba(42,16,41,.25)}
+.dm-pg{position:absolute;top:0;left:0;right:0;animation:dmscroll 16s var(--e) infinite}
+@keyframes dmscroll{0%,18%{transform:translateY(0)}48%,68%{transform:translateY(calc(-100% + 100cqh))}92%,100%{transform:translateY(0)}}
+.dm h6{font:800 3.4cqw/1 var(--display);text-transform:uppercase;margin:0 0 1.4cqw}.dm h6.serif{font:400 4.4cqw/1 var(--serif);text-transform:none}.dm em{color:var(--mauve)}
+.dm p{margin:0}
+.dm-stick{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:1.8cqw 3cqw;background:var(--ink);border-top:2px solid var(--coral);box-shadow:0 -1.2cqw 3cqw rgba(42,16,41,.18);font-size:1.4cqw}.dm-stick .dm-btn{background:var(--coral);color:#fff}
+.dm-pg.split{right:40%;border-right:1px solid rgba(42,16,41,.1)}.dm-pg.split .dm-dark{grid-template-columns:1fr}.dm-pg.split .dm-dark>div:empty{display:none}.dm-pg.split .dm-cols{grid-template-columns:1fr}
+.dm-float{position:absolute;right:3cqw;top:6cqw;width:34%;z-index:3;box-shadow:0 2cqw 5cqw -1cqw rgba(42,16,41,.35)}
+.dm-pin{position:absolute;right:3cqw;bottom:9.5cqw;z-index:3;background:var(--plum);color:var(--ink);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px;animation:pinb 2.4s var(--e) infinite}
+@keyframes pinb{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.fic{margin:18px 0 0;max-width:46ch;font-size:12px;line-height:1.5;letter-spacing:.02em;color:var(--plum);opacity:.85}.fic b{display:inline-block;margin-right:8px;padding:3px 7px;border-radius:99px;background:var(--plum);color:var(--sand);font-size:10px;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+.fic-f{flex-basis:100%;opacity:.7;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dm-pin{animation:none}}
+.dm-head{display:flex;align-items:center;gap:2cqw;padding:1.6cqw 3cqw}.dm-head b{font:800 1.8cqw/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}.dm-search{flex:1;height:3cqw;border:1px solid rgba(42,16,41,.2);border-radius:99px}.dm-cta{background:var(--plum);color:var(--ink);font-size:1.4cqw;padding:.9cqw 1.8cqw;border-radius:99px}
+.dm-crumb{font-size:1.2cqw;padding:0 3cqw 1.4cqw;color:rgba(42,16,41,.6)}
+.dm-banner{background:var(--lav);text-align:center;padding:5cqw 3cqw}.dm-banner p{font-size:1.5cqw;margin:0 0 2cqw}
+.dm-btn{display:inline-block;background:var(--plum);color:var(--ink);font-size:1.3cqw;padding:1cqw 2.2cqw;border-radius:99px;font-weight:700}.dm-btn.lt{background:var(--ink);color:var(--plum)}.dm-btn.ghost{background:none;border:1px solid var(--plum);color:var(--plum)}
+.dm-nav{display:flex;gap:3cqw;background:var(--plum);color:var(--ink);font-size:1.3cqw;padding:1.4cqw 3cqw}
+.dm-cols{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:3cqw}.dm-img{border-radius:1cqw;background:linear-gradient(160deg,var(--sand),var(--orange));min-height:16cqw}.dm-img.dk{background:linear-gradient(160deg,var(--pink),var(--mauve));min-height:22cqw}
+.dm-l{height:1.1cqw;border-radius:1cqw;background:rgba(42,16,41,.14);margin:0 0 1cqw!important}.dm-l.s{width:60%}.dm-l.lt{background:rgba(248,236,243,.3)}
+.dm-empty{height:40cqw}.dm-foot{height:10cqw;background:var(--plum)}
+.dm-dark{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-items:center;background:radial-gradient(120% 100% at 20% 90%,var(--wine),var(--plum2) 45%,var(--plum));color:var(--ink);padding:5cqw 4cqw}
+.dm-lbl{display:block;font:700 1.2cqw/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1.6cqw;color:var(--sand)}
+.dm-form{background:#fff;color:var(--plum);border-radius:1.2cqw;padding:2.4cqw;display:flex;flex-direction:column;gap:1.2cqw}.dm-form b{font:400 2.4cqw/1 var(--serif)}
+.dm-chk{display:flex;gap:1cqw}.dm-chk i{flex:1;height:5cqw;border-radius:.8cqw;border:1px solid rgba(42,16,41,.2)}.dm-chk i:first-child{background:var(--lav)}
+.dm-in{height:3.4cqw;border-radius:.6cqw;border:1px solid rgba(42,16,41,.2)}
+.dm-sec{padding:4cqw}
+.dm-icons{display:flex;gap:2cqw;margin-bottom:2cqw}.dm-icons i{width:6cqw;height:6cqw;border-radius:50%;background:var(--lav)}
+.dm-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}.dm-tri i{height:16cqw;border-radius:1cqw;background:var(--pink)}.dm-tri i:nth-child(2){background:var(--sand)}.dm-tri i:nth-child(3){background:var(--lav)}
+.dm-facts{display:grid;grid-template-columns:repeat(6,1fr);gap:1.4cqw;padding:2.4cqw 4cqw;background:var(--ink)}.dm-facts span{display:block;height:.9cqw;width:60%;background:rgba(42,16,41,.2);border-radius:1cqw;margin-bottom:.8cqw}.dm-facts b{font:400 1.9cqw/1.1 var(--serif)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.cover{grid-template-columns:1fr}.cover-art{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.rise{opacity:1;transform:none}}
+
+/* round 2 fixes: gap lines, answered questions, hard call, verdict */
+.gap p{font:400 15px/1.4 var(--sans);margin:14px 0 0;opacity:.85}
+.gap{justify-content:flex-start;gap:6px}.gap .mono{margin-bottom:auto;padding-bottom:18px}
+.qs li>span{display:block}
+.qa{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font:600 16px/1.3 var(--sans);color:var(--plum);text-decoration:none}
+.qa i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--plum);color:var(--ink);padding:5px 9px;border-radius:99px}
+.qa:hover{color:var(--coral)}
+.hardcall{margin-top:32px;border-left:4px solid var(--coral);padding:6px 0 6px 22px;max-width:760px}
+.hardcall p{font:500 clamp(18px,1.6vw,22px)/1.45 var(--sans);margin:10px 0 0}
+.verdict{display:flex;align-items:center;gap:22px;margin-top:40px;padding:24px 28px;border-radius:20px;background:var(--plum);color:var(--ink);max-width:760px}
+.verdict b{font:900 clamp(56px,6vw,84px)/.9 var(--display);color:var(--key,var(--lav));display:flex;align-items:baseline;gap:8px}
+.verdict small{white-space:nowrap;font:700 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.verdict p{font:400 clamp(17px,1.5vw,20px)/1.45 var(--sans);margin:0}
+.verdict q{font-style:italic}
+@media(max-width:600px){.verdict{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../../#work"><span aria-hidden="true">←</span> All work<b class="pg" id="pg"></b></a>
+  <div class="r"><a class="hide-s" href="../../#story">About</a><a class="hide-s" href="../../#contact">Connect</a><a href="#"><span class="rb">Résumé ↗</span></a></div>
+</nav>
+
+<header class="cover tex" id="cover">
+  <div>
+    <div class="meta mono rise"><span>Lennar</span><span>Growth design</span><span>2026</span><span>Case study 01</span></div>
+    <h1 class="rise" style="animation-delay:.08s">Capturing homebuyer demand before the homes exist</h1>
+    <p class="dek rise" style="animation-delay:.18s">Coming Soon pages built to drive interest-list conversion and return visits, for buyers who can't yet picture a community that's up to a year from construction.</p>
+    <p class="fic mono rise" style="animation-delay:.24s"><b>Confidentiality</b> Screens are recreated with fictional data to protect company work.</p>
+  </div>
+  <div class="cover-art rise" style="animation-delay:.25s">
+    <figure class="scroller cover-ph"><div class="mp-vp" aria-hidden="true"><div class="mp">
+          <div class="mp-top"><i></i><b>Homebuilder</b><i class="o"></i></div>
+          <div class="mp-search">Search by city, zip or community</div>
+          <div class="mp-tabs"><span class="on" data-go="0">Overview</span><span data-go="1">Why Anytown?</span><span data-go="2">Home designs</span><span data-go="3">Community</span></div>
+          <div class="mp-hero" data-sec="0"><svg viewBox="0 0 260 260"><path d="M130 10l35 85 90 5-70 58 25 87-80-50-80 50 25-87-70-58 90-5z" fill="#e2b26b"/></svg></div>
+          <div class="mp-pad">
+            <span class="mp-pill">Opening fall 2027</span>
+            <h4>Anytown Grove</h4>
+            <p>52 new homes on the quiet north edge of Anytown, minutes from the lake trail and the new town square.</p>
+            <div class="mp-addr">◎ 100 Main Street, Anytown</div>
+            <div class="mp-call"><span class="mono">Home designs revealed</span><p>Explore the 5 home designs coming to Anytown Grove.</p><span class="mp-btn">See home designs →</span></div>
+            <div class="mp-facts"><div><span>Starting price</span><b>$420k–$560k</b></div><div><span>Style</span><b>Single-family</b></div><div><span>Construction</span><b>Nov 2027</b></div><div><span>First move-ins</span><b>Spring 2028</b></div></div>
+          </div>
+          <div class="mp-band" data-sec="1">
+            <h5>Life in <em>Anytown</em></h5>
+            <p>Parks, schools and the town square are all within a short drive.</p>
+            <div class="mp-map"><b style="left:30%;top:28%"></b><b style="left:62%;top:46%"></b><b style="left:44%;top:70%"></b><svg viewBox="0 0 260 260"><path d="M130 22 L240 120 H212 V236 H48 V120 H20 Z" fill="#2a1029"/><rect x="108" y="160" width="44" height="76" fill="#c9b6ea"/></svg></div>
+            <div class="mp-card"><b>Anytown is growing</b><p>A new library and shops are planned within a mile.</p></div>
+          </div>
+          <div class="mp-pad">
+            <span class="mp-lbl">Things to do in Anytown</span>
+            <div class="mp-row"><div class="mp-img a"></div><div class="mp-img b"></div></div>
+            <span class="mp-lbl">Schools in Anytown</span>
+            <div class="mp-school"><span class="mp-pill sm">Public</span><b>Anytown Elementary</b><p>0.8 mi</p></div>
+          </div>
+          <div class="mp-pad mp-fps" data-sec="2">
+            <h5>Homes designed <em>for Anytown</em></h5>
+            <div class="mp-sel"><span class="mp-lbl">Collections</span><span class="box">All collections <i>⌄</i></span></div>
+            <div class="mp-fh"><span class="mp-lbl">Home designs</span><span class="mp-lbl">Filters ⚙</span></div>
+            <div class="mp-plans">
+              <div class="mp-plan"><b>The Aspen</b><p class="pr">From $429,990</p><p class="sp">Single-family · 1,840 ft² · 3 bd · 2 ba · 2 car</p>
+                <span class="mp-lbl">Exteriors</span><div class="mp-car" data-n="3"><div class="tr"><i class="mp-ex c"></i><i class="mp-ex e"></i><i class="mp-ex f"></i></div><span class="zm">⤢</span></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-lbl">Floorplan</span><div class="mp-car fp" data-n="2"><span class="flr">1st floor</span><span class="zm">⊕</span><div class="tr"><i class="mp-fp a"></i><i class="mp-fp b"></i></div></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-btn dk">Follow this home design →</span></div>
+              <div class="mp-plan"><b>The Birch</b><p class="pr">From $468,990</p><p class="sp">Single-family · 2,120 ft² · 4 bd · 2.5 ba · 2 car</p>
+                <span class="mp-lbl">Exteriors</span><div class="mp-car" data-n="3"><div class="tr"><i class="mp-ex e"></i><i class="mp-ex f"></i><i class="mp-ex c"></i></div><span class="zm">⤢</span></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-lbl">Floorplan</span><div class="mp-car fp" data-n="2"><span class="flr">1st floor</span><span class="zm">⊕</span><div class="tr"><i class="mp-fp a"></i><i class="mp-fp b"></i></div></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-btn dk">Follow this home design →</span></div>
+            </div>
+          </div>
+          <div class="mp-band" data-sec="3">
+            <h5>Standard features, <em>no surprises</em></h5>
+            <p>Every Anytown Grove home comes with the same quality finishes.</p>
+            <div class="mp-img d"></div>
+          </div>
+          <div class="mp-pad">
+            <h5>Shared spaces in <em>Anytown Grove</em></h5>
+            <ul class="mp-am"><li><svg viewBox="0 0 24 24"><path d="M2 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 20c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M8 13V5a2 2 0 0 1 4 0M16 13V5a2 2 0 0 0-4 0M8 9h8"/></svg>Swimming pool</li><li><svg viewBox="0 0 24 24"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 3s-4-1-4-3z"/></svg>Dog park</li><li><svg viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>Walking trails</li><li><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Clubhouse</li></ul>
+            <h5>Questions about <em>Anytown Grove</em></h5>
+            <div class="mp-faq"><span>When do sales open?</span><span>Where is the sales office?</span><span>How do I get updates?</span></div>
+          </div>
+          <div class="mp-foot"><b>Homebuilder</b><p>Contact · Careers · FAQ</p></div>
+          <div class="mp-sticky"><span class="mp-btn">Join the interest list</span></div>
+        </div></div></figure>
+  </div>
+  <svg class="seal" viewBox="0 0 260 260" aria-hidden="true"><path d="M130 10l35 85 90 5-70 58 25 87-80-50-80 50 25-87-70-58 90-5z" fill="#2a1029"/></svg>
+</header>
+
+<section class="brief" id="brief" aria-label="Project brief">
+  <dl class="grid">
+    <div><dt class="mono">Company</dt><dd>Lennar</dd></div>
+    <div><dt class="mono">Challenge</dt><dd>Win sign-ups before homes, prices or photos exist</dd></div>
+    <div><dt class="mono">Role</dt><dd>Lead product designer</dd></div>
+    <div><dt class="mono">Timeline</dt><dd>8 weeks</dd></div>
+    <div><dt class="mono">Research</dt><dd>2 prototypes, 30 homebuyers<br>Mobile preference test, 10 users</dd></div>
+    <div><dt class="mono">Result</dt><dd>Validated with buyers, built to grow sign-ups and return visits</dd></div>
+  </dl>
+  <div class="short">
+    <span class="mono" style="color:var(--pink)">The short version</span>
+    <p>Buyers won't sign up for a place they can't picture. So I designed a page that sells the neighborhood first and grows as details arrive. Testing proved the direction before launch, and the research shaped the app and mobile web experiences.</p>
+  </div>
+</section>
+
+<div class="body">
+  <aside class="rail" aria-label="Chapters">
+    <ol>
+      <li><a href="#before"><span class="mono">01</span><span>The gap</span><i></i></a></li>
+      <li><a href="#questions"><span class="mono">02</span><span>The questions</span><i></i></a></li>
+      <li><a href="#turn"><span class="mono">03</span><span>The foundation</span><i></i></a></li>
+      <li><a href="#grow"><span class="mono">04</span><span>Final design</span><i></i></a></li>
+      <li><a href="#outcome"><span class="mono">05</span><span>Outcome</span><i></i></a></li>
+      <li><a href="#reflect"><span class="mono">06</span><span>Reflections</span><i></i></a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <section class="ch" id="before">
+      <span class="mono">01 / The gap</span>
+      <h2 class="rv">A year of empty pages</h2>
+      <p class="lede rv">The old Coming Soon page was a banner, a paragraph and a sign-up button. With so little to see, buyers had no reason to join the interest list or come back.</p>
+      <figure class="shot rv"><video src="media/before.mp4" poster="media/before.jpg" autoplay muted loop playsinline aria-label="The Coming Soon page before the redesign: a grand-opening banner, an interest-list button and little else"></video><figcaption class="mono">The Coming Soon page before the redesign</figcaption></figure>
+      <div class="gaps">
+        <div class="gap rv"><span class="mono">01</span><h3>Weak brand storytelling</h3><p>The page never said what made the community, or Lennar, worth waiting for.</p></div>
+        <div class="gap rv"><span class="mono">02</span><h3>Few reasons to engage</h3><p>A single sign-up button was the only thing to do, so buyers had no reason to stay or return.</p></div>
+        <div class="gap rv"><span class="mono">03</span><h3>Inflexible content modules</h3><p>The layout couldn't add details as they were confirmed, so pages sat unchanged for months.</p></div>
+        <div class="gap rv"><span class="mono">04</span><h3>Wasted empty states</h3><p>Missing content left blank space instead of something worth seeing.</p></div>
+      </div>
+    </section>
+
+    <section class="ch" id="questions">
+      <span class="mono">02 / The questions</span>
+      <h2 class="rv">Three questions to design for</h2>
+      <ol class="qs">
+        <li class="rv"><span>How do you win interest and sign-ups when there's almost nothing to show?<a class="qa" href="#turn"><i class="mono">Answer</i>Lead with the community, then ask <span aria-hidden="true">&darr;</span></a></span></li>
+        <li class="rv"><span>How does the page keep up as a community takes shape?<a class="qa" href="#grow"><i class="mono">Answer</i>One page that grows in three stages <span aria-hidden="true">&darr;</span></a></span></li>
+        <li class="rv"><span>How does it work for both first-time and returning visitors?<a class="qa" href="#grow"><i class="mono">Answer</i>Jump links for returning buyers, follow buttons for new ones <span aria-hidden="true">&darr;</span></a></span></li>
+      </ol>
+    </section>
+
+    <section class="ch" id="turn">
+      <span class="mono">03 / The foundation</span>
+      <h2 class="rv">Content before the ask</h2>
+      <p class="lede rv">To settle the debate with evidence instead of opinion, I built two competing prototypes and tested both with 30 recent and current homebuyers.</p>
+      <aside class="hardcall rv"><span class="mono">The hard call</span><p>Leadership pushed for the interest list first, to capture sign-ups fast. I made the case that buyers need a reason before they share their details, and put both directions in front of buyers to decide.</p></aside>
+      <div class="turn two">
+        <div class="opt alt rv"><span class="mono">Prototype A</span><h3>Interest list first</h3><figure class="mini"><div class="dm" role="img" aria-label="Prototype A recreated with fictional content: the interest list leads the page"><div class="dm-pg split" aria-hidden="true">
+          <div class="dm-dark"><div><span class="dm-lbl">Coming soon · Fall 2027</span><h6 class="serif">Anytown Grove</h6><p class="dm-l lt"></p><p class="dm-l lt s"></p><span class="dm-btn lt">Join the interest list</span></div>
+            <div></div></div>
+          <div class="dm-sec"><h6 class="serif">Anytown Grove <em>at a glance</em></h6><div class="dm-icons"><i></i><i></i><i></i></div><p class="dm-l s"></p><span class="dm-btn ghost">View plans</span></div>
+          <div class="dm-sec"><h6 class="serif">What makes it <em>special</em></h6><div class="dm-tri"><i></i><i></i><i></i></div></div>
+          <div class="dm-sec"><h6 class="serif">Life in <em>Anytown</em></h6><div class="dm-cols" style="padding:0"><div class="dm-img"></div><div><p class="dm-l"></p><p class="dm-l"></p><p class="dm-l s"></p></div></div></div>
+          <div class="dm-foot"></div>
+        </div><div class="dm-form dm-float" aria-hidden="true"><b>Join the interest list</b><div class="dm-chk"><i></i><i></i><i></i></div><span class="dm-in"></span><span class="dm-in"></span><span class="dm-in"></span><span class="dm-btn">Sign up</span></div><span class="dm-pin mono" style="bottom:6cqw;right:9cqw" aria-hidden="true">Sticky form ↑</span></div></figure><p class="v">Leads with the ask. The sign-up form takes center stage, and the community becomes an afterthought.</p></div>
+        <div class="opt pick rv"><span class="badge mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Chosen direction</span><span class="mono">Prototype B</span><h3>Community content first</h3><figure class="mini"><div class="dm" role="img" aria-label="Prototype B recreated with fictional content: community content leads the page"><div class="dm-pg" aria-hidden="true">
+          <div class="dm-dark"><div><span class="dm-lbl">Coming soon · Fall 2027</span><h6 class="serif">Anytown Grove</h6><p class="dm-l lt"></p><p class="dm-l lt s"></p><span class="dm-btn lt">Join the interest list</span></div><div class="dm-img dk"></div></div>
+          <div class="dm-facts"><div><span></span><b>$420k+</b></div><div><span></span><b>Anytown</b></div><div><span></span><b>52 homes</b></div><div><span></span><b>Single-family</b></div><div><span></span><b>Fall 2027</b></div><div><span></span><b>3 schools</b></div></div>
+          <div class="dm-sec"><h6 class="serif">Anytown Grove <em>at a glance</em></h6><div class="dm-icons"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="dm-sec"><h6 class="serif">See what makes Anytown <em>special</em></h6><div class="dm-tri"><i></i><i></i><i></i></div></div>
+          <div class="dm-sec"><h6 class="serif">Homes designed for <em>Anytown</em></h6><div class="dm-tri"><i></i><i></i><i></i></div></div>
+          <div class="dm-foot"></div>
+        </div><div class="dm-stick" aria-hidden="true"><span>Anytown Grove · Opening fall 2027</span><b class="dm-btn">Join the interest list</b></div><span class="dm-pin mono" aria-hidden="true">Sticky CTA ↓</span></div></figure><p class="v"><b>The direction I chose.</b> Prioritizes content and storytelling as the carrot, so buyers want to sign up.</p></div>
+      </div>
+      <div class="verdict rv"><b>26<small>of 30</small></b><p>buyers preferred content first. One said the scrolling interest list felt <q>pushy and sales-y</q>.</p></div>
+      <figure class="quote rv">
+        <blockquote><p>Nobody wants to buy a place they can't picture.</p></blockquote>
+        <figcaption class="mono">What I heard across testing with 30 homebuyers</figcaption>
+      </figure>
+    </section>
+
+    <section class="ch" id="grow">
+      <span class="mono">04 / The final design</span>
+      <h2 class="rv">One page that grows alongside the community</h2>
+      <div class="grow" data-s="1">
+        <div class="g-pin">
+          <div class="g-bar mono" role="group" aria-label="Jump to a stage"><button type="button" data-b="1"><i></i>01 Minimum</button><button type="button" data-b="2"><i></i>02 Taking shape</button><button type="button" data-b="3"><i></i>03 Maximum</button></div>
+        <div class="g-row">
+        <div class="stage">
+          <div class="phone" id="growPhone" data-s="1" role="img" aria-label="The Anytown Grove page at its current stage: minimum content, taking shape or maximum content"><div class="screen mp" aria-hidden="true">
+      <div class="mp-top"><i></i><b>Homebuilder</b><i class="o"></i></div>
+      <div class="mp-tabs"><span class="on">Overview</span><span>Why Anytown?</span><span data-from="2">Community</span><span data-from="3">Home designs</span></div>
+      <div class="g-hero"><div class="mp-hero"><svg viewBox="0 0 260 260"><path d="M130 10l35 85 90 5-70 58 25 87-80-50-80 50 25-87-70-58 90-5z" fill="#e2b26b"/></svg><span class="g-lbl">Lifestyle imagery</span></div><div class="g-photos"><i></i><i></i><i></i><span class="g-lbl">1 / 24 photos</span></div></div>
+      <div class="mp-pad">
+        <span class="mp-pill"><span data-only="1">Coming soon</span><span data-from="2">Opening fall 2027</span></span>
+        <h4>Anytown Grove</h4>
+        <p>New homes on the quiet north edge of Anytown, minutes from the lake trail.</p>
+        <div class="mp-addr" style="margin-bottom:0">◎ 100 Main Street, Anytown</div>
+      </div>
+      <div class="mod" data-in="3"><div><div class="mp-pad" style="padding-top:0"><div class="mp-call" style="margin:0"><span class="mono">Home designs revealed</span><p>Explore the 5 home designs coming to Anytown Grove.</p><span class="mp-btn">See home designs →</span></div></div></div></div>
+      <div class="mod" data-in="2"><div><div class="mp-pad" style="padding-top:0"><div class="mp-facts"><div><span>Homes</span><b>52</b></div><div><span>Style</span><b>Single-family</b></div><div><span>Construction</span><b>Nov 2027</b></div><div><span>First move-ins</span><b>Spring 2028</b></div></div></div></div></div>
+      <div class="mp-band"><h5 style="margin-top:0">Life in <em>Anytown</em></h5><div class="mp-map" style="margin-bottom:0"><b style="left:30%;top:28%"></b><b style="left:62%;top:46%"></b><b style="left:44%;top:70%"></b><svg viewBox="0 0 260 260"><path d="M130 22 L240 120 H212 V236 H48 V120 H20 Z" fill="#2a1029"/><rect x="108" y="160" width="44" height="76" fill="#c9b6ea"/></svg></div></div>
+      <div class="mp-pad"><span class="mp-lbl" style="margin-top:0">Things to do in Anytown</span><div class="mp-row"><div class="mp-img a"></div><div class="mp-img b"></div></div></div>
+      <div><div><div class="mp-pad"><h5 style="margin-top:0">Questions about <em>Anytown Grove</em></h5><div class="mp-faq"><span>When do sales open?</span><span>What's included in every home?</span></div></div></div></div>
+      <div class="mod" data-in="2"><div><div class="mp-pad"><h5 style="margin-top:0">Shared spaces in <em>Anytown Grove</em></h5><ul class="mp-am"><li>Swimming pool</li><li>Walking trails</li><li>Clubhouse</li></ul></div></div></div>
+      <div class="mod" data-in="3"><div><div class="mp-pad"><h5 style="margin-top:0">Homes designed <em>for Anytown</em></h5><div class="mp-plan" style="border-color:rgba(42,16,41,.18)"><b>The Aspen</b><p class="pr">3 bd · 2 ba · 1,840 ft²</p><span class="mp-lbl">Exteriors</span><div class="mp-car"><div class="tr"><i class="mp-ex c"></i></div></div><span class="mp-lbl">Floorplan</span><div class="mp-car fp"><span class="flr">1st floor</span><div class="tr"><i class="mp-fp a"></i></div></div></div></div></div></div>
+      <div class="mp-sticky show g-cta"><span class="mp-btn">Join the interest list</span></div>
+      </div></div>
+          <p class="g-cap mono" id="growCap" aria-live="polite">Starts with: neighborhood, lifestyle, FAQs, interest list</p>
+        </div>
+        <div class="g-copy">
+          <div class="step" data-s="1"><span class="n">01</span><h3>Minimum content</h3><p>Almost nothing is decided yet. The neighborhood and lifestyle imagery carry the page, so it never looks empty.</p></div>
+          <div class="step" data-s="2"><span class="n">02</span><h3>Taking shape</h3><p>As details are confirmed, the page highlights them: the opening date, the number of homes, the construction timeline and shared amenities. Each new detail gives buyers a reason to come back.</p></div>
+          <div class="step" data-s="3"><span class="n">03</span><h3>Maximum content</h3><p>Returning buyers find something new on every visit: photos, home designs and floorplans. Each reveal adds detail and keeps their excitement building until sales open.</p></div>
+        </div>
+        </div>
+        </div>
+      </div>
+      <div class="sub" id="mobile">
+      <span class="mono">Mobile interaction design</span>
+      <h3 class="sub-h rv">Scannable beats compact</h3>
+      <p class="lede rv">Over 90% of customers search on mobile, so the page had to work there first. In a preference test, 10 participants chose layouts they could scan over compact ones that hid content.</p>
+      <div class="mob">
+        <figure class="rv scroller" role="img" aria-label="Illustrative mobile Coming Soon page for a fictional community, Anytown Grove, scrolling from the hero through neighborhood, floorplans, amenities and FAQs"><div class="mp-vp" aria-hidden="true"><div class="mp">
+          <div class="mp-top"><i></i><b>Homebuilder</b><i class="o"></i></div>
+          <div class="mp-search">Search by city, zip or community</div>
+          <div class="mp-tabs"><span class="on" data-go="0">Overview</span><span data-go="1">Why Anytown?</span><span data-go="2">Home designs</span><span data-go="3">Community</span></div>
+          <div class="mp-hero" data-sec="0"><svg viewBox="0 0 260 260"><path d="M130 10l35 85 90 5-70 58 25 87-80-50-80 50 25-87-70-58 90-5z" fill="#e2b26b"/></svg></div>
+          <div class="mp-pad">
+            <span class="mp-pill">Opening fall 2027</span>
+            <h4>Anytown Grove</h4>
+            <p>52 new homes on the quiet north edge of Anytown, minutes from the lake trail and the new town square.</p>
+            <div class="mp-addr">◎ 100 Main Street, Anytown</div>
+            <div class="mp-call"><span class="mono">Home designs revealed</span><p>Explore the 5 home designs coming to Anytown Grove.</p><span class="mp-btn">See home designs →</span></div>
+            <div class="mp-facts"><div><span>Starting price</span><b>$420k–$560k</b></div><div><span>Style</span><b>Single-family</b></div><div><span>Construction</span><b>Nov 2027</b></div><div><span>First move-ins</span><b>Spring 2028</b></div></div>
+          </div>
+          <div class="mp-band" data-sec="1">
+            <h5>Life in <em>Anytown</em></h5>
+            <p>Parks, schools and the town square are all within a short drive.</p>
+            <div class="mp-map"><b style="left:30%;top:28%"></b><b style="left:62%;top:46%"></b><b style="left:44%;top:70%"></b><svg viewBox="0 0 260 260"><path d="M130 22 L240 120 H212 V236 H48 V120 H20 Z" fill="#2a1029"/><rect x="108" y="160" width="44" height="76" fill="#c9b6ea"/></svg></div>
+            <div class="mp-card"><b>Anytown is growing</b><p>A new library and shops are planned within a mile.</p></div>
+          </div>
+          <div class="mp-pad">
+            <span class="mp-lbl">Things to do in Anytown</span>
+            <div class="mp-row"><div class="mp-img a"></div><div class="mp-img b"></div></div>
+            <span class="mp-lbl">Schools in Anytown</span>
+            <div class="mp-school"><span class="mp-pill sm">Public</span><b>Anytown Elementary</b><p>0.8 mi</p></div>
+          </div>
+          <div class="mp-pad mp-fps" data-sec="2">
+            <h5>Homes designed <em>for Anytown</em></h5>
+            <div class="mp-sel"><span class="mp-lbl">Collections</span><span class="box">All collections <i>⌄</i></span></div>
+            <div class="mp-fh"><span class="mp-lbl">Home designs</span><span class="mp-lbl">Filters ⚙</span></div>
+            <div class="mp-plans">
+              <div class="mp-plan"><b>The Aspen</b><p class="pr">From $429,990</p><p class="sp">Single-family · 1,840 ft² · 3 bd · 2 ba · 2 car</p>
+                <span class="mp-lbl">Exteriors</span><div class="mp-car" data-n="3"><div class="tr"><i class="mp-ex c"></i><i class="mp-ex e"></i><i class="mp-ex f"></i></div><span class="zm">⤢</span></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-lbl">Floorplan</span><div class="mp-car fp" data-n="2"><span class="flr">1st floor</span><span class="zm">⊕</span><div class="tr"><i class="mp-fp a"></i><i class="mp-fp b"></i></div></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-btn dk">Follow this home design →</span></div>
+              <div class="mp-plan"><b>The Birch</b><p class="pr">From $468,990</p><p class="sp">Single-family · 2,120 ft² · 4 bd · 2.5 ba · 2 car</p>
+                <span class="mp-lbl">Exteriors</span><div class="mp-car" data-n="3"><div class="tr"><i class="mp-ex e"></i><i class="mp-ex f"></i><i class="mp-ex c"></i></div><span class="zm">⤢</span></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-lbl">Floorplan</span><div class="mp-car fp" data-n="2"><span class="flr">1st floor</span><span class="zm">⊕</span><div class="tr"><i class="mp-fp a"></i><i class="mp-fp b"></i></div></div>
+                <div class="mp-nav"><span class="dots"><i class="on"></i><i></i></span><span class="arr"><b data-d="-1">‹</b><b data-d="1">›</b></span></div>
+                <span class="mp-btn dk">Follow this home design →</span></div>
+            </div>
+          </div>
+          <div class="mp-band" data-sec="3">
+            <h5>Standard features, <em>no surprises</em></h5>
+            <p>Every Anytown Grove home comes with the same quality finishes.</p>
+            <div class="mp-img d"></div>
+          </div>
+          <div class="mp-pad">
+            <h5>Shared spaces in <em>Anytown Grove</em></h5>
+            <ul class="mp-am"><li><svg viewBox="0 0 24 24"><path d="M2 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 20c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M8 13V5a2 2 0 0 1 4 0M16 13V5a2 2 0 0 0-4 0M8 9h8"/></svg>Swimming pool</li><li><svg viewBox="0 0 24 24"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 3-4 3s-4-1-4-3z"/></svg>Dog park</li><li><svg viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>Walking trails</li><li><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Clubhouse</li></ul>
+            <h5>Questions about <em>Anytown Grove</em></h5>
+            <div class="mp-faq"><span>When do sales open?</span><span>Where is the sales office?</span><span>How do I get updates?</span></div>
+          </div>
+          <div class="mp-foot"><b>Homebuilder</b><p>Contact · Careers · FAQ</p></div>
+          <div class="mp-sticky"><span class="mp-btn">Join the interest list</span></div>
+        </div></div></figure>
+        <ol class="dec">
+          <li class="rv"><b>Facts as cards, not a table</b>Price, home type, start date and move-in sit in four cards, so the basics read at a glance.</li>
+          <li class="rv"><b>Jump links for returning visitors</b>A sticky section bar takes repeat visitors straight to what's new.</li>
+          <li class="rv"><b>One card per home design</b>Exterior and floorplan carousels live inside each card, so buyers swipe through designs without leaving the page.</li>
+          <li class="rv"><b>Interest at the moment of interest</b>Each home design has its own follow button, so buyers sign up after they've looked, not before.</li>
+          <li class="rv"><b>Visibility over clever interactions</b>Key content stays open and in view instead of hiding behind tabs or accordions, so buyers see everything just by scrolling.</li>
+        </ol>
+      </div>
+      </div>
+    </section>
+
+    <section class="ch" id="outcome">
+      <span class="mono">05 / Outcome</span>
+      <h2 class="rv">Validated before launch, built to grow</h2>
+      <p class="lede rv">The strategy changed how four teams plan for a community launch: content is now planned in stages, from minimum to maximum, instead of as one static page. Once live, the page is built to grow interest-list sign-ups and bring buyers back as each community takes shape.</p>
+      <div class="impact">
+        <div class="metric rv"><b>Leading through design</b><p>I used prototypes, buyer research and a clear strategy for the page to align product, email marketing, regional home-building teams and leadership on one shared plan. Design shaped strategic conversations, not just the end-user screens.</p></div>
+        <div class="metric rv"><b>Beyond the page</b><p>The mobile research I led showed buyers want layouts they can scan. Those learnings helped shape the strategy for the app and other mobile web experiences.</p></div>
+      </div>
+    </section>
+
+    <section class="ch" id="reflect">
+      <span class="mono">06 / Reflections</span>
+      <h2 class="rv">What I took away</h2>
+      <div class="refl">
+        <div class="rv"><span class="mono">01</span><h3>Evidence beats opinion</h3><p>The hardest part wasn't the layout. It was competing stakeholder priorities. Putting real buyers in front of two prototypes gave everyone the same evidence, and that's what moved the direction.</p></div>
+        <div class="rv"><span class="mono">02</span><h3>Design the emptiest state first</h3><p>A page that works with almost nothing works with everything. Starting from minimum content made the system hold up at every stage.</p></div>
+        <div class="rv"><span class="mono">03</span><h3>Earn the ask</h3><p>Asking too early costs trust. One buyer called the interest-list-first page pushy, and 26 of 30 chose the page that gave them something first. A sign-up is worth more when the buyer already wants one.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="more" aria-labelledby="more-h">
+  <div class="more-head"><div><span class="mono">Keep reading</span><h2 id="more-h">Next case study</h2></div>
+    </div>
+  <div class="more-track">
+    <a class="more-card" href="../ylopo/" style="background:var(--pink)"><span class="mono">02 · 2025</span><h3>Turning business data into actionable next steps</h3><p>An audit-led redesign of the MaverickRE dashboard, with built-in Rules &amp; Alerts, that tells brokerage managers what needs their attention now.</p><svg viewBox="0 0 260 260" aria-hidden="true"><path d="M130 10l35 85 90 5-70 58 25 87-80-50-80 50 25-87-70-58 90-5z" fill="#2a1029"/></svg></a>
+  </div>
+</section>
+<footer class="foot mono"><a href="../../#work">← All work</a><a href="../../#contact">Connect</a></footer>
+
+<script>
+{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  /* more case studies carousel */
+  const tr=$(".more-track"),nb=$$(".more-nav button");
+  const upd=()=>{if(!nb.length)return;nb[0].disabled=tr.scrollLeft<4;nb[1].disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4};
+  nb.forEach(b=>b.addEventListener("click",()=>{const w=tr.querySelector(".more-card").offsetWidth+20;tr.scrollBy({left:w*b.dataset.d,behavior:"smooth"})}));
+  tr.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});addEventListener("resize",upd);upd();
+  /* reveal on entry */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
+  $$(".rv").forEach(el=>io.observe(el));
+  /* signature: the phone takes the stage of the step in view */
+  const ph=$("#growPhone"),tag=$("#growTag"),steps=$$(".step");
+  const names=["","Minimum content","Taking shape","Maximum content"];
+  /* each step snaps into place, then the phone builds on what it showed: it scrolls to each new part and rings it */
+  const cap=$("#growCap"),caps=["","Starts with: neighborhood, lifestyle, FAQs, interest list","<b>+ New:</b> opening date, community facts, amenities","<b>+ New:</b> photos, home designs, floorplans"];
+  const scr=ph.querySelector(".screen"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur=1,run=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const fresh=s=>[...ph.querySelectorAll(`[data-in="${s}"],.mp-tabs [data-from="${s}"]`),...(s==3?[ph.querySelector(".g-hero")]:[]),...(s==2?[ph.querySelector(".mp-pill")]:[])];
+  const build=async(s,id)=>{await wait(750);
+    const items=fresh(s).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+    for(const el of items){if(id!==run)return;
+      const t=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-80;
+      scr.scrollTo({top:Math.max(0,t),behavior:"smooth"});
+      el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");await wait(1100)}};
+  const setS=s=>{s=+s;if(s===cur)return;const up=s>cur;cur=s;ph.dataset.s=s;ph.closest(".grow").dataset.s=s;cap.innerHTML=caps[s];if(tag)tag.textContent=names[s];
+    steps.forEach(x=>x.classList.toggle("on",x.dataset.s==s));const id=++run;
+    if(!up||calm){scr.scrollTop=0;return}build(s,id)};
+  /* pinned scrollytelling: scroll progress through the section picks the stage; stops sit at 0, .5 and 1 */
+  const grow=ph.closest(".grow"),mob=matchMedia("(max-width:900px)");
+  const navh=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||72;
+  const travel=()=>grow.offsetHeight-grow.querySelector(".g-pin").offsetHeight;
+  const prog=()=>(navh()-grow.getBoundingClientRect().top)/Math.max(1,travel());
+  const stageOf=p=>p<.25?1:p<.75?2:3;
+  const sync=()=>{const s=stageOf(prog());if(s!==cur)setS(s)};
+  ph.dataset.s=1;grow.dataset.s=1;steps[0].classList.add("on");
+  /* a slow eased glide; any new input cancels it */
+  let gl=0,gliding=false;const glide=d=>{if(calm){scrollBy({top:d,behavior:"instant"});return}const y0=scrollY,t0=performance.now(),dur=Math.min(1100,500+Math.abs(d)*.6),id=++gl;gliding=true;
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const f=now=>{if(id!==gl)return;const t=Math.min(1,(now-t0)/dur);scrollTo({top:y0+d*ease(t),behavior:"instant"});if(t<1)requestAnimationFrame(f);else gliding=false};requestAnimationFrame(f)};
+  ["wheel","touchstart","keydown"].forEach(e=>addEventListener(e,()=>{if(gliding){gl++;gliding=false}},{passive:true}));
+  const goTo=k=>{const p=prog();glide((k/2-p)*travel())};
+  /* desktop: when scrolling stops while the section is pinned, settle on a stage, moving one step per gesture */
+  let snapT,home=0;const snap=()=>{if(mob.matches)return;const p=prog();if(p<=0.001||p>=.999)return;
+    const off=p-home/2;let k=home;if(Math.abs(off)>.06)k=Math.max(0,Math.min(2,home+Math.sign(off)*Math.max(1,Math.round(Math.abs(off)*2))));
+    home=k;if(Math.abs(k/2-p)*travel()>4)goTo(k)};
+  $$(".g-bar button").forEach(b=>b.addEventListener("click",()=>{home=b.dataset.b-1;goTo(home);b.setAttribute("aria-current","step")}));
+  ph.addEventListener("pointerdown",()=>run++);scr.addEventListener("wheel",()=>run++,{passive:true});
+  addEventListener("scroll",()=>{requestAnimationFrame(sync);if(gliding)return;clearTimeout(snapT);snapT=setTimeout(()=>{const p=prog();if(p<0||p>1)home=p<0?0:2;snap()},260)},{passive:true});addEventListener("resize",sync);sync();
+  /* chapter rail + page progress, like the homepage nav bars */
+  const chs=$$(".ch"),links=$$(".rail a[href^='#']:not(.back)"),pg=$("#pg");
+  const tick=()=>{const vh=innerHeight;let cur=0;
+    chs.forEach((c,i)=>{const r=c.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.4-r.top)/r.height));links[i].querySelector("i").style.setProperty("--p",p.toFixed(3));if(r.top<vh*.4)cur=i});
+    links.forEach((a,i)=>a.classList.toggle("on",i===cur));
+    const d=document.documentElement;pg.style.setProperty("--p",(scrollY/(d.scrollHeight-vh)).toFixed(3))};
+  addEventListener("scroll",()=>requestAnimationFrame(tick),{passive:true});addEventListener("resize",tick);tick();
+}
+
+/* mobile mock: a real scrolling page with a sticky section bar, live tab highlight and working carousels */
+{
+  document.querySelectorAll(".mp-vp").forEach(vp=>{const tour=!!vp.closest("#mobile");
+    const tabs=[...vp.querySelectorAll(".mp-tabs span")],secs=[...vp.querySelectorAll("[data-sec]")],bar=vp.querySelector(".mp-tabs");
+    const top=el=>el.getBoundingClientRect().top-vp.getBoundingClientRect().top+vp.scrollTop;
+    const hl=()=>{const y=vp.scrollTop+bar.offsetHeight+8;let cur=0;secs.forEach(x=>{if(top(x)<=y)cur=+x.dataset.sec});tabs.forEach((t,i)=>t.classList.toggle("on",i===cur));if(cur!==hl.c){hl.c=cur;bar.scrollTo({left:Math.max(0,tabs[cur].offsetLeft-40),behavior:"smooth"})}};
+    const stk=vp.querySelector(".mp-sticky"),sh=()=>stk&&stk.classList.toggle("show",vp.scrollTop>120);
+    vp.addEventListener("scroll",()=>{hl();sh()},{passive:true});hl();sh();
+    /* carousels: arrows step through slides, dots follow */
+    const go=(car,d)=>{const n=+car.dataset.n,i=((+car.dataset.i||0)+d+n)%n;car.dataset.i=i;car.querySelector(".tr").style.transform=`translateX(${-i*100}%)`;
+      const nav=car.nextElementSibling;nav.querySelectorAll(".dots i").forEach((x,k)=>x.classList.toggle("on",k===i));const f=car.querySelector(".flr");if(f)f.textContent=i?"2nd floor":"1st floor"};
+    vp.querySelectorAll(".mp-nav .arr b").forEach(b=>b.addEventListener("click",()=>{hold();go(b.closest(".mp-nav").previousElementSibling,+b.dataset.d)}));
+    const plans=vp.querySelector(".mp-plans");
+    /* tabs jump to their section, like the real sticky bar */
+    tabs.forEach((t,i)=>t.addEventListener("click",()=>{hold();vp.scrollTo({top:top(secs.find(x=>+x.dataset.sec===i))-bar.offsetHeight,behavior:"smooth"})}));
+    /* auto tour: scroll slowly, stop at the home designs to demo the carousels, loop */
+    let paused=false,until=0,demoDone=false,vis=false,last=0,acc=0;
+    const hold=(ms=6000)=>{until=performance.now()+ms};
+    vp.addEventListener("pointerenter",()=>paused=true);vp.addEventListener("pointerleave",()=>paused=false);
+    vp.addEventListener("wheel",()=>hold(),{passive:true});vp.addEventListener("touchstart",()=>hold(),{passive:true});
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(vp);
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    const demo=async()=>{const [a,b]=plans.querySelectorAll(".mp-plan");const c=a.querySelectorAll(".mp-car");
+      await wait(900);go(c[0],1);await wait(1300);go(c[0],1);await wait(1300);go(c[1],1);await wait(1500);
+      plans.scrollTo({left:b.offsetLeft-12,behavior:"smooth"});await wait(1800);plans.scrollTo({left:0,behavior:"smooth"});go(c[0],1);go(c[1],1);await wait(600)};
+    const fpTop=()=>top(vp.querySelector(".mp-fps .mp-sel"))-bar.offsetHeight-60;
+    const tick=async t=>{const dt=Math.min(50,t-(last||t));last=t;
+      if(vis&&!paused&&t>until){acc+=dt*.06;const step=Math.floor(acc);acc-=step;
+        if(!demoDone&&vp.scrollTop+step>=fpTop()){vp.scrollTop=fpTop();demoDone=true;until=Infinity;await demo();until=performance.now()+400}
+        else if(vp.scrollTop+vp.clientHeight>=vp.scrollHeight-1){until=performance.now()+2500;setTimeout(()=>{vp.scrollTo({top:0,behavior:"smooth"});demoDone=false},2000)}
+        else vp.scrollTop+=step}
+      requestAnimationFrame(tick)};
+    if(tour&&!matchMedia("(prefers-reduced-motion: reduce)").matches){until=performance.now()+1500;requestAnimationFrame(tick)}
+  });
+}
+</script>
+</body>
+</html>
