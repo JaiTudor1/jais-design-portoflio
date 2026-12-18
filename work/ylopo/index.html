@@ -358,6 +358,71 @@ details p{margin-top:14px}
 .verdict p{font:400 clamp(17px,1.5vw,20px)/1.45 var(--sans);margin:0}
 .verdict q{font-style:italic}
 @media(max-width:600px){.verdict{flex-direction:column;align-items:flex-start}}
+/* homepage footer */
+#contact .avail{display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--dim);}
+footer#contact .avail{color: var(--plum); font: 600 15px var(--sans);}
+footer#contact .avail i{box-shadow: 0 0 0 2px var(--plum);}
+#contact .avail i{width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 0 var(--pink); animation: 2s ease 0s infinite normal none running f-ping;}
+footer#contact{background: var(--mauve); color: var(--plum); padding: clamp(48px, 6vw, 80px) 0px 28px; overflow: hidden;}
+footer#contact .wrap{max-width: none; padding: 0px clamp(24px, 5vw, 80px);}
+#contact .fgrid{display: grid; grid-template-columns: minmax(0px, 1.1fr) minmax(0px, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center;}
+@media (max-width: 860px){#contact .fgrid{grid-template-columns: minmax(0px, 1fr);}}
+@media (max-width: 860px){#contact .fart{max-width: 420px; order: -1;}}
+@media (max-width: 560px){#contact .fart{max-width: 240px;}}
+footer#contact h2{font: 900 clamp(96px,17vw,250px)/.82 var(--display); text-transform: uppercase; letter-spacing: -0.01em; margin: 0px;}
+#contact .fopen{font: 500 clamp(22px,2.3vw,34px)/1.2 var(--sans); letter-spacing: -0.02em; margin: clamp(20px, 2.5vw, 32px) 0px 28px;}
+#contact .contact{display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px;}
+#contact .pill{display: inline-flex; align-items: center; gap: 18px; min-height: 64px; padding: 0px 30px; border-radius: 99px; background: var(--plum); color: var(--ink); font: 600 20px var(--sans); text-decoration: none; transition: transform 0.25s;}
+#contact .pill:hover{transform: translateY(-3px);}
+#contact .fart svg{width: 100%; height: auto; overflow: visible;}
+#contact .fart .b{fill: none; stroke: var(--plum); stroke-width: 2.5; stroke-linejoin: round;}
+#contact .fart .d{fill: none; stroke: var(--plum); stroke-width: 1.5; stroke-dasharray: 2, 6; opacity: 0.6;}
+#contact .fart g{animation: 6s ease-in-out 0s infinite normal none running f-bob;}
+#contact .fart g:nth-of-type(2){animation-delay: -2s;}
+#contact .fart g:nth-of-type(3){animation-delay: -4s;}
+#contact .fart g:nth-of-type(4){animation-delay: -1s; animation-duration: 5s;}
+#contact .fart g:nth-of-type(5){animation-delay: -3s; animation-duration: 7s;}
+#contact .fart .sh{fill: var(--plum); stroke: var(--plum); stroke-width: 2.5; stroke-linejoin: round; transform: translate(6px, 6px);}
+#contact .fart .f-orange{fill: var(--orange);}
+#contact .fart .f-pink{fill: var(--pink);}
+#contact .fart .f-lav{fill: var(--lav);}
+#contact .fart .f-sand{fill: var(--sand);}
+#contact .fart .f-coral{fill: var(--coral);}
+#contact .fart .dot{fill: var(--plum); animation: 1.4s ease-in-out 0s infinite normal none running f-typing;}
+#contact .fart .dot:nth-of-type(2){animation-delay: 0.2s;}
+#contact .fart .dot:nth-of-type(3){animation-delay: 0.4s;}
+@media (prefers-reduced-motion: reduce){#contact .fart g,#contact .fart .dot{animation: auto ease 0s 1 normal none running none;}}
+#contact .fine{display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: clamp(40px, 5vw, 64px); padding-top: 24px; border-top: 1px solid color-mix(in srgb,var(--plum) 40%,transparent); font: 500 15px var(--sans);}
+#contact .fine a{display: inline-flex; align-items: center; min-height: 44px; padding: 0px 18px; border: 2px solid var(--plum); border-radius: 99px; text-decoration: none;}
+@media (max-width: 760px){footer#contact{padding-top: var(--mgap);}}
+@media (max-width: 760px){#contact .fine a{flex: 1 1 100%; justify-content: center; min-height: 52px;}}
+@media (min-width: 901px){footer#contact{min-height: calc(100svh - var(--navh));}}
+@media (min-width: 901px){footer#contact{display: flex; flex-direction: column; justify-content: center;}}
+@media (min-width: 901px){footer#contact > *{width: 100%;}}
+@media (min-width: 901px){footer#contact{min-height: 0px; height: calc(100svh - var(--navh)); padding-top: clamp(28px, 5svh, 80px); padding-bottom: clamp(16px, 2.5svh, 28px); display: flex; flex-direction: column;}}
+@media (min-width: 901px){footer#contact > .wrap{flex: 1 1 0%; display: flex; flex-direction: column;}}
+@media (min-width: 901px){footer#contact .fgrid{flex: 0 0 auto; margin-top: auto; align-items: end;}}
+@media (min-width: 901px){footer#contact .fine{margin-top: auto;}}
+@media (min-width: 901px){footer#contact .contact{margin-bottom: clamp(20px, 3.5svh, 48px);}}
+@media (min-width: 901px){footer#contact h2{font-size: clamp(88px, min(17vw, 24svh), 250px);}}
+@media (min-width: 901px){#contact .fart svg{max-height: 40svh;}}
+@media (min-width: 901px){#contact .fopen{font-size: clamp(20px, min(2.3vw, 3.4svh), 34px); margin: clamp(14px, 2.5svh, 32px) 0px clamp(14px, 2.5svh, 28px);}}
+@media (min-width: 901px){#contact .fine{margin-top: clamp(20px, 3svh, 64px); padding-top: clamp(12px, 2svh, 24px);}}
+#contact .pill .pi{width: 20px; height: 20px; fill: none; stroke: var(--pink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s;}
+#contact .pill:hover .pi{transform: scale(1.15);}
+#contact .pill:hover .pi:has(path:only-child){transform: translate(2px, -2px);}
+@keyframes f-ping { 
+  70% { box-shadow: transparent 0px 0px 0px 8px; }
+}
+@keyframes f-typing { 
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(-7px); }
+}
+@keyframes f-bob { 
+  50% { transform: translateY(-10px); }
+}
+footer#contact{--dim:#cfb3c6;--navh:72px;--mgap:56px}
+/* end homepage footer */
 
 /* ---------- Ylopo: product UI recreations (palette only, demo data) ---------- */
 .ui-fit{position:relative;width:100%;overflow:hidden}
@@ -1159,7 +1224,41 @@ details p{margin-top:14px}
   </div>
 </section>
 
-<footer class="foot mono"><a href="../../#work">← All work</a><a href="../../#contact">Connect</a></footer>
+<footer id="contact"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="sgDots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r=".8" fill="#2a1029" fill-opacity=".18"/></pattern><filter id="sgGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .16 0 0 0 0 .06 0 0 0 0 .16 0 0 0 .35 0"/></filter></defs></svg>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h2>Let's<br>talk</h2>
+      </div>
+      <div class="fart" aria-hidden="true">
+        <!-- Original illustration: stacked line-drawn speech bubbles over a dotted ground -->
+        <svg viewBox="0 0 560 440">
+          <path class="d" d="M40 360 L280 430 L540 330 L300 270 Z"/>
+          <path class="d" d="M150 300v80M280 330v100M410 300v70"/>
+          <g><path class="sh" d="M60 70h220a30 30 0 0 1 30 30v90a30 30 0 0 1-30 30H150l-50 40 10-40H60a30 30 0 0 1-30-30v-90a30 30 0 0 1 30-30z"/><path class="b f-orange" d="M60 70h220a30 30 0 0 1 30 30v90a30 30 0 0 1-30 30H150l-50 40 10-40H60a30 30 0 0 1-30-30v-90a30 30 0 0 1 30-30z"/><path class="b" d="M80 125h170M80 160h120"/></g>
+          <g><path class="sh" d="M300 150h180a30 30 0 0 1 30 30v80a30 30 0 0 1-30 30h-30l10 40-50-40H300a30 30 0 0 1-30-30v-80a30 30 0 0 1 30-30z"/><path class="b f-lav" d="M300 150h180a30 30 0 0 1 30 30v80a30 30 0 0 1-30 30h-30l10 40-50-40H300a30 30 0 0 1-30-30v-80a30 30 0 0 1 30-30z"/><clipPath id="fbClip"><path d="M300 150h180a30 30 0 0 1 30 30v80a30 30 0 0 1-30 30h-30l10 40-50-40H300a30 30 0 0 1-30-30v-80a30 30 0 0 1 30-30z"/></clipPath><g clip-path="url(#fbClip)"><rect x="260" y="140" width="260" height="200" filter="url(#sgGrain)"/><rect x="260" y="140" width="260" height="200" fill="url(#sgDots)"/></g><path class="b" d="M300 150h180a30 30 0 0 1 30 30v80a30 30 0 0 1-30 30h-30l10 40-50-40H300a30 30 0 0 1-30-30v-80a30 30 0 0 1 30-30z"/><circle class="dot" cx="340" cy="220" r="9"/><circle class="dot" cx="380" cy="220" r="9"/><circle class="dot" cx="420" cy="220" r="9"/></g>
+          <g><path class="sh" d="M470 40l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/><path class="b f-sand" d="M470 40l8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/></g>
+          <g class="fs1"><circle class="sh" cx="520" cy="150" r="16"/><circle class="b f-coral" cx="520" cy="150" r="16"/></g>
+          <g class="fs2"><rect class="sh" x="22" y="10" width="30" height="30" rx="8"/><rect class="b f-pink" x="22" y="10" width="30" height="30" rx="8"/></g>
+        </svg>
+      </div>
+    </div>
+    <p class="fopen">Open to senior product design roles.</p>
+    <div class="contact">
+      <a class="pill" href="https://www.linkedin.com/in/jaitudor/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a class="pill copy-mail" href="mailto:jai_tudor@yahoo.com" data-email="jai_tudor@yahoo.com"><span class="cm-t">Copy email</span> <svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></a><span class="cm-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+    </div>
+    <div class="fine"><span>© 2026 Jai Jones</span><span class="avail"><i></i>Available for work · Los Angeles or Remote</span><a href="#">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("click",e=>{const a=e.target.closest(".copy-mail");if(!a)return;e.preventDefault();const em=a.dataset.email,t=a.querySelector(".cm-t");
+  const done=()=>{t.textContent="Email copied ✓";a.classList.add("copied");const l=document.querySelector(".cm-live");if(l)l.textContent="Email address copied to clipboard";clearTimeout(a._t);a._t=setTimeout(()=>{t.textContent="Copy email";a.classList.remove("copied")},2200)};
+  const fallback=()=>{const x=document.createElement("textarea");x.value=em;x.setAttribute("readonly","");x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();ok?done():(t.textContent=em,a.classList.add("copied"),clearTimeout(a._t),a._t=setTimeout(()=>{t.textContent="Copy email";a.classList.remove("copied")},6000))}; /* clipboard blocked (some embeds/browsers): show the address so it can be read or selected */
+  navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(em).then(done,fallback):fallback()});
+</script>
+
 <script>
 {
   const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
