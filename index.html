@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jai Jones · Product designer</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<meta name="claude:search" content="A rough first draft of a product designer's portfolio landing page. Visitors scroll through a bold hero, selected case studies, an AI workflow section, a career timeline and a contact footer. It uses a deep plum palette with pink, coral and orange accents, oversized condensed type and playful motion. A personal UX portfolio website.">
+<meta name="description" content="Jai Jones is a senior product designer who uses AI to explore, prototype and ship. Selected work from Lennar and Ylopo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jai Jones">
+<meta property="og:title" content="Jai Jones · Product designer">
+<meta property="og:description" content="Jai Jones is a senior product designer who uses AI to explore, prototype and ship. Selected work from Lennar and Ylopo.">
+<meta property="og:url" content="https://jaitudor.com/">
+<meta property="og:image" content="https://jaitudor.com/assets/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -145,7 +154,7 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .card{min-height:440px}
 @media(max-width:860px){.card,.card:first-child,.card:nth-child(2),.card:nth-child(3),.card:nth-child(n+3){grid-column:span 6;min-height:320px}}
 .card:hover{transform:translateY(-8px) rotate(-.6deg)}
-.card .yr{font:700 14px var(--sans);opacity:.7}
+.card .yr{font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .card h3{font:900 clamp(30px,3.6vw,52px)/.95 var(--display);text-transform:uppercase;max-width:none;text-wrap:balance} /* max 2 lines */
 @media(max-width:360px){.card h3{font-size:26px}}
 
@@ -173,7 +182,10 @@ footer .avail i{box-shadow:0 0 0 2px var(--plum)}
 .dev .ph .scr{border-radius:14px;font-size:10px}.dev .ph .scr.img{font-size:0}
 .card:hover .dev .ph,.card:focus-visible .dev .ph{transform:translateY(-14%) rotate(3deg)}
 .card:hover .dev,.card:focus-visible .dev{transform:translateY(6%) rotate(-1deg) scale(1.03)}
-@media(max-width:860px){.card>div{max-width:none}.dev{position:relative;right:auto;width:88%;margin:28px -4% calc(-1*clamp(22px,3vw,36px)) auto;transform:translateY(14%) rotate(-3deg)}.card:hover .dev{transform:translateY(4%) rotate(-1deg)}}
+/* keeps the phone clear of the impact numbers on laptops */
+@media(min-width:861px) and (max-width:1320px){.card>div{max-width:50%}.dev{width:36%}}
+@media(min-width:861px) and (max-width:1100px){.dev{width:31%}}
+@media(max-width:860px){.card>div{max-width:none}.card>div:first-child{padding-right:64px}.dev{position:relative;right:auto;width:88%;margin:28px -4% calc(-1*clamp(22px,3vw,36px)) auto;transform:translateY(14%) rotate(-3deg)}.card:hover .dev{transform:translateY(4%) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.dev{transition:none}}
 .card:hover .shape{transform:rotate(90deg) scale(1.15)}
 
@@ -533,7 +545,7 @@ nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(
       </div>
       <div class="ab-cols rv">
         <div><h3>Practice</h3><ol><li>Product design</li><li>AI-first prototyping</li><li>UX strategy</li><li>Design systems</li></ol></div>
-        <div><h3>8+ years experience</h3><ul><li>Lennar<span>Senior product designer</span></li><li>Zillow<span>Product designer</span></li><li>Startups<span>Product designer</span></li></ul></div>
+        <div><h3>8+ years experience</h3><ul><li>Lennar<span>Senior product designer</span></li><li>Ylopo<span>Senior product designer</span></li><li>Zillow<span>Product designer II</span></li><li>Startups<span>Product designer</span></li></ul></div>
         <div><h3>Outside work</h3><ul class="emo-list"><li><i class="emo" aria-hidden="true">🤝</i>Community builder</li><li><i class="emo" aria-hidden="true">🗂️</i>Organization freak</li><li><i class="emo" aria-hidden="true">🧶</i>Hobby hoarder</li><li><i class="emo" aria-hidden="true">📚</i>Lifelong learner</li></ul></div>
       </div>
       <div class="scue on ab-cue" aria-hidden="true">Connect<svg viewBox="0 0 14 14"><path d="M7 1v11M2 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
@@ -576,8 +588,8 @@ nav .cell.cta .rb{display:inline-flex;align-items:center;gap:8px;background:var(
 {
 /* ---------- Content (edit here) ---------- */
 const work=[
-  {yr:"2026",t:"Capturing homebuyer demand before the homes exist",d:"A landing page for new-construction communities that grows with the information available, from a pin on a map to move-in ready.",tags:["Lennar","Growth","Strategy"],impact:[{n:"26/30",l:"buyers chose the new direction"},{n:"4",l:"teams aligned on one plan"}],phone:1,img:"assets/work/coming-soon-desktop.jpg",phoneImg:"assets/work/coming-soon-mobile.jpg",bg:"var(--lav)",href:"work/coming-soon/"},
-  {yr:"2025",t:"Turning business data into actionable next steps",d:"An audit-led redesign of the MaverickRE dashboard, with built-in Rules & Alerts, that tells brokerage managers what needs their attention now.",tags:["Ylopo","Enterprise","Systems"],impact:[{n:"+43%",l:"customer satisfaction"},{n:"−17%",l:"user attrition"}],phone:1,img:"assets/work/ylopo-desktop.jpg",phoneImg:"assets/work/ylopo-mobile.jpg",bg:"var(--pink)",href:"work/ylopo/"},
+  {yr:"2026",lab:"Growth design",t:"Capturing homebuyer demand before the homes exist",d:"A landing page for new-construction communities that grows with the information available, from a pin on a map to move-in ready.",tags:["Lennar","Growth","Strategy"],impact:[{n:"26/30",l:"buyers chose the new direction"},{n:"4",l:"teams aligned on one plan"}],phone:1,img:"assets/work/coming-soon-desktop.jpg",phoneImg:"assets/work/coming-soon-mobile.jpg",bg:"var(--lav)",href:"work/coming-soon/"},
+  {yr:"2025",lab:"Enterprise",t:"Turning business data into actionable next steps",d:"An audit-led redesign of the MaverickRE dashboard, with built-in Rules & Alerts, that tells brokerage managers what needs their attention now.",tags:["Ylopo","Enterprise","Systems"],impact:[{n:"+43%",l:"customer satisfaction"},{n:"−17%",l:"user attrition"}],phone:1,img:"assets/work/ylopo-desktop.jpg",phoneImg:"assets/work/ylopo-mobile.jpg",bg:"var(--pink)",href:"work/ylopo/"},
   {yr:"2026",t:"Interactive home sales platform",d:"Reimagining how people buy a home in person, part of Lennar's Welcome Home Centers transformation.",tags:["Lennar","Service design"],impact:[],bg:"var(--orange)",hide:1},
   {yr:"2023",t:"Zillow pre-qualification letter",d:"Helping first-time buyers trust a pre-qualification and take the next step.",tags:["Zillow","Consumer"],impact:[],phone:1,bg:"var(--mauve)",hide:1}
 ].filter(w=>!w.hide); /* hide:1 keeps a study off the site until it is built */
@@ -599,7 +611,7 @@ const $=s=>document.querySelector(s);
 const shapes=['<circle cx="130" cy="130" r="120" fill="#2a1029"/>','<rect x="20" y="20" width="220" height="220" rx="40" fill="#2a1029"/>','<path d="M130 10l35 85 90 5-70 58 25 87-80-50-80 50 25-87-70-58 90-5z" fill="#2a1029"/>'];
 
 $("#cards").innerHTML=work.map((w,i)=>`<a class="card rv" href="${w.href||"#"}" style="background:${w.bg}">
-  <div><span class="yr">${w.yr}</span><h3>${w.t}</h3></div>
+  <div><span class="yr">${w.tags[0]}${w.lab?` · ${w.lab}`:""} · ${w.yr}</span><h3>${w.t}</h3></div>
   <div><p>${w.d}</p>
     <div class="impact"><span class="lbl">Impact</span>${(w.impact.length?w.impact:[{n:"__%",l:"headline metric"},{n:"__",l:"second result"}]).map(m=>`<div class="${w.impact.length?"":"todo"}"><b>${m.n}</b><span>${m.l}</span></div>`).join("")}</div></div>
   <span class="go">→</span><svg class="shape" viewBox="0 0 260 260">${shapes[i%3]}</svg><figure class="dev" aria-hidden="true"><div class="scr${w.img?" img":""}"${w.img?` style="background-image:url(${w.img})"`:""}>Screenshot</div>${w.phone?`<div class="ph"><div class="scr${w.phoneImg?" img":""}"${w.phoneImg?` style="background-image:url(${w.phoneImg})"`:""}>Mobile</div></div>`:""}</figure></a>`).join("");
