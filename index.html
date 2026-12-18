@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jai Jones portfolio draft</title>
+<title>Jai Jones · Product designer</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta name="claude:search" content="A rough first draft of a product designer's portfolio landing page. Visitors scroll through a bold hero, selected case studies, an AI workflow section, a career timeline and a contact footer. It uses a deep plum palette with pink, coral and orange accents, oversized condensed type and playful motion. A personal UX portfolio website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -973,10 +974,10 @@ addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* Scroll cues: shown while a pinned section still has more to reveal */
 (()=>{const arrow='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
-  const items=[["#deck",".deck-pin","Playground",()=>!!document.querySelector("#deckIdx li:last-child.on")],["#createShell","#create","About me"],[".hero-run",".hero","Selected work",()=>document.querySelector(".hero-run.on")&&scrollY<40]].map(([o,i,t,w])=>{const out=document.querySelector(o),pin=document.querySelector(i);if(!out||!pin)return null;
+  const items=[["#deck",".deck-pin","Playground",()=>!!document.querySelector("#deckIdx li:last-child.on")],["#createShell","#create","About me"],[".hero-run",".hero","Selected work",k=>!!document.querySelector(".hero-run.on")&&k<.5]].map(([o,i,t,w])=>{const out=document.querySelector(o),pin=document.querySelector(i);if(!out||!pin)return null;
     const c=document.createElement("div");c.className="scue";c.setAttribute("aria-hidden","true");c.innerHTML=t+arrow;pin.appendChild(c);return{out,pin,c,w}}).filter(Boolean);
   let raf=0;const upd=()=>{raf=0;items.forEach(({out,pin,c,w})=>{const r=out.getBoundingClientRect(),run=r.height-pin.offsetHeight;
-    const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",w?(w()&&k>-.02&&k<1.02):(k>-.02&&k<.85))})};
+    const nav=document.querySelector("nav").offsetHeight,k=run>40?(nav-r.top)/run:-1;c.classList.toggle("on",w?(w(k)&&k>-.02&&k<1.02):(k>-.02&&k<.85))})};
   addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);const di=document.getElementById("deckIdx");if(di)new MutationObserver(upd).observe(di,{subtree:true,attributes:true,attributeFilter:["class"]});upd()})();
 
 /* Work -> Process: the AI section's content fades in as it arrives */
